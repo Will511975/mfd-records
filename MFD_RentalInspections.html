@@ -1625,18 +1625,18 @@ function formalChecklistRows(items, checklist, allowNA){
       ? `${chk(cur.answer==='yes')} Pass&nbsp;&nbsp;&nbsp;${chk(cur.answer==='no')} Not Passed&nbsp;&nbsp;&nbsp;${chk(cur.answer==='na')} N/A`
       : `${chk(cur.answer==='yes')} Pass&nbsp;&nbsp;&nbsp;&nbsp;${chk(cur.answer==='no')} Not Passed`;
     return `${catRow}<tr>
-      <td style="border:1px solid #ccc;padding:5px 6px;text-align:center;vertical-align:top;font-size:10.5px;">${item.num}</td>
-      <td style="border:1px solid #ccc;padding:5px 6px;vertical-align:top;font-size:11px;">${escHtml(item.label)}${item.kitchen ? ' <span style="font-size:9px;color:#b45309;">(kitchen)</span>' : ''}${cur.note ? `<div style="font-size:9.5px;color:#666;margin-top:2px;">${escHtml(item.noteLabel||'Note')}: ${escHtml(cur.note)}</div>` : ''}</td>
+      <td style="border:1px solid #ccc;padding:3px 6px;text-align:center;vertical-align:top;font-size:10.5px;">${item.num}</td>
+      <td style="border:1px solid #ccc;padding:3px 6px;vertical-align:top;font-size:11px;">${escHtml(item.label)}${item.kitchen ? ' <span style="font-size:9px;color:#b45309;">(kitchen)</span>' : ''}${cur.note ? `<div style="font-size:9.5px;color:#666;margin-top:2px;">${escHtml(item.noteLabel||'Note')}: ${escHtml(cur.note)}</div>` : ''}</td>
       <td style="border:1px solid #ccc;padding:5px 6px;text-align:center;vertical-align:top;white-space:nowrap;font-size:10.5px;">${marks}</td>
     </tr>`;
   }).join('');
 }
 function formalInfoRow(label1, val1, label2, val2){
   return `<tr>
-    <td style="width:17%;padding:5px 8px;border-right:1px solid #ddd;border-bottom:1px solid #ddd;color:#555;font-size:10px;text-transform:uppercase;letter-spacing:.03em;">${label1}</td>
-    <td style="width:33%;padding:5px 8px;border-right:1px solid #ddd;border-bottom:1px solid #ddd;font-weight:600;font-size:11.5px;">${val1}</td>
-    <td style="width:17%;padding:5px 8px;border-right:1px solid #ddd;border-bottom:1px solid #ddd;color:#555;font-size:10px;text-transform:uppercase;letter-spacing:.03em;">${label2||''}</td>
-    <td style="width:33%;padding:5px 8px;border-bottom:1px solid #ddd;font-weight:600;font-size:11.5px;">${val2||''}</td>
+    <td style="width:17%;padding:3px 8px;border-right:1px solid #ddd;border-bottom:1px solid #ddd;color:#555;font-size:10px;text-transform:uppercase;letter-spacing:.03em;">${label1}</td>
+    <td style="width:33%;padding:3px 8px;border-right:1px solid #ddd;border-bottom:1px solid #ddd;font-weight:600;font-size:11.5px;">${val1}</td>
+    <td style="width:17%;padding:3px 8px;border-right:1px solid #ddd;border-bottom:1px solid #ddd;color:#555;font-size:10px;text-transform:uppercase;letter-spacing:.03em;">${label2||''}</td>
+    <td style="width:33%;padding:3px 8px;border-bottom:1px solid #ddd;font-weight:600;font-size:11.5px;">${val2||''}</td>
   </tr>`;
 }
 function printRecord(id){
@@ -1696,11 +1696,12 @@ function printRecord(id){
         <tbody>${formalChecklistRows(items, checklist, isBiz)}${skippedN ? `<tr><td colspan="3" style="border:1px solid #ccc;padding:6px 8px;font-size:10.5px;font-style:italic;color:#444;">${skippedN} items for space open to the public are not applicable &mdash; no customers visit this location.</td></tr>` : ''}</tbody>
       </table>
 
-      <div style="display:flex;gap:14px;margin-bottom:16px;">
+      <div style="display:flex;gap:14px;margin-bottom:16px;page-break-inside:avoid;break-inside:avoid;">
         <div style="flex:1;border:1px solid #333;padding:10px 12px;">
           <div style="font-weight:800;font-size:10px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;">Inspection Result</div>
           <div style="font-size:12.5px;">${chk(rec.result==='pass')} Passed&nbsp;&nbsp;&nbsp;&nbsp;${chk(rec.result==='fail')} Not Passed — Reinspection Required</div>
           ${rec.resultDate ? `<div style="font-size:10px;color:#666;margin-top:5px;">Result date: ${fmtDate(rec.resultDate)}</div>` : ''}
+          ${rec.result==='pass' ? `<div style="margin-top:4px;border-top:1px solid #ccc;padding-top:3px;"><img src="${SIGNATURE_IMG}" alt="Signature of William Hodgins" style="height:30px;width:auto;display:block;"><div style="font-size:9.5px;color:#444;">${escHtml(SIGNER_NAME)}</div></div>` : ''}
         </div>
         <div style="flex:1;border:1px solid #333;padding:10px 12px;">
           <div style="font-weight:800;font-size:10px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;">Reinspection</div>
