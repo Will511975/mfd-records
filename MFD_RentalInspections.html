@@ -537,17 +537,18 @@ table.pd-t td.pd-empty{text-align:center;color:#777;}
         </div>
         <div class="form-group" id="fg-maxoccupancy">
           <label class="label" title="Utah's adopted property maintenance code sets sleeping-room occupancy by floor area: 70 sq. ft. for 1 person, plus 50 sq. ft. for each additional occupant — the same standard behind item 1's 100 sq. ft. minimum for 2 occupants. Record the maximum the space supports.">Max Occupancy (per Utah law)</label>
-          <input class="input" type="number" min="0" id="if-maxoccupancy" placeholder="0">
+          <input class="input" type="number" min="0" id="if-maxoccupancy" placeholder="0" oninput="updateParkingHint()">
         </div>
         <div class="form-group span2" id="fg-parking">
           <label class="label" for="if-parking-needed" style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;font-size:13px;">
             <input type="checkbox" id="if-parking-needed" onchange="onParkingToggle()" style="width:18px;height:18px;accent-color:var(--red-500,#dc2626);">
             Parking spots needed
           </label>
+          <div id="parking-req-hint" style="display:none;font-size:11.5px;color:var(--slate-400);margin-top:6px;line-height:1.5;"></div>
           <div id="parking-detail" style="display:none;grid-template-columns:1fr 2fr;gap:10px;margin-top:8px;">
             <div>
               <label class="label" for="if-parking">Number of Parking Spots</label>
-              <input class="input" type="number" min="0" id="if-parking" placeholder="0">
+              <input class="input" type="number" min="0" id="if-parking" placeholder="0" oninput="updateParkingHint()">
             </div>
             <div>
               <label class="label" for="if-parking-loc">Parking Location</label>
@@ -667,6 +668,11 @@ const CHECKLIST_ITEMS = [
   { id:'stovetopClear',    num:10, label:"Stovetop is clear of nearby items that can catch fire (curtains, towels, etc.)." },
   { id:'addressVisible',   num:11, label:'Address is visible from the street, with numbers at least 4" in height.' },
   { id:'noCombustibles',   num:12, label:"No combustibles are stored near heating equipment.", noteLabel:'Type of heater', notePlaceholder:'e.g. Gas furnace' },
+  // Parking (Town of Mantua code 5.4.9 and 11.3.27.7)
+  { id:'parkCount',        num:13, label:"Parking: at least one parking space on the property for every four (4) licensed occupants.", noteLabel:'Spaces counted', notePlaceholder:'e.g. 3' },
+  { id:'parkSpaces',       num:14, label:"Parking: each space is at least 8\u00BD ft by 20 ft and is open and usable, not blocked by stored materials or anything else.", noteLabel:'Measured size', notePlaceholder:'e.g. 9 x 20' },
+  { id:'parkOnProperty',   num:15, label:"Parking: all vehicles, including trailers, RVs, boats and motor-homes, are parked in the designated spaces on the property, not on an adjacent property or the street / public right-of-way." },
+  { id:'parkNotice',       num:16, label:"Parking: the notice posted in the unit at or next to the front door shows the maximum number of vehicles, that all vehicles must park on the property, and the number and location of the parking spaces with the seasonal snow-removal parking rules." },
 ];
 
 // Business/Commercial checklist — general IFC/NFPA-style commercial occupancy
@@ -708,6 +714,11 @@ const BUSINESS_CHECKLIST = [
     { id:'biz_housekeeping',   label:'General housekeeping — no excessive combustible clutter.' },
     { id:'biz_addressVisible', label:'Address is visible from the street.' },
     { id:'biz_emergencyContact', label:'Emergency contact info posted.' },
+  ]},
+  { cat:'Parking', items:[
+    { id:'biz_parkCount',   label:'Required number of parking spaces for this use is provided on the property (Town parking table).', noteLabel:'Spaces counted', notePlaceholder:'e.g. 6' },
+    { id:'biz_parkSpaces',  label:'Each parking space is at least 8\u00BD ft by 20 ft and is open and usable, not blocked by stored materials.', noteLabel:'Measured size', notePlaceholder:'e.g. 9 x 20' },
+    { id:'biz_parkOnProperty', label:'Vehicles are parked in the designated spaces on the property, not on adjacent property or the public right-of-way.' },
   ]},
   { cat:'Commercial Kitchen (Restaurant Only)', items:[
     { id:'biz_hoodExhaust', label:'Cooking hood & exhaust system cleaned on schedule, filters in place.', kitchen:true },
@@ -774,6 +785,11 @@ const PRESCHOOL_CHECKLIST = [
   { cat:'Housekeeping & General', items:[
     { id:'psc_addressVisible', label:'Address is visible from the street, with numbers at least 4" in height.' },
     { id:'psc_housekeeping',   label:'General housekeeping — no excessive combustible clutter.' },
+  ]},
+  { cat:'Parking', items:[
+    { id:'psc_parkCount',   label:'Required number of parking spaces for this use is provided on the property (Town parking table).', noteLabel:'Spaces counted', notePlaceholder:'e.g. 6' },
+    { id:'psc_parkSpaces',  label:'Each parking space is at least 8\u00BD ft by 20 ft and is open and usable, not blocked by stored materials.', noteLabel:'Measured size', notePlaceholder:'e.g. 9 x 20' },
+    { id:'psc_parkOnProperty', label:'Vehicles are parked in the designated spaces on the property, not on adjacent property or the public right-of-way.' },
   ]},
 ];
 
@@ -1238,6 +1254,7 @@ function applyInspectionTypeUI(type){
   occloadHint.style.display = isBiz ? '' : 'none';
   occloadHint.textContent = isBiz ? occLawNote(type) : '';
   document.getElementById('if-occupantload-label').title = isBiz ? occLawNote(type) : '';
+  updateParkingHint();
   document.getElementById('if-bizname-label').textContent = isBiz ? info.nameLabel + ' *' : 'Management Company (if any)';
   document.getElementById('if-bizname').placeholder = isBiz ? (type==='preschool' ? 'Facility / company name' : 'Business / company name') : 'Company name (optional)';
   document.getElementById('if-owner-label').textContent   = info.ownerLabel + ' *';
@@ -1485,14 +1502,36 @@ function parkingInfo(rec){
   const needed = rec.parkingNeeded===undefined ? (spaces!=='' && spaces!=='0') : !!rec.parkingNeeded;
   return { needed, spaces, loc: String(rec.parkingLocation||'').trim() };
 }
+// Town code 5.4.9: one parking space for every four (4) licensed occupants.
+// Rentals only; uses the Max Occupancy figure on the record.
+function parkingRequired(rec){
+  if(!rec || (rec.inspectionType||'rental') !== 'rental') return null;
+  const occ = parseInt(rec.maxOccupancy, 10);
+  return occ > 0 ? Math.ceil(occ / 4) : null;
+}
+function updateParkingHint(){
+  const el = document.getElementById('parking-req-hint'); if(!el) return;
+  const type = document.getElementById('if-type').value;
+  const on = document.getElementById('if-parking-needed').checked;
+  const req = parkingRequired({inspectionType:type, maxOccupancy:document.getElementById('if-maxoccupancy').value});
+  if(type !== 'rental' || req === null){ el.style.display = 'none'; el.textContent = ''; return; }
+  const have = parseInt(document.getElementById('if-parking').value, 10);
+  let msg = 'Town code: 1 space for every 4 licensed occupants, so at least ' + req + ' space' + (req===1?'':'s') + ' for ' + document.getElementById('if-maxoccupancy').value + ' occupants.';
+  let warn = false;
+  if(on && !isNaN(have) && have < req){ msg += ' Only ' + have + ' entered.'; warn = true; }
+  el.textContent = msg; el.style.display = ''; el.style.color = warn ? '#fbbf24' : '';
+}
 function onParkingToggle(){
   const on = document.getElementById('if-parking-needed').checked;
   document.getElementById('parking-detail').style.display = on ? 'grid' : 'none';
+  updateParkingHint();
 }
 function parkingSummary(rec){
   const pk = parkingInfo(rec);
   if(!pk.needed) return 'Not needed';
-  return 'Needed' + (pk.spaces!=='' ? ' — '+pk.spaces+(pk.spaces==='1'?' spot':' spots') : '') + (pk.loc ? ' — '+pk.loc : '');
+  const req = parkingRequired(rec);
+  return 'Needed' + (pk.spaces!=='' ? ' — '+pk.spaces+(pk.spaces==='1'?' spot':' spots') : '') + (pk.loc ? ' — '+pk.loc : '')
+    + (req!==null ? ' (code requires at least '+req+')' : '');
 }
 function dRow(label, val){
   return `<div><label class="label">${label}</label><div style="margin-top:4px;font-size:13px;color:var(--slate-300);">${val}</div></div>`;
@@ -1624,7 +1663,7 @@ function formalChecklistRows(items, checklist, allowNA){
     const marks = allowNA
       ? `${chk(cur.answer==='yes')} Pass&nbsp;&nbsp;&nbsp;${chk(cur.answer==='no')} Not Passed&nbsp;&nbsp;&nbsp;${chk(cur.answer==='na')} N/A`
       : `${chk(cur.answer==='yes')} Pass&nbsp;&nbsp;&nbsp;&nbsp;${chk(cur.answer==='no')} Not Passed`;
-    return `${catRow}<tr>
+    return `${catRow}<tr style="page-break-inside:avoid;break-inside:avoid;">
       <td style="border:1px solid #ccc;padding:3px 6px;text-align:center;vertical-align:top;font-size:10.5px;">${item.num}</td>
       <td style="border:1px solid #ccc;padding:3px 6px;vertical-align:top;font-size:11px;">${escHtml(item.label)}${item.kitchen ? ' <span style="font-size:9px;color:#b45309;">(kitchen)</span>' : ''}${cur.note ? `<div style="font-size:9.5px;color:#666;margin-top:2px;">${escHtml(item.noteLabel||'Note')}: ${escHtml(cur.note)}</div>` : ''}</td>
       <td style="border:1px solid #ccc;padding:5px 6px;text-align:center;vertical-align:top;white-space:nowrap;font-size:10.5px;">${marks}</td>
@@ -1680,7 +1719,7 @@ function printRecord(id){
           ${isBiz ? formalInfoRow('Email', escHtml(rec.email||'—'), '', '') : formalInfoRow('Email', escHtml(rec.email||'—'), 'Bedrooms', escHtml(rec.bedrooms!==undefined && rec.bedrooms!=='' ? rec.bedrooms : '—'))}
           ${!isBiz ? formalInfoRow('Max Occupancy (Utah law)', escHtml(rec.maxOccupancy!==undefined && rec.maxOccupancy!=='' ? rec.maxOccupancy : '—'), '', '') : ''}
           ${isBiz ? formalInfoRow(info.occLabel, escHtml(rec.occupancyType||'—'), 'Occupant Load', escHtml(rec.occupantLoad!==undefined && rec.occupantLoad!=='' ? rec.occupantLoad : '—')) : ''}
-          ${(function(){ const pk=parkingInfo(rec); return formalInfoRow('Parking Needed', pk.needed?'Yes':'No', 'Parking Spots', pk.needed && pk.spaces!=='' ? escHtml(pk.spaces) : '—') + formalInfoRow('Parking Location', pk.needed && pk.loc ? escHtml(pk.loc) : '—', '', '') + (type==='business' ? formalInfoRow('Customers Visit', rec.noCustomers ? 'No — public-use items N/A' : 'Yes', '', '') : ''); })()}
+          ${(function(){ const pk=parkingInfo(rec); return formalInfoRow('Parking Needed', pk.needed?'Yes':'No', 'Parking Spots', (pk.needed && pk.spaces!=='' ? escHtml(pk.spaces) : '—') + (parkingRequired(rec)!==null ? ' <span style="font-weight:400;font-size:10px;color:#555;">(code requires at least '+parkingRequired(rec)+')</span>' : '')) + formalInfoRow('Parking Location', pk.needed && pk.loc ? escHtml(pk.loc) : '—', '', '') + (type==='business' ? formalInfoRow('Customers Visit', rec.noCustomers ? 'No — public-use items N/A' : 'Yes', '', '') : ''); })()}
           ${formalInfoRow('Date of Inspection', fmtDate(rec.inspectionDate), 'Inspected By', escHtml(rec.inspectorName||'—')+(rec.inspectorTitle?', '+escHtml(rec.inspectorTitle):''))}
         </table>
       </div>
