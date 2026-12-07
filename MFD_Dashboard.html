@@ -206,7 +206,9 @@ document.querySelectorAll('.module-tab').forEach(function (b) {
    Last 12 months, this month included. Minimums: 2 calls a month (24 a year) and 12 trainings a year.
    Call = Callout or Wild Land (mutual aid included). Training = Drill. Each event counts once per
    member (same date + start time), the same way the Call Outs dashboard counts responders.
-   Rank by the average of calls/24 and trainings/12 (not capped, so doing more than the minimum ranks higher). */
+   Order, with no ties: (1) minimums met: both, then one of the two, then neither; (2) score, the average of calls/24 and
+   trainings/12 (not capped, so doing more than the minimum scores higher); (3) months with 2+ calls; (4) total calls;
+   (5) total trainings; (6) earlier join date; (7) name. */
 var RK = { callsPerMonth: 2, callsYear: 24, trainYear: 12 };
 function rkLoad(key, fallback) { try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fallback : v; } catch (e) { return fallback; } }
 function rkEsc(t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -238,12 +240,14 @@ function rkCompute() {
     var score = (calls / RK.callsYear + trains / RK.trainYear) / 2 * 100;
     var done = 0, ok = 0; months.forEach(function (x, i) { if (!x.cur) { done++; if (mo[i] >= RK.callsPerMonth) ok++; } });
     return { id: m.id, name: m.name || '(no name)', rank: m.rank || '', status: m.status || 'Active', calls: calls, trains: trains, score: score, mo: mo, monthsOk: ok, monthsDone: done,
-             meets: calls >= RK.callsYear && trains >= RK.trainYear };
+             meets: calls >= RK.callsYear && trains >= RK.trainYear,
+             tier: (calls >= RK.callsYear ? 1 : 0) + (trains >= RK.trainYear ? 1 : 0), joined: m.joinDate || '9999-12-31' };
   });
-  rows.sort(function (a, b) { return (b.score - a.score) || (b.calls - a.calls) || (b.trains - a.trains) || a.name.localeCompare(b.name); });
-  var pos = 0, prev = null;
-  rows.forEach(function (r, i) { var k = r.score.toFixed(4) + '|' + r.calls + '|' + r.trains; if (k !== prev) { pos = i + 1; prev = k; } r.pos = pos; });
-  rows.forEach(function (r) { r.tie = rows.filter(function (o) { return o.pos === r.pos; }).length > 1; });
+  rows.sort(function (a, b) {
+    return (b.tier - a.tier) || (b.score - a.score) || (b.monthsOk - a.monthsOk) || (b.calls - a.calls) || (b.trains - a.trains) ||
+           (a.joined < b.joined ? -1 : a.joined > b.joined ? 1 : 0) || a.name.localeCompare(b.name) || (a.id < b.id ? -1 : 1);
+  });
+  rows.forEach(function (r, i) { r.pos = i + 1; });
   return { months: months, rows: rows, today: now, startIso: startIso };
 }
 function rkMonthName(m) { return RK_MON[parseInt(m.key.slice(5), 10) - 1] + ' ' + m.key.slice(0, 4); }
@@ -286,7 +290,7 @@ function renderRankings() {
       var cur = d.months[i].cur, low = n < RK.callsPerMonth;
       return '<td class="mo' + (cur ? ' cur' + (low ? ' curlow' : '') : (low ? ' low' : '')) + '">' + n + '</td>';
     }).join('');
-    return '<tr><td class="n"><span class="rk-rank' + rc + '">' + (r.tie ? 'T-' : '') + r.pos + '</span></td>' +
+    return '<tr><td class="n"><span class="rk-rank' + rc + '">' + r.pos + '</span></td>' +
       '<td><div class="rk-name">' + rkEsc(r.name) + '</div>' + (r.rank ? '<div class="rk-role">' + rkEsc(r.rank) + '</div>' : '') + '</td>' +
       '<td><span class="rk-st">' + rkEsc(r.status) + '</span></td>' +
       '<td class="n"><span class="' + cc + '">' + r.calls + '</span></td><td class="n"><span class="' + tc + '">' + r.trains + '</span></td>' +
@@ -295,8 +299,8 @@ function renderRankings() {
   }).join('');
   document.getElementById('rk-table').innerHTML = head + '<tbody>' + (body || '<tr><td colspan="20" class="rk-empty">No one matches this filter.</td></tr>') + '</tbody>';
   document.getElementById('rk-note').innerHTML =
-    '<b>How the ranking works:</b> Score = (calls \u00f7 ' + RK.callsYear + ' + trainings \u00f7 ' + RK.trainYear + ') \u00f7 2, so 100% means exactly the minimums, and more than the minimums scores above 100%. ' +
-    'Ties (same score, calls and trainings) share a rank and show T-. Rank is among everyone on the roster, even when a filter is on. ' +
+    '<b>How the ranking works (no ties):</b> Members are put in order by (1) how many minimums they meet: both first, then one of the two, then neither; (2) <b>score</b>, which is (calls \u00f7 ' + RK.callsYear + ' + trainings \u00f7 ' + RK.trainYear + ') \u00f7 2, so 100% means exactly the minimums and more than the minimums scores above 100%; (3) months with ' + RK.callsPerMonth + '+ calls; (4) total calls; (5) total trainings; (6) the earlier join date; (7) name. ' +
+    'Rank is among everyone on the roster, even when a filter is on. ' +
     'The month columns show calls per month; a red month is under ' + RK.callsPerMonth + ' calls. *The current month is not finished yet, so it is left out of the \u201cMonths 2+ calls\u201d count. ' +
     'Everyone on the roster is listed, including Inactive and Leave of Absence members.';
 }
