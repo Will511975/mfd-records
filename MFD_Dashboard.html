@@ -36,7 +36,64 @@
   .dash-frame.active { display:block; }
   .frame-loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--ink-500); font-size:13px;
     letter-spacing:.05em; text-transform:uppercase; font-weight:600; background:var(--navy-950); pointer-events:none; }
+
+  /* ── Rankings tab (Admin only) ── */
+  #rank-panel { display:none; flex:1; min-height:0; overflow:auto; padding:18px 24px 40px; }
+  #rank-panel.active { display:block; }
+  .rk-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  .rk-title { font-size:18px; font-weight:900; }
+  .rk-sub { font-size:12px; color:var(--ink-500); margin-top:3px; line-height:1.5; max-width:760px; }
+  .rk-tools { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .rk-select, .rk-btn { font-family:inherit; font-size:12.5px; font-weight:600; color:var(--ink-100); background:var(--navy-800); border:1px solid var(--navy-700); border-radius:7px; padding:7px 12px; cursor:pointer; }
+  .rk-btn:hover, .rk-select:hover { border-color:#475569; }
+  .rk-tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+  .rk-tile { background:var(--navy-900); border:1px solid var(--navy-700); border-radius:9px; padding:10px 12px; }
+  .rk-tile b { display:block; font-size:22px; font-weight:900; line-height:1.15; }
+  .rk-tile span { font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-500); font-weight:700; }
+  .rk-wrap { overflow-x:auto; border:1px solid var(--navy-700); border-radius:9px; background:var(--navy-900); }
+  table.rk { border-collapse:collapse; width:100%; font-size:12.5px; min-width:1100px; }
+  table.rk th { text-align:left; padding:8px 8px; background:var(--navy-800); color:var(--ink-500); font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; border-bottom:1px solid var(--navy-700); white-space:nowrap; position:sticky; top:0; }
+  table.rk td { padding:7px 8px; border-bottom:1px solid rgba(255,255,255,.05); vertical-align:middle; }
+  table.rk tr:last-child td { border-bottom:none; }
+  table.rk .n { text-align:center; white-space:nowrap; }
+  .rk-rank { display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:26px; padding:0 6px; border-radius:13px; font-weight:800; font-size:12px; background:rgba(255,255,255,.07); }
+  .rk-rank.r1 { background:#f59e0b; color:#1a1200; } .rk-rank.r2 { background:#cbd5e1; color:#0f172a; } .rk-rank.r3 { background:#c2763e; color:#fff; }
+  .rk-name { font-weight:700; } .rk-role { font-size:11px; color:var(--ink-500); }
+  .rk-st { font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:9px; background:rgba(255,255,255,.07); color:var(--ink-500); white-space:nowrap; }
+  .rk-ok { color:#4ade80; font-weight:700; } .rk-bad { color:#f87171; font-weight:700; } .rk-mid { color:#fbbf24; font-weight:700; }
+  .rk-bar { display:inline-block; width:70px; height:6px; border-radius:3px; background:rgba(255,255,255,.08); vertical-align:middle; margin-left:6px; overflow:hidden; }
+  .rk-bar i { display:block; height:100%; background:#60a5fa; }
+  td.mo { text-align:center; font-variant-numeric:tabular-nums; min-width:34px; }
+  td.mo.low { color:#f87171; font-weight:800; background:rgba(220,38,38,.12); } td.mo.cur { color:var(--ink-500); } td.mo.curlow { color:#fbbf24; }
+  .rk-note { font-size:11.5px; color:var(--ink-500); line-height:1.6; margin-top:12px; }
+  .rk-empty { padding:30px; text-align:center; color:var(--ink-500); }
+  .rk-print-only { display:none; }
+  @media print {
+    body.rank-printing header, body.rank-printing .module-tab-bar, body.rank-printing .frame-wrap, body.rank-printing .rk-tools { display:none !important; }
+    html.rank-printing, body.rank-printing { background:#fff !important; height:auto !important; }
+    body.rank-printing #mfdAppContent { height:auto !important; display:block !important; }
+    body.rank-printing #rank-panel { display:block !important; overflow:visible !important; padding:0; color:#000; background:#fff; }
+    body.rank-printing .rk-print-only { display:block; font-size:10px; color:#333; margin-bottom:8px; }
+    body.rank-printing .rk-title, body.rank-printing .rk-tile b { color:#000; } body.rank-printing .rk-sub, body.rank-printing .rk-tile span, body.rank-printing .rk-role, body.rank-printing .rk-note { color:#333; }
+    body.rank-printing .rk-tile, body.rank-printing .rk-wrap { background:#fff; border-color:#999; }
+    body.rank-printing .rk-wrap { overflow:visible !important; border-radius:0; }
+    body.rank-printing table.rk { min-width:0 !important; width:100% !important; font-size:8.5px; }
+    body.rank-printing table.rk th { background:#eee; color:#000; position:static; border-color:#999; padding:3px 2px; font-size:7.5px; white-space:normal; }
+    body.rank-printing table.rk td { padding:3px 3px; }
+    body.rank-printing td.mo { min-width:0; padding:3px 1px; }
+    body.rank-printing .rk-bar { display:none; }
+    body.rank-printing .rk-rank { min-width:0; height:auto; padding:1px 5px; border-radius:8px; font-size:8.5px; }
+    body.rank-printing .rk-name { font-size:9px; } body.rank-printing .rk-role { font-size:7.5px; } body.rank-printing .rk-st { font-size:7.5px; padding:1px 4px; }
+    body.rank-printing .rk-tile { padding:5px 8px; } body.rank-printing .rk-tile b { font-size:15px; } body.rank-printing .rk-tiles { margin-bottom:8px; }
+    body.rank-printing table.rk td { border-color:#ccc; color:#000; } body.rank-printing .rk-ok { color:#15803d; } body.rank-printing .rk-bad { color:#b91c1c; } body.rank-printing .rk-mid { color:#92400e; }
+    body.rank-printing .rk-st, body.rank-printing .rk-rank { background:#eee !important; color:#000 !important; border:1px solid #bbb; }
+    body.rank-printing td.mo.low { background:#fee2e2; color:#b91c1c; } body.rank-printing .rk-bar { border:1px solid #bbb; background:#fff; } body.rank-printing .rk-bar i { background:#444; }
+    body.rank-printing table.rk tr { page-break-inside:avoid; }
+    @page { size:landscape; margin:0.5in; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
   @media (max-width:640px) {
+    #rank-panel { padding:14px 12px 30px; }
     .header-inner { padding:12px 14px; flex-wrap:wrap; }
     .module-tab-bar { padding:8px 10px 0; }
     .module-tab { padding:9px 12px; }
@@ -68,6 +125,7 @@
   <button type="button" class="module-tab" data-target="roster" role="tab">🧑‍🚒 Roster</button>
   <button type="button" class="module-tab" data-target="budget" role="tab">💰 Budget &amp; Finance</button>
   <button type="button" class="module-tab" data-target="rental" role="tab">🏠 Inspections</button>
+  <button type="button" class="module-tab" data-target="rankings" role="tab" id="tab-rankings" style="display:none;">🏆 Rankings</button>
 </div>
 
 <div class="frame-wrap">
@@ -76,6 +134,29 @@
   <iframe class="dash-frame" id="frame-roster" title="Roster Dashboard"></iframe>
   <iframe class="dash-frame" id="frame-budget" title="Budget Dashboard"></iframe>
   <iframe class="dash-frame" id="frame-rental" title="Inspections Dashboard"></iframe>
+</div>
+
+<!-- Rankings: Admin only. Built on this page from the roster and Time Card data (no iframe). -->
+<div id="rank-panel" role="tabpanel" aria-label="Personnel rankings">
+  <div class="rk-head">
+    <div>
+      <div class="rk-title">🏆 Personnel Rankings</div>
+      <div class="rk-sub" id="rk-period"></div>
+    </div>
+    <div class="rk-tools">
+      <select class="rk-select" id="rk-filter" aria-label="Who to show">
+        <option value="all">Everyone on the roster</option>
+        <option value="active">Active &amp; Probationary only</option>
+        <option value="below">Below minimum only</option>
+        <option value="meets">Meeting minimums only</option>
+      </select>
+      <button type="button" class="rk-btn" id="rk-print">🖨 Print</button>
+    </div>
+  </div>
+  <div class="rk-print-only" id="rk-printed"></div>
+  <div class="rk-tiles" id="rk-tiles"></div>
+  <div class="rk-wrap"><table class="rk" id="rk-table"></table></div>
+  <div class="rk-note" id="rk-note"></div>
 </div>
 
 <script>
@@ -92,8 +173,19 @@ var frames = {}, loaded = {};
 Object.keys(SOURCES).forEach(function (k) { frames[k] = document.getElementById('frame-' + k); loaded[k] = false; });
 var TAB_KEY = 'mfd_dashboard_tab';
 
+function isAdmin() { return !!(window.MFD_AUTH && window.MFD_AUTH.role === 'admin'); }
 function showTab(name) {
-  if (!frames[name]) name = 'timecards';
+  if (name === 'rankings' && !isAdmin()) name = 'timecards';
+  if (name !== 'rankings' && !frames[name]) name = 'timecards';
+  var rp = document.getElementById('rank-panel');
+  rp.classList.toggle('active', name === 'rankings');
+  document.querySelector('.frame-wrap').style.display = (name === 'rankings') ? 'none' : '';
+  if (name === 'rankings') {
+    document.querySelectorAll('.module-tab').forEach(function (b) { b.classList.toggle('active', b.dataset.target === name); });
+    try { sessionStorage.setItem(TAB_KEY, name); } catch (e) {}
+    renderRankings();
+    return;
+  }
   Object.keys(frames).forEach(function (k) { frames[k].classList.toggle('active', k === name); });
   document.querySelectorAll('.module-tab').forEach(function (b) { b.classList.toggle('active', b.dataset.target === name); });
   try { sessionStorage.setItem(TAB_KEY, name); } catch (e) {}
@@ -108,6 +200,113 @@ function showTab(name) {
 }
 document.querySelectorAll('.module-tab').forEach(function (b) {
   b.addEventListener('click', function () { showTab(b.dataset.target); });
+});
+
+/* ── Rankings (Admin only) ──────────────────────────────────────────────────
+   Last 12 months, this month included. Minimums: 2 calls a month (24 a year) and 12 trainings a year.
+   Call = Callout or Wild Land (mutual aid included). Training = Drill. Each event counts once per
+   member (same date + start time), the same way the Call Outs dashboard counts responders.
+   Rank by the average of calls/24 and trainings/12 (not capped, so doing more than the minimum ranks higher). */
+var RK = { callsPerMonth: 2, callsYear: 24, trainYear: 12 };
+function rkLoad(key, fallback) { try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fallback : v; } catch (e) { return fallback; } }
+function rkEsc(t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function rkIso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+var RK_MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var rkData = null;
+function rkCompute() {
+  var now = new Date(), todayIso = rkIso(now);
+  var months = [];
+  for (var i = 11; i >= 0; i--) { var d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push({ key: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), label: RK_MON[d.getMonth()], yr: String(d.getFullYear()).slice(2), cur: i === 0 }); }
+  var startIso = months[0].key + '-01';
+  var members = rkLoad('mfd_members_v5', []); if (!Array.isArray(members)) members = [];
+  var tcRaw = rkLoad('mantua_fd_timecards_v1', {}); var tcs = (tcRaw && tcRaw.timecards) || [];
+  var per = {};
+  members.forEach(function (m) { per[m.id] = { calls: {}, trains: {}, byMonth: {} }; months.forEach(function (mo) { per[m.id].byMonth[mo.key] = {}; }); });
+  tcs.forEach(function (tc) {
+    if (!tc || !tc.date || tc.date < startIso || tc.date > todayIso) return;
+    var isCall = tc.type === 'Callout' || tc.type === 'Wild Land', isTrain = tc.type === 'Drill';
+    if (!isCall && !isTrain) return;
+    var ev = tc.date + '|' + (tc.start || ''), mk = tc.date.slice(0, 7);
+    (tc.employeeIds || []).forEach(function (id) {
+      var p = per[id]; if (!p) return;
+      if (isCall) { p.calls[ev] = 1; if (p.byMonth[mk]) p.byMonth[mk][ev] = 1; } else { p.trains[ev] = 1; }
+    });
+  });
+  var rows = members.map(function (m) {
+    var p = per[m.id], calls = Object.keys(p.calls).length, trains = Object.keys(p.trains).length;
+    var mo = months.map(function (x) { return Object.keys(p.byMonth[x.key]).length; });
+    var score = (calls / RK.callsYear + trains / RK.trainYear) / 2 * 100;
+    var done = 0, ok = 0; months.forEach(function (x, i) { if (!x.cur) { done++; if (mo[i] >= RK.callsPerMonth) ok++; } });
+    return { id: m.id, name: m.name || '(no name)', rank: m.rank || '', status: m.status || 'Active', calls: calls, trains: trains, score: score, mo: mo, monthsOk: ok, monthsDone: done,
+             meets: calls >= RK.callsYear && trains >= RK.trainYear };
+  });
+  rows.sort(function (a, b) { return (b.score - a.score) || (b.calls - a.calls) || (b.trains - a.trains) || a.name.localeCompare(b.name); });
+  var pos = 0, prev = null;
+  rows.forEach(function (r, i) { var k = r.score.toFixed(4) + '|' + r.calls + '|' + r.trains; if (k !== prev) { pos = i + 1; prev = k; } r.pos = pos; });
+  rows.forEach(function (r) { r.tie = rows.filter(function (o) { return o.pos === r.pos; }).length > 1; });
+  return { months: months, rows: rows, today: now, startIso: startIso };
+}
+function rkMonthName(m) { return RK_MON[parseInt(m.key.slice(5), 10) - 1] + ' ' + m.key.slice(0, 4); }
+function renderRankings() {
+  if (!isAdmin()) return;
+  rkData = rkCompute();
+  var d = rkData, all = d.rows, f = document.getElementById('rk-filter').value;
+  var rows = all.filter(function (r) {
+    if (f === 'active') return r.status === 'Active' || r.status === 'Probationary';
+    if (f === 'below') return !r.meets;
+    if (f === 'meets') return r.meets;
+    return true;
+  });
+  var first = d.months[0], last = d.months[11];
+  var period = rkMonthName(first) + ' through ' + RK_MON[d.today.getMonth()] + ' ' + d.today.getDate() + ', ' + d.today.getFullYear() + ' (12 months, this month included)';
+  document.getElementById('rk-period').innerHTML = rkEsc(period) + '. Minimums: <b>' + RK.callsPerMonth + ' calls a month (' + RK.callsYear + ' a year)</b> and <b>' + RK.trainYear + ' trainings a year</b>. Calls = Callout + Wild Land. Trainings = Drill.';
+  document.getElementById('rk-printed').textContent = 'Mantua Fire Department \u00b7 Personnel Rankings \u00b7 Printed ' + d.today.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  var meets = all.filter(function (r) { return r.meets; }).length;
+  var lowCalls = all.filter(function (r) { return r.calls < RK.callsYear; }).length;
+  var lowTrain = all.filter(function (r) { return r.trains < RK.trainYear; }).length;
+  document.getElementById('rk-tiles').innerHTML =
+    '<div class="rk-tile"><b>' + all.length + '</b><span>On the roster</span></div>' +
+    '<div class="rk-tile"><b class="rk-ok">' + meets + '</b><span>Meet both minimums</span></div>' +
+    '<div class="rk-tile"><b class="' + (lowCalls ? 'rk-bad' : 'rk-ok') + '">' + lowCalls + '</b><span>Under ' + RK.callsYear + ' calls</span></div>' +
+    '<div class="rk-tile"><b class="' + (lowTrain ? 'rk-bad' : 'rk-ok') + '">' + lowTrain + '</b><span>Under ' + RK.trainYear + ' trainings</span></div>';
+  var head = '<thead><tr><th class="n">Rank</th><th>Member</th><th>Status</th><th class="n">Calls<br>(min ' + RK.callsYear + ')</th><th class="n">Trainings<br>(min ' + RK.trainYear + ')</th><th class="n">Score</th><th>Minimums</th><th class="n">Months<br>2+ calls</th>' +
+    d.months.map(function (m) { return '<th class="n" title="' + rkEsc(rkMonthName(m)) + ' calls">' + m.label + '<br>\u2019' + m.yr + (m.cur ? '*' : '') + '</th>'; }).join('') + '</tr></thead>';
+  var body = rows.map(function (r) {
+    var cc = r.calls >= RK.callsYear ? 'rk-ok' : 'rk-bad', tc = r.trains >= RK.trainYear ? 'rk-ok' : 'rk-bad';
+    var res;
+    if (r.meets) res = '<span class="rk-ok">\u2714 Meets both</span>';
+    else {
+      var need = []; if (r.calls < RK.callsYear) need.push((RK.callsYear - r.calls) + ' more call' + (RK.callsYear - r.calls === 1 ? '' : 's'));
+      if (r.trains < RK.trainYear) need.push((RK.trainYear - r.trains) + ' more training' + (RK.trainYear - r.trains === 1 ? '' : 's'));
+      res = '<span class="rk-bad">Needs ' + need.join(' and ') + '</span>';
+    }
+    var rc = r.pos <= 3 ? ' r' + r.pos : '';
+    var mcls = r.monthsOk === r.monthsDone ? 'rk-ok' : (r.monthsOk >= r.monthsDone / 2 ? 'rk-mid' : 'rk-bad');
+    var cells = r.mo.map(function (n, i) {
+      var cur = d.months[i].cur, low = n < RK.callsPerMonth;
+      return '<td class="mo' + (cur ? ' cur' + (low ? ' curlow' : '') : (low ? ' low' : '')) + '">' + n + '</td>';
+    }).join('');
+    return '<tr><td class="n"><span class="rk-rank' + rc + '">' + (r.tie ? 'T-' : '') + r.pos + '</span></td>' +
+      '<td><div class="rk-name">' + rkEsc(r.name) + '</div>' + (r.rank ? '<div class="rk-role">' + rkEsc(r.rank) + '</div>' : '') + '</td>' +
+      '<td><span class="rk-st">' + rkEsc(r.status) + '</span></td>' +
+      '<td class="n"><span class="' + cc + '">' + r.calls + '</span></td><td class="n"><span class="' + tc + '">' + r.trains + '</span></td>' +
+      '<td class="n"><b>' + r.score.toFixed(0) + '%</b><span class="rk-bar"><i style="width:' + Math.min(100, r.score) + '%"></i></span></td>' +
+      '<td>' + res + '</td><td class="n"><span class="' + mcls + '">' + r.monthsOk + ' of ' + r.monthsDone + '</span></td>' + cells + '</tr>';
+  }).join('');
+  document.getElementById('rk-table').innerHTML = head + '<tbody>' + (body || '<tr><td colspan="20" class="rk-empty">No one matches this filter.</td></tr>') + '</tbody>';
+  document.getElementById('rk-note').innerHTML =
+    '<b>How the ranking works:</b> Score = (calls \u00f7 ' + RK.callsYear + ' + trainings \u00f7 ' + RK.trainYear + ') \u00f7 2, so 100% means exactly the minimums, and more than the minimums scores above 100%. ' +
+    'Ties (same score, calls and trainings) share a rank and show T-. Rank is among everyone on the roster, even when a filter is on. ' +
+    'The month columns show calls per month; a red month is under ' + RK.callsPerMonth + ' calls. *The current month is not finished yet, so it is left out of the \u201cMonths 2+ calls\u201d count. ' +
+    'Everyone on the roster is listed, including Inactive and Leave of Absence members.';
+}
+document.getElementById('rk-filter').addEventListener('change', renderRankings);
+document.getElementById('rk-print').addEventListener('click', function () {
+  document.body.classList.add('rank-printing'); document.documentElement.classList.add('rank-printing');
+  setTimeout(function () { window.print(); setTimeout(function () { document.body.classList.remove('rank-printing'); document.documentElement.classList.remove('rank-printing'); }, 1000); }, 50);
+});
+window.addEventListener('mfd-auth-ready', function () {
+  if (isAdmin()) document.getElementById('tab-rankings').style.display = '';
 });
 
 /* Start only after sign-in so each embedded dashboard sees the signed-in session. */
