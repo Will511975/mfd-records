@@ -566,6 +566,20 @@ window.addEventListener('mfd-auth-ready', function(){
     // Points of contact (vendors, agencies, people)
     var pocs = ls('mfd_contacts_v1', []);
     if(!Array.isArray(pocs)) pocs = [];
+    // Vendors saved in the Budget Tracker (every fiscal year) are included too
+    var haveP = {}; pocs.forEach(function(c){ if(c && c.name) haveP[norm(c.name).trim()] = 1; });
+    try{
+      var bkeys = [];
+      for(var bi=0; bi<localStorage.length; bi++){ if(/^mfd_budget_\d{4}$/.test(localStorage.key(bi) || '')) bkeys.push(localStorage.key(bi)); }
+      bkeys.sort().reverse();   // newest fiscal year first
+      for(var bj=0; bj<bkeys.length; bj++){
+        var bdb = JSON.parse(localStorage.getItem(bkeys[bj]) || 'null');
+        ((bdb && Array.isArray(bdb.vendors)) ? bdb.vendors : []).forEach(function(v){
+          var k = norm(v && v.name).trim(); if(!k || haveP[k]) return; haveP[k] = 1;
+          pocs = pocs.concat([{ name:v.name, person:v.contact, category:'Budget vendor', phone:v.phone, email:v.email, notes:v.notes }]);
+        });
+      }
+    }catch(e){}
     var pc = pocs.filter(function(c){
       return c && matches([c.name, c.person, c.title, c.category, c.phone, c.phone2, String(c.phone||'').replace(/\D/g,''), String(c.phone2||'').replace(/\D/g,''), c.email, c.notes].join(' '), terms);
     });

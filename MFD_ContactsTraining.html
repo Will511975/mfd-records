@@ -53,6 +53,7 @@
   .card .sub { font-size:12.5px; color:var(--ink-300); }
   .badge { display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:2px 8px; border-radius:9px; background:rgba(255,255,255,.07); color:var(--ink-500); margin-right:4px; vertical-align:middle; }
   .badge.vendor { background:rgba(245,158,11,.15); color:#fbbf24; } .badge.person { background:rgba(96,165,250,.15); color:#93c5fd; }
+  .badge.budget { background:rgba(148,163,184,.18); color:#e2e8f0; }
   .badge.agency { background:rgba(74,222,128,.13); color:#86efac; } .badge.video { background:rgba(220,38,38,.18); color:#fca5a5; } .badge.web { background:rgba(96,165,250,.15); color:#93c5fd; }
   .line { font-size:13px; display:flex; gap:8px; align-items:baseline; overflow-wrap:anywhere; }
   .line .k { font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-500); font-weight:700; min-width:46px; }
@@ -270,10 +271,47 @@ function telHref(v) { var d = String(v || '').replace(/[^\d+]/g, ''); return d ?
 function getGroups() { var g = loadArr(KEY_G).filter(function (x) { return x && x.id && x.name; }); return g.length ? g : DEFAULT_GROUPS.slice(); }
 function ensureGroups() { if (!loadArr(KEY_G).length) saveArr(KEY_G, DEFAULT_GROUPS); }
 function catOf(c) { return (c.category || '').trim() || 'Other'; }
+/* Vendors from the Budget Tracker are read live from every fiscal year's budget data, so old and new
+   vendors appear here automatically and stay current. They are managed in the Budget Tracker. */
+function budgetVendors(manual) {
+  var years = [];
+  try { for (var i = 0; i < localStorage.length; i++) { var m = /^mfd_budget_(\d{4})$/.exec(localStorage.key(i) || ''); if (m) years.push(+m[1]); } } catch (e) {}
+  years.sort(function (a, b) { return b - a; });
+  var taken = {}; manual.forEach(function (c) { taken[norm(c.name).trim()] = 1; });
+  var map = {}, order = [], spend = {};
+  function put(name, o) {
+    var k = norm(name).trim(); if (!k || taken[k]) return;
+    if (!map[k]) { map[k] = o; order.push(k); return; }
+    ['person', 'phone', 'email', 'address', 'account', 'notes', 'budgetCat'].forEach(function (f) { if (!map[k][f] && o[f]) map[k][f] = o[f]; });
+    if (map[k].fromExpenses && !o.fromExpenses) { o.fy = map[k].fy; map[k] = o; }
+  }
+  years.forEach(function (y) {
+    var db; try { db = JSON.parse(localStorage.getItem('mfd_budget_' + y) || 'null'); } catch (e) { db = null; }
+    if (!db || typeof db !== 'object') return;
+    (Array.isArray(db.vendors) ? db.vendors : []).forEach(function (v) {
+      if (v && v.name) put(v.name, { id: 'b:' + norm(v.name).trim(), source: 'budget', name: String(v.name).trim(), kind: 'Vendor', category: 'Vendors & Suppliers',
+        budgetCat: v.category || '', account: v.account || '', person: v.contact || '', phone: v.phone || '', email: v.email || '', address: v.address || '', notes: v.notes || '', fy: y });
+    });
+  });
+  years.forEach(function (y) {
+    var db; try { db = JSON.parse(localStorage.getItem('mfd_budget_' + y) || 'null'); } catch (e) { db = null; }
+    (db && Array.isArray(db.expenses) ? db.expenses : []).forEach(function (e) {
+      if (!e || !e.vendor || e.category === 'Grants') return;
+      var k = norm(e.vendor).trim(); if (!k) return;
+      spend[k] = (spend[k] || 0) + 1;
+      put(e.vendor, { id: 'b:' + k, source: 'budget', fromExpenses: true, name: String(e.vendor).trim(), kind: 'Vendor', category: 'Vendors & Suppliers', budgetCat: e.category || '', fy: y });
+    });
+  });
+  return order.map(function (k) { map[k].uses = spend[k] || 0; return map[k]; });
+}
+function allContacts() {
+  var manual = loadArr(KEY_C).filter(function (c) { return c && c.id; });
+  return manual.concat(budgetVendors(manual));
+}
 function allCats() {
   var seen = {}, out = [];
   DEFAULT_CATS.forEach(function (c) { seen[c] = 1; out.push(c); });
-  loadArr(KEY_C).forEach(function (c) { var k = catOf(c); if (!seen[k]) { seen[k] = 1; out.push(k); } });
+  allContacts().forEach(function (c) { var k = catOf(c); if (!seen[k]) { seen[k] = 1; out.push(k); } });
   return out;
 }
 
@@ -285,7 +323,7 @@ function contactMatches(c, q) {
 }
 function filteredContacts() {
   var q = $('c-search').value.trim(), kf = $('c-kindf').value, cf = $('c-catf').value;
-  return loadArr(KEY_C).filter(function (c) { return c && c.id && contactMatches(c, q) && (!kf || c.kind === kf) && (!cf || catOf(c) === cf); });
+  return allContacts().filter(function (c) { return c && c.id && contactMatches(c, q) && (!kf || c.kind === kf) && (!cf || catOf(c) === cf); });
 }
 function groupByCat(list) {
   var cats = allCats(), idx = {}; cats.forEach(function (c, i) { idx[c] = i; });
@@ -294,7 +332,8 @@ function groupByCat(list) {
     .map(function (k) { return { cat: k, items: map[k].sort(function (a, b) { return norm(a.name).localeCompare(norm(b.name)); }) }; });
 }
 function contactCard(c) {
-  var h = '<div class="card"><h3>' + esc(c.name) + '</h3><div><span class="badge ' + esc(norm(c.kind)) + '">' + esc(KIND_LABEL[c.kind] || 'Other') + '</span></div>';
+  var h = '<div class="card"><h3>' + esc(c.name) + '</h3><div><span class="badge ' + esc(norm(c.kind)) + '">' + esc(KIND_LABEL[c.kind] || 'Other') + '</span>' +
+    (c.source === 'budget' ? '<span class="badge budget">Budget Tracker</span>' : '') + '</div>';
   if (c.person || c.title) h += '<div class="sub">' + esc([c.person, c.title].filter(Boolean).join(' · ')) + '</div>';
   [['Phone', c.phone], ['Other', c.phone2]].forEach(function (p) {
     if (p[1]) { var t = telHref(p[1]); h += '<div class="line"><span class="k">' + p[0] + '</span>' + (t ? '<a class="tel" href="' + esc(t) + '">&#9742; ' + esc(fmtPhone(p[1])) + '</a>' : esc(p[1])) + '</div>'; }
@@ -302,12 +341,19 @@ function contactCard(c) {
   if (c.email) h += '<div class="line"><span class="k">Email</span><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></div>';
   var w = safeUrl(c.website); if (w) h += '<div class="line"><span class="k">Web</span><a href="' + esc(w) + '" target="_blank" rel="noopener noreferrer">' + esc(hostOf(w)) + ' &#8599;</a></div>';
   if (c.address) h += '<div class="line"><span class="k">Where</span><span>' + esc(c.address) + '</span></div>';
+  if (c.source === 'budget') {
+    if (c.account) h += '<div class="line"><span class="k">Acct</span><span>' + esc(c.account) + '</span></div>';
+    if (c.budgetCat) h += '<div class="line"><span class="k">Budget</span><span>' + esc(c.budgetCat) + '</span></div>';
+  }
   if (c.notes) h += '<div class="notes">' + esc(c.notes) + '</div>';
-  if (isAdmin()) h += '<div class="acts"><button type="button" class="btn sm" data-edit-c="' + esc(c.id) + '">Edit</button><button type="button" class="btn sm danger" data-del-c="' + esc(c.id) + '">Delete</button></div>';
+  if (c.source === 'budget') {
+    h += (c.fromExpenses ? '<div class="notes">On ' + c.uses + ' expense' + (c.uses === 1 ? '' : 's') + ' in the Budget Tracker (FY ' + esc(c.fy) + '). No contact details saved yet.</div>' : '') +
+      '<div class="acts"><a class="btn sm" href="MFD_Budget.html" style="text-decoration:none;">' + (c.fromExpenses ? 'Add details in Budget' : 'Edit in Budget') + ' &#8599;</a></div>';
+  } else if (isAdmin()) h += '<div class="acts"><button type="button" class="btn sm" data-edit-c="' + esc(c.id) + '">Edit</button><button type="button" class="btn sm danger" data-del-c="' + esc(c.id) + '">Delete</button></div>';
   return h + '</div>';
 }
 function renderContacts() {
-  var all = loadArr(KEY_C).filter(function (c) { return c && c.id; });
+  var all = allContacts();
   var sel = $('c-catf'), cur = sel.value, cats = {};
   all.forEach(function (c) { cats[catOf(c)] = 1; });
   sel.innerHTML = '<option value="">All categories</option>' + allCats().filter(function (c) { return cats[c]; }).map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
@@ -315,7 +361,7 @@ function renderContacts() {
   var list = filteredContacts();
   $('c-count').textContent = all.length ? (list.length === all.length ? all.length + ' contact' + (all.length === 1 ? '' : 's') : list.length + ' of ' + all.length + ' contacts') : '';
   if (!all.length) {
-    $('c-list').innerHTML = '<div class="empty">No contacts yet.<br>' + (isAdmin() ? 'Press <b>+ Add Contact</b> to add the first vendor, agency or person.' : 'An Admin can add vendors and points of contact here.') + '</div>';
+    $('c-list').innerHTML = '<div class="empty">No contacts yet.<br>' + (isAdmin() ? 'Press <b>+ Add Contact</b> to add the first agency or person. Vendors from the Budget Tracker appear here automatically.' : 'Vendors from the Budget Tracker appear here automatically; an Admin can add other points of contact.') + '</div>';
     return;
   }
   if (!list.length) { $('c-list').innerHTML = '<div class="empty">No contacts match your search.</div>'; return; }
