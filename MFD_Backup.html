@@ -287,7 +287,7 @@
 
   <div class="restore-bar">
     <div class="restore-title">Restore From Backup</div>
-    <div class="restore-sub">Drag one or more .json backup files here to load them back into this browser. The combined apparatus file and the combined Roster &amp; Time Card file are matched by their contents; every other module is matched by filename &mdash; use files straight from Backup All or a module's own Export button. (Page files are not restored here &mdash; they are re-published through GitHub.)</div>
+    <div class="restore-sub">Drag one or more .json backup files here to load them back into this browser. The combined apparatus file, the combined Roster &amp; Time Card file and the Contacts &amp; Training file are matched by their contents; every other module is matched by filename &mdash; use files straight from Backup All or a module's own Export button. (Page files are not restored here &mdash; they are re-published through GitHub.)</div>
     <div class="dropzone" id="dropzone">
       <div>&#11014; <strong>Drag .json files here</strong>, or click to choose</div>
     </div>
@@ -402,6 +402,16 @@ document.getElementById('btnBackupAll').addEventListener('click', ()=>{
   if(supplyLocker){
     downloads.push({ filename:'MFD_SupplyLocker-'+stamp+'.json', data: JSON.parse(supplyLocker) });
   }
+
+  // Contacts & Training — points of contact, training links and training
+  // groups, combined into one file.
+  (function(){
+    const rd = k => { try{ const v = JSON.parse(localStorage.getItem(k)||'null'); return Array.isArray(v) ? v : null; }catch(e){ return null; } };
+    const c = rd('mfd_contacts_v1'), l = rd('mfd_training_links_v1'), g = rd('mfd_training_groups_v1');
+    if((c && c.length) || (l && l.length) || (g && g.length)){
+      downloads.push({ filename:'MFD_ContactsTraining-'+stamp+'.json', data:{ generatedAt:new Date().toISOString(), contacts:c||[], trainingLinks:l||[], trainingGroups:g||[] } });
+    }
+  })();
 
   const statusEl = document.getElementById('backupStatus');
   if(downloads.length === 0){
@@ -580,6 +590,15 @@ function handleRestoreFiles(fileList){
         if(r.parsed.roster !== undefined){ anyRecognized = true; plan.push({ key:'mfd_members_v5', value:r.parsed.roster, label:'roster' }); }
         if(r.parsed.timecards !== undefined){ anyRecognized = true; plan.push({ key:'mantua_fd_timecards_v1', value:r.parsed.timecards, label:'timecards' }); }
         if(!anyRecognized) unrecognized.push(name + ' (no recognizable roster/timecards data inside)');
+        return;
+      }
+
+      // Contacts & Training — MFD_ContactsTraining-YYMMDD.json (Backup All).
+      // Detected by content (contacts / trainingLinks / trainingGroups arrays).
+      if(r.parsed && typeof r.parsed === 'object' && !Array.isArray(r.parsed) && (Array.isArray(r.parsed.contacts) || Array.isArray(r.parsed.trainingLinks) || Array.isArray(r.parsed.trainingGroups))){
+        if(Array.isArray(r.parsed.contacts)) plan.push({ key:'mfd_contacts_v1', value:r.parsed.contacts, label:'points of contact' });
+        if(Array.isArray(r.parsed.trainingLinks)) plan.push({ key:'mfd_training_links_v1', value:r.parsed.trainingLinks, label:'training links' });
+        if(Array.isArray(r.parsed.trainingGroups)) plan.push({ key:'mfd_training_groups_v1', value:r.parsed.trainingGroups, label:'training groups' });
         return;
       }
 

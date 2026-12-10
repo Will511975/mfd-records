@@ -444,6 +444,20 @@
       <span class="card-arrow">›</span>
     </a>
 
+    <!-- Contacts & Training -->
+    <a class="card" href="MFD_ContactsTraining.html">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Contacts &amp; Training</div>
+        <div class="card-subtitle">MFD_ContactsTraining.html &mdash; Points of Contact (vendors &amp; agencies) and Training Links (websites &amp; videos by group)</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </a>
+
   </div>
 
 </main>
@@ -547,6 +561,23 @@ window.addEventListener('mfd-auth-ready', function(){
           + esc([r.businessName ? r.address : '', r.owner ? 'Owner: '+r.owner : ''].filter(Boolean).join(' · '))+'</span></a></div>';
       });
       if(ad.length > LIMIT) html += '<div class="sr-more">+ '+(ad.length-LIMIT)+' more &mdash; refine your search</div>';
+    }
+
+    // Points of contact (vendors, agencies, people)
+    var pocs = ls('mfd_contacts_v1', []);
+    if(!Array.isArray(pocs)) pocs = [];
+    var pc = pocs.filter(function(c){
+      return c && matches([c.name, c.person, c.title, c.category, c.phone, c.phone2, String(c.phone||'').replace(/\D/g,''), String(c.phone2||'').replace(/\D/g,''), c.email, c.notes].join(' '), terms);
+    });
+    if(pc.length){
+      any = true; html += '<div class="sr-group">Points of contact</div>';
+      pc.slice(0, LIMIT).forEach(function(c){
+        var tel = String(c.phone||'').replace(/[^\d+]/g,'');
+        html += '<div class="sr-row"><a class="sr-main" href="MFD_ContactsTraining.html?tab=contacts&q='+encodeURIComponent(c.name||'')+'"><b>'+esc(c.name)+'</b><span>'
+          + esc([c.person, c.category].filter(Boolean).join(' · '))+'</span></a>'
+          + (tel ? '<a class="sr-tel" href="tel:'+esc(tel)+'">&#9742; '+esc(c.phone)+'</a>' : '') + '</div>';
+      });
+      if(pc.length > LIMIT) html += '<div class="sr-more">+ '+(pc.length-LIMIT)+' more &mdash; refine your search</div>';
     }
 
     if(!any) html = '<div class="sr-none">No matches for &ldquo;'+esc(q)+'&rdquo;.</div>';

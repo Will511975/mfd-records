@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark" />
+<title>Mantua Fire Department – Contacts &amp; Training</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy-950:#080e1e; --navy-900:#0f172a; --navy-800:#1e293b; --navy-700:#334155; --navy-600:#475569;
+    --red:#dc2626; --red-400:#f87171; --gold:#f59e0b; --green:#4ade80; --blue:#60a5fa;
+    --ink-100:#f1f5f9; --ink-300:#cbd5e1; --ink-500:#94a3b8;
+  }
+  html, body { min-height:100%; font-family:'Inter', system-ui, sans-serif; background:var(--navy-950); color:var(--ink-100); }
+  button, input, select, textarea { font-family:inherit; }
+  a { color:var(--blue); }
+  header { background:linear-gradient(180deg, var(--navy-900) 0%, var(--navy-950) 100%); border-bottom:3px solid var(--red); }
+  .header-inner { padding:14px 24px; display:flex; align-items:center; gap:14px; }
+  .shield { flex-shrink:0; width:38px; height:44px; }
+  .header-text-block { flex:1; min-width:0; }
+  .header-dept { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-500); }
+  .header-title { font-size:17px; font-weight:900; line-height:1.2; }
+  .header-subtitle { font-size:11px; color:var(--red); font-weight:600; margin-top:2px; }
+  .header-back { display:flex; align-items:center; gap:6px; flex-shrink:0; padding:6px 14px; border-radius:7px; background:rgba(255,255,255,.05);
+    border:1px solid var(--navy-700); color:var(--ink-500); font-size:12px; font-weight:600; text-decoration:none; }
+  .header-back:hover { background:rgba(255,255,255,.09); color:var(--ink-100); border-color:#475569; }
+  .tab-bar { display:flex; gap:4px; padding:10px 24px 0; border-bottom:1px solid var(--navy-700); overflow-x:auto; }
+  .tab { display:flex; align-items:center; gap:8px; white-space:nowrap; padding:10px 18px; border-radius:8px 8px 0 0; border:none; border-bottom:3px solid transparent;
+    font-size:.875rem; font-weight:700; color:var(--ink-500); background:transparent; cursor:pointer; flex:0 0 auto; }
+  .tab:hover { color:var(--ink-100); background:rgba(255,255,255,.04); }
+  .tab.active { color:#f87171; background:rgba(220,38,38,.1); border-bottom:3px solid var(--red); }
+  main { padding:18px 24px 90px; max-width:1300px; margin:0 auto; }
+  .panel { display:none; } .panel.active { display:block; }
+  .bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }
+  .bar .grow { flex:1 1 220px; min-width:160px; }
+  .inp, .sel, .ta { width:100%; background:var(--navy-800); border:1px solid var(--navy-700); border-radius:8px; color:var(--ink-100); font-size:13.5px; padding:9px 11px; }
+  .inp:focus, .sel:focus, .ta:focus { outline:2px solid var(--blue); outline-offset:1px; border-color:var(--blue); }
+  .ta { min-height:70px; resize:vertical; }
+  .bar .sel { width:auto; }
+  .btn { font-size:13px; font-weight:700; border-radius:8px; padding:9px 14px; border:1px solid var(--navy-700); background:var(--navy-800); color:var(--ink-100); cursor:pointer; white-space:nowrap; }
+  .btn:hover { border-color:#475569; background:#243349; }
+  .btn.primary { background:var(--red); border-color:var(--red); color:#fff; } .btn.primary:hover { background:#b91c1c; }
+  .btn.sm { font-size:12px; padding:5px 10px; } .btn.danger { color:var(--red-400); }
+  .count { font-size:12px; color:var(--ink-500); margin:0 0 10px; }
+  .grp-h { font-size:12px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-500); margin:20px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--navy-700); display:flex; justify-content:space-between; }
+  .grp-h:first-child { margin-top:4px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
+  .card { background:var(--navy-900); border:1px solid var(--navy-700); border-radius:11px; padding:13px 14px; display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .card h3 { font-size:15px; font-weight:800; line-height:1.3; overflow-wrap:anywhere; }
+  .card .sub { font-size:12.5px; color:var(--ink-300); }
+  .badge { display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:2px 8px; border-radius:9px; background:rgba(255,255,255,.07); color:var(--ink-500); margin-right:4px; vertical-align:middle; }
+  .badge.vendor { background:rgba(245,158,11,.15); color:#fbbf24; } .badge.person { background:rgba(96,165,250,.15); color:#93c5fd; }
+  .badge.agency { background:rgba(74,222,128,.13); color:#86efac; } .badge.video { background:rgba(220,38,38,.18); color:#fca5a5; } .badge.web { background:rgba(96,165,250,.15); color:#93c5fd; }
+  .line { font-size:13px; display:flex; gap:8px; align-items:baseline; overflow-wrap:anywhere; }
+  .line .k { font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-500); font-weight:700; min-width:46px; }
+  .line a { font-weight:600; text-decoration:none; } .line a:hover { text-decoration:underline; }
+  .tel { font-weight:700; }
+  .notes { font-size:12.5px; color:var(--ink-300); line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; border-top:1px solid rgba(255,255,255,.06); padding-top:6px; margin-top:2px; }
+  .acts { display:flex; gap:6px; margin-top:auto; padding-top:6px; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+  .chip { font-size:12.5px; font-weight:700; padding:6px 13px; border-radius:16px; border:1px solid var(--navy-700); background:var(--navy-800); color:var(--ink-300); cursor:pointer; }
+  .chip:hover { border-color:#475569; } .chip.on { background:rgba(220,38,38,.16); border-color:var(--red); color:#fecaca; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:9px; background:rgba(96,165,250,.13); color:#93c5fd; margin:0 4px 4px 0; }
+  .linkcard { flex-direction:row; gap:12px; align-items:flex-start; }
+  .lic { flex:0 0 36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:17px; background:rgba(96,165,250,.13); }
+  .lic.video { background:rgba(220,38,38,.18); }
+  .lbody { flex:1; min-width:0; display:flex; flex-direction:column; gap:5px; }
+  .host { font-size:11.5px; color:var(--ink-500); overflow-wrap:anywhere; }
+  .empty { text-align:center; padding:44px 16px; color:var(--ink-500); font-size:14px; line-height:1.6; border:1px dashed var(--navy-700); border-radius:11px; }
+  .adminnote { font-size:11.5px; color:var(--ink-500); margin-top:18px; }
+  /* modals */
+  .ovl { position:fixed; inset:0; background:rgba(2,6,23,.72); display:none; align-items:flex-start; justify-content:center; z-index:1000; padding:24px 12px; overflow-y:auto; }
+  .ovl.open { display:flex; }
+  .modal { background:var(--navy-900); border:1px solid var(--navy-700); border-radius:13px; width:100%; max-width:600px; box-shadow:0 24px 60px rgba(0,0,0,.55); }
+  .mh { display:flex; align-items:center; justify-content:space-between; padding:14px 18px; border-bottom:1px solid var(--navy-700); }
+  .mh h2 { font-size:16px; font-weight:800; } .mx { background:none; border:none; color:var(--ink-500); font-size:22px; line-height:1; cursor:pointer; padding:2px 8px; }
+  .mb { padding:16px 18px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .mb .full { grid-column:1 / -1; }
+  .mf { display:flex; justify-content:flex-end; gap:8px; padding:12px 18px; border-top:1px solid var(--navy-700); }
+  label.lab { display:block; font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-500); margin-bottom:5px; }
+  .gchecks { display:flex; flex-wrap:wrap; gap:8px; }
+  .gcheck { display:flex; align-items:center; gap:7px; font-size:13px; background:var(--navy-800); border:1px solid var(--navy-700); border-radius:8px; padding:6px 10px; cursor:pointer; }
+  .gcheck input { width:16px; height:16px; accent-color:var(--red); }
+  .hint { font-size:11.5px; color:var(--ink-500); line-height:1.5; margin-top:4px; }
+  .grow-row { display:flex; gap:6px; align-items:center; margin-bottom:8px; }
+  .grow-row .inp { flex:1; }
+  #ct-toast { position:fixed; left:50%; bottom:84px; transform:translateX(-50%); background:#0f766e; color:#fff; font-size:13px; font-weight:700; padding:10px 18px; border-radius:9px; z-index:2000; display:none; box-shadow:0 8px 24px rgba(0,0,0,.4); }
+  #ct-toast.err { background:#b91c1c; }
+  #ct-print-root { display:none; }
+  @media (max-width:640px) {
+    .header-inner { padding:12px 14px; flex-wrap:wrap; } .tab-bar { padding:8px 10px 0; } .tab { padding:9px 12px; }
+    main { padding:14px 12px 90px; } .mb { grid-template-columns:1fr; } .grid { grid-template-columns:1fr; }
+  }
+  @media print {
+    body.ct-printing > *:not(#ct-print-root) { display:none !important; }
+    body.ct-printing #ct-print-root { display:block !important; }
+    html.ct-printing, body.ct-printing { background:#fff !important; color:#000 !important; }
+    @page { size:portrait; margin:0.5in; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+  .pr-wrap { font-family:Arial, Helvetica, sans-serif; color:#000; font-size:11px; line-height:1.35; }
+  .pr-hdr { border-bottom:3px solid #b91c1c; padding-bottom:8px; margin-bottom:10px; }
+  .pr-hdr .o { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:#555; } .pr-hdr .t { font-size:19px; font-weight:700; } .pr-hdr .d { font-size:10px; color:#444; margin-top:2px; }
+  .pr-h { font-size:12.5px; font-weight:700; border-bottom:1px solid #999; margin:14px 0 4px; padding-bottom:2px; }
+  table.pr { width:100%; border-collapse:collapse; font-size:10.5px; }
+  table.pr th { background:#ddd; text-align:left; padding:4px 6px; border:1px solid #999; font-size:10px; }
+  table.pr td { padding:4px 6px; border:1px solid #ccc; vertical-align:top; } table.pr tr { page-break-inside:avoid; }
+  .pr-sec { page-break-inside:auto; }
+</style>
+</head>
+<body>
+<div id="mfdAuthGate"></div>
+<div id="mfdAppContent" style="display:none;">
+
+<header>
+  <div class="header-inner">
+    <svg class="shield" viewBox="0 0 64 74" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M32 2 L60 14 L60 36 C60 54 32 72 32 72 C32 72 4 54 4 36 L4 14 Z" fill="rgba(220,38,38,0.15)" stroke="rgba(220,38,38,0.5)" stroke-width="1.5"/>
+      <path d="M32 56 C24 52 20 44 24 36 C26 40 30 38 29 32 C33 36 35 30 32 24 C38 28 42 36 40 44 C44 40 44 34 42 30 C48 36 50 46 44 54 C42 58 36 60 32 56Z" fill="rgba(248,113,113,0.85)"/>
+    </svg>
+    <div class="header-text-block">
+      <div class="header-dept">Mantua Township</div>
+      <div class="header-title">&#128199; Contacts &amp; Training</div>
+      <div class="header-subtitle">Points of Contact and Training Links</div>
+    </div>
+    <a href="index.html" class="header-back">&larr; Back to Hub</a>
+  </div>
+</header>
+
+<div class="tab-bar" role="tablist">
+  <button type="button" class="tab active" id="tab-contacts" role="tab" aria-selected="true" data-tab="contacts">&#128222; Points of Contact</button>
+  <button type="button" class="tab" id="tab-training" role="tab" aria-selected="false" data-tab="training">&#127891; Training Links</button>
+</div>
+
+<main>
+  <!-- ═════════ Points of Contact ═════════ -->
+  <section class="panel active" id="panel-contacts" role="tabpanel" aria-labelledby="tab-contacts">
+    <div class="bar">
+      <div class="grow"><input class="inp" id="c-search" type="search" placeholder="Search name, contact person, phone, email, notes&hellip;" aria-label="Search contacts"></div>
+      <select class="sel" id="c-kindf" aria-label="Filter by type">
+        <option value="">All types</option><option value="Vendor">Vendors / Companies</option><option value="Person">People</option><option value="Agency">Agencies / Government</option><option value="Other">Other</option>
+      </select>
+      <select class="sel" id="c-catf" aria-label="Filter by category"><option value="">All categories</option></select>
+      <button type="button" class="btn" id="c-print">&#128424; Print</button>
+      <button type="button" class="btn primary admin-only" id="c-add" style="display:none;">+ Add Contact</button>
+    </div>
+    <div class="count" id="c-count"></div>
+    <div id="c-list"></div>
+  </section>
+
+  <!-- ═════════ Training Links ═════════ -->
+  <section class="panel" id="panel-training" role="tabpanel" aria-labelledby="tab-training">
+    <div class="bar">
+      <div class="grow"><input class="inp" id="l-search" type="search" placeholder="Search training links&hellip;" aria-label="Search training links"></div>
+      <select class="sel" id="l-typef" aria-label="Filter by type">
+        <option value="">Websites &amp; videos</option><option value="Website">Websites only</option><option value="Video">Videos only</option>
+      </select>
+      <button type="button" class="btn admin-only" id="l-groups" style="display:none;">Manage Groups</button>
+      <button type="button" class="btn primary admin-only" id="l-add" style="display:none;">+ Add Link</button>
+    </div>
+    <div class="chips" id="l-chips" role="group" aria-label="Filter by group"></div>
+    <div class="count" id="l-count"></div>
+    <div id="l-list"></div>
+  </section>
+
+  <p class="adminnote" id="adminnote"></p>
+</main>
+
+<!-- Contact modal -->
+<div class="ovl" id="m-contact" role="dialog" aria-modal="true" aria-labelledby="mc-title">
+  <div class="modal">
+    <div class="mh"><h2 id="mc-title">Add Contact</h2><button type="button" class="mx" data-close="m-contact" aria-label="Close">&times;</button></div>
+    <div class="mb">
+      <div class="full"><label class="lab" for="c-name">Name (company, agency or person) *</label><input class="inp" id="c-name" maxlength="120" placeholder="e.g. Valley Radio, Box Elder Dispatch, Jane Smith"></div>
+      <div><label class="lab" for="c-kind">Type *</label>
+        <select class="sel inp" id="c-kind"><option value="Vendor">Vendor / Company</option><option value="Person">Person</option><option value="Agency">Agency / Government</option><option value="Other">Other</option></select></div>
+      <div><label class="lab" for="c-cat">Category</label><input class="inp" id="c-cat" list="c-catlist" maxlength="60" placeholder="e.g. Vendors &amp; Suppliers"><datalist id="c-catlist"></datalist></div>
+      <div><label class="lab" for="c-person">Contact person</label><input class="inp" id="c-person" maxlength="100" placeholder="Who to ask for"></div>
+      <div><label class="lab" for="c-title2">Title / role</label><input class="inp" id="c-title2" maxlength="100" placeholder="e.g. Sales rep, Dispatcher"></div>
+      <div><label class="lab" for="c-phone">Phone</label><input class="inp" id="c-phone" type="tel" maxlength="30" placeholder="(435) 555-0100"></div>
+      <div><label class="lab" for="c-phone2">Other phone / after hours</label><input class="inp" id="c-phone2" type="tel" maxlength="30" placeholder="(435) 555-0101"></div>
+      <div><label class="lab" for="c-email">Email</label><input class="inp" id="c-email" type="email" maxlength="120" placeholder="name@example.com" autocomplete="off"></div>
+      <div><label class="lab" for="c-web">Website</label><input class="inp" id="c-web" maxlength="300" placeholder="example.com" autocomplete="off"></div>
+      <div class="full"><label class="lab" for="c-addr">Address</label><input class="inp" id="c-addr" maxlength="200" placeholder="Street, city"></div>
+      <div class="full"><label class="lab" for="c-notes">Notes</label><textarea class="ta" id="c-notes" maxlength="1500" placeholder="Account number, hours, what to call them for&hellip;"></textarea></div>
+    </div>
+    <div class="mf"><button type="button" class="btn" data-close="m-contact">Cancel</button><button type="button" class="btn primary" id="c-save">Save Contact</button></div>
+  </div>
+</div>
+
+<!-- Training link modal -->
+<div class="ovl" id="m-link" role="dialog" aria-modal="true" aria-labelledby="ml-title">
+  <div class="modal">
+    <div class="mh"><h2 id="ml-title">Add Training Link</h2><button type="button" class="mx" data-close="m-link" aria-label="Close">&times;</button></div>
+    <div class="mb">
+      <div class="full"><label class="lab" for="l-title">Title *</label><input class="inp" id="l-title" maxlength="140" placeholder="e.g. Hose Evolutions Basics"></div>
+      <div class="full"><label class="lab" for="l-url">Web address (URL) *</label><input class="inp" id="l-url" maxlength="500" placeholder="https://www.youtube.com/watch?v=&hellip;" autocomplete="off"></div>
+      <div><label class="lab" for="l-type">Type</label><select class="sel inp" id="l-type"><option value="Website">&#127760; Website</option><option value="Video">&#9654; Video</option></select>
+        <div class="hint">YouTube and Vimeo links are marked as video for you.</div></div>
+      <div class="full"><label class="lab">Groups this is for</label><div class="gchecks" id="l-gchecks"></div><div class="hint">Pick one or more. Admins can add or rename groups with Manage Groups.</div></div>
+      <div class="full"><label class="lab" for="l-desc">Description</label><textarea class="ta" id="l-desc" maxlength="800" placeholder="What it covers, how long it takes, what to watch for&hellip;"></textarea></div>
+    </div>
+    <div class="mf"><button type="button" class="btn" data-close="m-link">Cancel</button><button type="button" class="btn primary" id="l-save">Save Link</button></div>
+  </div>
+</div>
+
+<!-- Group manager modal -->
+<div class="ovl" id="m-groups" role="dialog" aria-modal="true" aria-labelledby="mg-title">
+  <div class="modal">
+    <div class="mh"><h2 id="mg-title">Manage Groups</h2><button type="button" class="mx" data-close="m-groups" aria-label="Close">&times;</button></div>
+    <div style="padding:16px 18px;">
+      <div class="hint" style="margin:0 0 12px;">Groups are the sections on the Training Links tab. Rename them here, change the order, or remove ones you do not use. Removing a group only removes the tag from its links.</div>
+      <div id="mg-list"></div>
+      <div class="grow-row" style="margin-top:12px;"><input class="inp" id="mg-new" maxlength="60" placeholder="New group name"><button type="button" class="btn" id="mg-add">Add Group</button></div>
+    </div>
+    <div class="mf"><button type="button" class="btn primary" data-close="m-groups">Done</button></div>
+  </div>
+</div>
+
+<div id="ct-toast" role="status" aria-live="polite"></div>
+</div>
+<div id="ct-print-root"></div>
+
+<script>
+(function () {
+'use strict';
+var KEY_C = 'mfd_contacts_v1', KEY_L = 'mfd_training_links_v1', KEY_G = 'mfd_training_groups_v1';
+var DEFAULT_GROUPS = [
+  { id:'g_everyone', name:'Everyone' }, { id:'g_probationary', name:'Probationary' }, { id:'g_ff1', name:'Firefighter I' },
+  { id:'g_ff2', name:'Firefighter II' }, { id:'g_ems', name:'EMS' }, { id:'g_wildland', name:'Wildland' }, { id:'g_officers', name:'Officers' }
+];
+var DEFAULT_CATS = ['Fire & EMS', 'Dispatch & Mutual Aid', 'Town & County', 'Utilities', 'Medical', 'Vendors & Suppliers', 'Other'];
+var KIND_LABEL = { Vendor:'Vendor / Company', Person:'Person', Agency:'Agency / Government', Other:'Other' };
+
+function $(id) { return document.getElementById(id); }
+function esc(t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function isAdmin() { return !!(window.MFD_AUTH && window.MFD_AUTH.role === 'admin'); }
+function uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function loadArr(k) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+function saveArr(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { toast('Could not save. Your browser storage may be full.', true); return false; } }
+var toastT = null;
+function toast(msg, err) { var t = $('ct-toast'); t.textContent = msg; t.className = err ? 'err' : ''; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(function () { t.style.display = 'none'; }, 2600); }
+function needAdmin() {
+  if (isAdmin()) return true;
+  alert('Only Admin accounts can make this change. Ask your department Admin to add or change contacts and training links.');
+  return false;
+}
+function norm(s) { return String(s == null ? '' : s).toLowerCase(); }
+
+/* ---- links and phone numbers ---- */
+function safeUrl(raw) {
+  var u = String(raw || '').trim(); if (!u) return '';
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u.replace(/^\/+/, '');
+  try { var x = new URL(u); if (x.protocol !== 'https:' && x.protocol !== 'http:') return ''; if (!x.hostname || x.hostname.indexOf('.') < 0) return ''; return x.href; } catch (e) { return ''; }
+}
+function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+function isVideoUrl(u) { return /(^|\.)(youtube\.com|youtu\.be|vimeo\.com|youtube-nocookie\.com)$/i.test(hostOf(u)); }
+function fmtPhone(v) {
+  var d = String(v || '').replace(/\D/g, '');
+  if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
+  if (d.length === 10) return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+  return String(v || '').trim();
+}
+function telHref(v) { var d = String(v || '').replace(/[^\d+]/g, ''); return d ? 'tel:' + d : ''; }
+
+/* ---- data ---- */
+function getGroups() { var g = loadArr(KEY_G).filter(function (x) { return x && x.id && x.name; }); return g.length ? g : DEFAULT_GROUPS.slice(); }
+function ensureGroups() { if (!loadArr(KEY_G).length) saveArr(KEY_G, DEFAULT_GROUPS); }
+function catOf(c) { return (c.category || '').trim() || 'Other'; }
+function allCats() {
+  var seen = {}, out = [];
+  DEFAULT_CATS.forEach(function (c) { seen[c] = 1; out.push(c); });
+  loadArr(KEY_C).forEach(function (c) { var k = catOf(c); if (!seen[k]) { seen[k] = 1; out.push(k); } });
+  return out;
+}
+
+/* ═════════ Points of Contact ═════════ */
+function contactMatches(c, q) {
+  if (!q) return true;
+  var hay = norm([c.name, c.person, c.title, c.category, c.phone, c.phone2, String(c.phone || '').replace(/\D/g, ''), String(c.phone2 || '').replace(/\D/g, ''), c.email, c.website, c.address, c.notes, KIND_LABEL[c.kind]].join(' '));
+  return norm(q).split(/\s+/).filter(Boolean).every(function (t) { return hay.indexOf(t) >= 0; });
+}
+function filteredContacts() {
+  var q = $('c-search').value.trim(), kf = $('c-kindf').value, cf = $('c-catf').value;
+  return loadArr(KEY_C).filter(function (c) { return c && c.id && contactMatches(c, q) && (!kf || c.kind === kf) && (!cf || catOf(c) === cf); });
+}
+function groupByCat(list) {
+  var cats = allCats(), idx = {}; cats.forEach(function (c, i) { idx[c] = i; });
+  var map = {}; list.forEach(function (c) { var k = catOf(c); (map[k] = map[k] || []).push(c); });
+  return Object.keys(map).sort(function (a, b) { return (idx[a] == null ? 999 : idx[a]) - (idx[b] == null ? 999 : idx[b]) || a.localeCompare(b); })
+    .map(function (k) { return { cat: k, items: map[k].sort(function (a, b) { return norm(a.name).localeCompare(norm(b.name)); }) }; });
+}
+function contactCard(c) {
+  var h = '<div class="card"><h3>' + esc(c.name) + '</h3><div><span class="badge ' + esc(norm(c.kind)) + '">' + esc(KIND_LABEL[c.kind] || 'Other') + '</span></div>';
+  if (c.person || c.title) h += '<div class="sub">' + esc([c.person, c.title].filter(Boolean).join(' · ')) + '</div>';
+  [['Phone', c.phone], ['Other', c.phone2]].forEach(function (p) {
+    if (p[1]) { var t = telHref(p[1]); h += '<div class="line"><span class="k">' + p[0] + '</span>' + (t ? '<a class="tel" href="' + esc(t) + '">&#9742; ' + esc(fmtPhone(p[1])) + '</a>' : esc(p[1])) + '</div>'; }
+  });
+  if (c.email) h += '<div class="line"><span class="k">Email</span><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></div>';
+  var w = safeUrl(c.website); if (w) h += '<div class="line"><span class="k">Web</span><a href="' + esc(w) + '" target="_blank" rel="noopener noreferrer">' + esc(hostOf(w)) + ' &#8599;</a></div>';
+  if (c.address) h += '<div class="line"><span class="k">Where</span><span>' + esc(c.address) + '</span></div>';
+  if (c.notes) h += '<div class="notes">' + esc(c.notes) + '</div>';
+  if (isAdmin()) h += '<div class="acts"><button type="button" class="btn sm" data-edit-c="' + esc(c.id) + '">Edit</button><button type="button" class="btn sm danger" data-del-c="' + esc(c.id) + '">Delete</button></div>';
+  return h + '</div>';
+}
+function renderContacts() {
+  var all = loadArr(KEY_C).filter(function (c) { return c && c.id; });
+  var sel = $('c-catf'), cur = sel.value, cats = {};
+  all.forEach(function (c) { cats[catOf(c)] = 1; });
+  sel.innerHTML = '<option value="">All categories</option>' + allCats().filter(function (c) { return cats[c]; }).map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
+  sel.value = cats[cur] ? cur : '';
+  var list = filteredContacts();
+  $('c-count').textContent = all.length ? (list.length === all.length ? all.length + ' contact' + (all.length === 1 ? '' : 's') : list.length + ' of ' + all.length + ' contacts') : '';
+  if (!all.length) {
+    $('c-list').innerHTML = '<div class="empty">No contacts yet.<br>' + (isAdmin() ? 'Press <b>+ Add Contact</b> to add the first vendor, agency or person.' : 'An Admin can add vendors and points of contact here.') + '</div>';
+    return;
+  }
+  if (!list.length) { $('c-list').innerHTML = '<div class="empty">No contacts match your search.</div>'; return; }
+  $('c-list').innerHTML = groupByCat(list).map(function (g) {
+    return '<div class="grp-h"><span>' + esc(g.cat) + '</span><span>' + g.items.length + '</span></div><div class="grid">' + g.items.map(contactCard).join('') + '</div>';
+  }).join('');
+}
+var editingC = null;
+function openContact(id) {
+  if (!needAdmin()) return;
+  editingC = id || null;
+  var c = id ? loadArr(KEY_C).filter(function (x) { return x.id === id; })[0] : null;
+  if (id && !c) return;
+  $('mc-title').textContent = c ? 'Edit Contact' : 'Add Contact';
+  $('c-catlist').innerHTML = allCats().map(function (x) { return '<option value="' + esc(x) + '">'; }).join('');
+  $('c-name').value = c ? c.name || '' : ''; $('c-kind').value = c ? c.kind || 'Vendor' : 'Vendor';
+  $('c-cat').value = c ? (c.category || '') : ''; $('c-person').value = c ? c.person || '' : ''; $('c-title2').value = c ? c.title || '' : '';
+  $('c-phone').value = c ? c.phone || '' : ''; $('c-phone2').value = c ? c.phone2 || '' : ''; $('c-email').value = c ? c.email || '' : '';
+  $('c-web').value = c ? c.website || '' : ''; $('c-addr').value = c ? c.address || '' : ''; $('c-notes').value = c ? c.notes || '' : '';
+  openModal('m-contact'); $('c-name').focus();
+}
+function saveContact() {
+  if (!needAdmin()) return;
+  var name = $('c-name').value.trim(), phone = $('c-phone').value.trim(), phone2 = $('c-phone2').value.trim(), email = $('c-email').value.trim(), webRaw = $('c-web').value.trim();
+  if (!name) { toast('Please enter a name.', true); $('c-name').focus(); return; }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('That email address does not look right.', true); $('c-email').focus(); return; }
+  var web = ''; if (webRaw) { web = safeUrl(webRaw); if (!web) { toast('That website address does not look right.', true); $('c-web').focus(); return; } }
+  if (!phone && !phone2 && !email && !web) { toast('Add at least a phone number, email or website.', true); $('c-phone').focus(); return; }
+  var now = new Date().toISOString(), list = loadArr(KEY_C), existing = editingC ? list.filter(function (x) { return x.id === editingC; })[0] : null;
+  var obj = {
+    id: existing ? existing.id : uid('c'), name: name, kind: $('c-kind').value, category: $('c-cat').value.trim(),
+    person: $('c-person').value.trim(), title: $('c-title2').value.trim(), phone: fmtPhone(phone), phone2: fmtPhone(phone2), email: email, website: web,
+    address: $('c-addr').value.trim(), notes: $('c-notes').value.trim(), createdAt: existing ? existing.createdAt : now, updatedAt: now
+  };
+  if (existing) list = list.map(function (x) { return x.id === existing.id ? obj : x; }); else list.push(obj);
+  if (!saveArr(KEY_C, list)) return;
+  closeModal('m-contact'); renderContacts(); toast(existing ? 'Contact updated.' : 'Contact added.');
+}
+function deleteContact(id) {
+  if (!needAdmin()) return;
+  var list = loadArr(KEY_C), i = -1; list.forEach(function (x, n) { if (x.id === id) i = n; });
+  if (i < 0) return;
+  var gone = list[i];
+  if (!confirm('Delete "' + gone.name + '" from Points of Contact?')) return;
+  list.splice(i, 1); if (!saveArr(KEY_C, list)) return; renderContacts();
+  if (window.mfdUndo) window.mfdUndo('Contact deleted', function () { var l = loadArr(KEY_C); l.splice(Math.min(i, l.length), 0, gone); saveArr(KEY_C, l); renderContacts(); });
+}
+function printContacts() {
+  var list = filteredContacts();
+  if (!list.length) { toast('Nothing to print.', true); return; }
+  var today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  var h = '<div class="pr-wrap"><div class="pr-hdr"><div class="o">Mantua Fire Department</div><div class="t">Points of Contact</div><div class="d">Printed ' + esc(today) + ' &middot; ' + list.length + ' contact' + (list.length === 1 ? '' : 's') + '</div></div>';
+  groupByCat(list).forEach(function (g) {
+    h += '<div class="pr-sec"><div class="pr-h">' + esc(g.cat) + '</div><table class="pr"><thead><tr><th style="width:27%">Name</th><th style="width:20%">Contact</th><th style="width:21%">Phone</th><th>Email / Website / Notes</th></tr></thead><tbody>';
+    g.items.forEach(function (c) {
+      var w = safeUrl(c.website);
+      h += '<tr><td><b>' + esc(c.name) + '</b><br>' + esc(KIND_LABEL[c.kind] || '') + '</td><td>' + esc([c.person, c.title].filter(Boolean).join(', ')) + '</td><td>' + esc([c.phone, c.phone2 ? c.phone2 + ' (other)' : ''].filter(Boolean).join('\n')).replace(/\n/g, '<br>') + '</td><td>' +
+        esc([c.email, w ? hostOf(w) : '', c.address].filter(Boolean).join('  ·  ')) + (c.notes ? '<br><i>' + esc(c.notes) + '</i>' : '') + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+  });
+  $('ct-print-root').innerHTML = h + '</div>';
+  document.body.classList.add('ct-printing'); document.documentElement.classList.add('ct-printing');
+  setTimeout(function () { window.print(); setTimeout(function () { document.body.classList.remove('ct-printing'); document.documentElement.classList.remove('ct-printing'); $('ct-print-root').innerHTML = ''; }, 1000); }, 60);
+}
+
+/* ═════════ Training Links ═════════ */
+var groupFilter = '';
+function linkMatches(l, q) {
+  if (!q) return true;
+  var names = (l.groups || []).map(function (id) { var g = getGroups().filter(function (x) { return x.id === id; })[0]; return g ? g.name : ''; }).join(' ');
+  var hay = norm([l.title, l.description, l.url, hostOf(l.url), l.type, names].join(' '));
+  return norm(q).split(/\s+/).filter(Boolean).every(function (t) { return hay.indexOf(t) >= 0; });
+}
+function linkCard(l, groups) {
+  var u = safeUrl(l.url), video = l.type === 'Video';
+  var tags = (l.groups || []).map(function (id) { var g = groups.filter(function (x) { return x.id === id; })[0]; return g ? '<span class="tag">' + esc(g.name) + '</span>' : ''; }).join('');
+  var h = '<div class="card linkcard"><div class="lic ' + (video ? 'video' : '') + '" aria-hidden="true">' + (video ? '&#9654;' : '&#127760;') + '</div><div class="lbody">' +
+    '<h3>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">' + esc(l.title) + '</a>' : esc(l.title)) + '</h3>' +
+    '<div><span class="badge ' + (video ? 'video' : 'web') + '">' + (video ? 'Video' : 'Website') + '</span></div>' +
+    (l.description ? '<div class="sub">' + esc(l.description) + '</div>' : '') + (u ? '<div class="host">' + esc(hostOf(u)) + '</div>' : '<div class="host">Link address is not valid</div>') +
+    (tags ? '<div>' + tags + '</div>' : '') + '<div class="acts">' +
+    (u ? '<a class="btn sm primary" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">' + (video ? 'Watch' : 'Open') + ' &#8599;</a>' : '') +
+    (isAdmin() ? '<button type="button" class="btn sm" data-edit-l="' + esc(l.id) + '">Edit</button><button type="button" class="btn sm danger" data-del-l="' + esc(l.id) + '">Delete</button>' : '') +
+    '</div></div></div>';
+  return h;
+}
+function renderLinks() {
+  var groups = getGroups(), all = loadArr(KEY_L).filter(function (l) { return l && l.id; });
+  var q = $('l-search').value.trim(), tf = $('l-typef').value;
+  if (groupFilter && groupFilter !== '__none' && !groups.some(function (g) { return g.id === groupFilter; })) groupFilter = '';
+  var counts = {}, none = 0;
+  all.forEach(function (l) { var gs = (l.groups || []).filter(function (id) { return groups.some(function (g) { return g.id === id; }); }); if (!gs.length) none++; gs.forEach(function (id) { counts[id] = (counts[id] || 0) + 1; }); });
+  var chips = '<button type="button" class="chip ' + (!groupFilter ? 'on' : '') + '" data-gf="">All (' + all.length + ')</button>' +
+    groups.map(function (g) { return '<button type="button" class="chip ' + (groupFilter === g.id ? 'on' : '') + '" data-gf="' + esc(g.id) + '">' + esc(g.name) + ' (' + (counts[g.id] || 0) + ')</button>'; }).join('') +
+    (none ? '<button type="button" class="chip ' + (groupFilter === '__none' ? 'on' : '') + '" data-gf="__none">No group (' + none + ')</button>' : '');
+  $('l-chips').innerHTML = chips;
+  var shown = all.filter(function (l) { return linkMatches(l, q) && (!tf || l.type === tf); });
+  $('l-count').textContent = all.length ? ((shown.length === all.length && !groupFilter) ? all.length + ' link' + (all.length === 1 ? '' : 's') : '') : '';
+  if (!all.length) { $('l-list').innerHTML = '<div class="empty">No training links yet.<br>' + (isAdmin() ? 'Press <b>+ Add Link</b> to add a website or video for a group.' : 'An Admin can add training websites and videos here.') + '</div>'; return; }
+  var sections = [];
+  groups.forEach(function (g) {
+    if (groupFilter && groupFilter !== g.id) return;
+    var items = shown.filter(function (l) { return (l.groups || []).indexOf(g.id) >= 0; });
+    if (items.length) sections.push({ name: g.name, items: items });
+  });
+  if (!groupFilter || groupFilter === '__none') {
+    var ni = shown.filter(function (l) { return !(l.groups || []).some(function (id) { return groups.some(function (g) { return g.id === id; }); }); });
+    if (ni.length) sections.push({ name: 'No group', items: ni });
+  }
+  if (!sections.length) { $('l-list').innerHTML = '<div class="empty">No training links match.</div>'; return; }
+  $('l-list').innerHTML = sections.map(function (s) {
+    s.items.sort(function (a, b) { return norm(a.title).localeCompare(norm(b.title)); });
+    return '<div class="grp-h"><span>' + esc(s.name) + '</span><span>' + s.items.length + '</span></div><div class="grid">' + s.items.map(function (l) { return linkCard(l, groups); }).join('') + '</div>';
+  }).join('');
+}
+var editingL = null;
+function buildGroupChecks(selected) {
+  $('l-gchecks').innerHTML = getGroups().map(function (g) {
+    return '<label class="gcheck"><input type="checkbox" value="' + esc(g.id) + '"' + (selected.indexOf(g.id) >= 0 ? ' checked' : '') + '>' + esc(g.name) + '</label>';
+  }).join('');
+}
+function openLink(id) {
+  if (!needAdmin()) return;
+  editingL = id || null;
+  var l = id ? loadArr(KEY_L).filter(function (x) { return x.id === id; })[0] : null;
+  if (id && !l) return;
+  $('ml-title').textContent = l ? 'Edit Training Link' : 'Add Training Link';
+  $('l-title').value = l ? l.title || '' : ''; $('l-url').value = l ? l.url || '' : ''; $('l-type').value = l ? l.type || 'Website' : 'Website'; $('l-desc').value = l ? l.description || '' : '';
+  var sel = l ? (l.groups || []) : (groupFilter && groupFilter !== '__none' ? [groupFilter] : ['g_everyone']);
+  buildGroupChecks(sel);
+  openModal('m-link'); $('l-title').focus();
+}
+function saveLink() {
+  if (!needAdmin()) return;
+  var title = $('l-title').value.trim(), url = safeUrl($('l-url').value);
+  if (!title) { toast('Please enter a title.', true); $('l-title').focus(); return; }
+  if (!url) { toast('Enter a valid web address, like https://example.com/video', true); $('l-url').focus(); return; }
+  ensureGroups();
+  var groups = [].slice.call($('l-gchecks').querySelectorAll('input:checked')).map(function (i) { return i.value; });
+  var now = new Date().toISOString(), list = loadArr(KEY_L), existing = editingL ? list.filter(function (x) { return x.id === editingL; })[0] : null;
+  var obj = { id: existing ? existing.id : uid('l'), title: title, url: url, type: $('l-type').value, groups: groups, description: $('l-desc').value.trim(), createdAt: existing ? existing.createdAt : now, updatedAt: now };
+  if (existing) list = list.map(function (x) { return x.id === existing.id ? obj : x; }); else list.push(obj);
+  if (!saveArr(KEY_L, list)) return;
+  closeModal('m-link'); renderLinks(); toast(existing ? 'Link updated.' : 'Link added.');
+}
+function deleteLink(id) {
+  if (!needAdmin()) return;
+  var list = loadArr(KEY_L), i = -1; list.forEach(function (x, n) { if (x.id === id) i = n; });
+  if (i < 0) return;
+  var gone = list[i];
+  if (!confirm('Delete the training link "' + gone.title + '"?')) return;
+  list.splice(i, 1); if (!saveArr(KEY_L, list)) return; renderLinks();
+  if (window.mfdUndo) window.mfdUndo('Training link deleted', function () { var l = loadArr(KEY_L); l.splice(Math.min(i, l.length), 0, gone); saveArr(KEY_L, l); renderLinks(); });
+}
+
+/* ---- group manager ---- */
+function renderGroupMgr() {
+  var groups = getGroups();
+  $('mg-list').innerHTML = groups.map(function (g, i) {
+    return '<div class="grow-row"><input class="inp" data-gname="' + esc(g.id) + '" value="' + esc(g.name) + '" maxlength="60" aria-label="Group name">' +
+      '<button type="button" class="btn sm" data-gup="' + esc(g.id) + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="Move up">&uarr;</button>' +
+      '<button type="button" class="btn sm" data-gdown="' + esc(g.id) + '"' + (i === groups.length - 1 ? ' disabled' : '') + ' aria-label="Move down">&darr;</button>' +
+      '<button type="button" class="btn sm danger" data-gdel="' + esc(g.id) + '">Remove</button></div>';
+  }).join('');
+}
+function saveGroups(g) { return saveArr(KEY_G, g); }
+function renameGroup(id, name) {
+  if (!needAdmin()) return; name = name.trim();
+  var g = getGroups(); if (!name) { renderGroupMgr(); toast('A group needs a name.', true); return; }
+  if (g.some(function (x) { return x.id !== id && norm(x.name) === norm(name); })) { renderGroupMgr(); toast('Another group already has that name.', true); return; }
+  g.forEach(function (x) { if (x.id === id) x.name = name; }); if (saveGroups(g)) renderLinks();
+}
+function moveGroup(id, dir) {
+  if (!needAdmin()) return;
+  var g = getGroups(), i = -1; g.forEach(function (x, n) { if (x.id === id) i = n; }); var j = i + dir;
+  if (i < 0 || j < 0 || j >= g.length) return; var t = g[i]; g[i] = g[j]; g[j] = t;
+  if (saveGroups(g)) { renderGroupMgr(); renderLinks(); }
+}
+function removeGroup(id) {
+  if (!needAdmin()) return;
+  var g = getGroups(), grp = g.filter(function (x) { return x.id === id; })[0]; if (!grp) return;
+  var links = loadArr(KEY_L), used = links.filter(function (l) { return (l.groups || []).indexOf(id) >= 0; }).length;
+  if (!confirm('Remove the group "' + grp.name + '"?' + (used ? '\n\n' + used + ' link' + (used === 1 ? '' : 's') + ' will lose this tag (the links stay).' : ''))) return;
+  var gb = g.slice(), lb = links.slice();
+  saveGroups(g.filter(function (x) { return x.id !== id; }));
+  if (used) saveArr(KEY_L, links.map(function (l) { return (l.groups || []).indexOf(id) < 0 ? l : Object.assign({}, l, { groups: l.groups.filter(function (x) { return x !== id; }) }); }));
+  renderGroupMgr(); renderLinks();
+  if (window.mfdUndo) window.mfdUndo('Group removed', function () { saveGroups(gb); saveArr(KEY_L, lb); renderGroupMgr(); renderLinks(); });
+}
+function addGroup() {
+  if (!needAdmin()) return;
+  var n = $('mg-new').value.trim(); if (!n) { toast('Type a group name first.', true); return; }
+  var g = getGroups(); if (g.some(function (x) { return norm(x.name) === norm(n); })) { toast('That group already exists.', true); return; }
+  g.push({ id: uid('g'), name: n }); if (saveGroups(g)) { $('mg-new').value = ''; renderGroupMgr(); renderLinks(); }
+}
+
+/* ---- modals / tabs / events ---- */
+var lastFocus = null;
+function openModal(id) { lastFocus = document.activeElement; $(id).classList.add('open'); }
+function closeModal(id) { $(id).classList.remove('open'); if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {} }
+function showTab(name) {
+  ['contacts', 'training'].forEach(function (t) {
+    $('panel-' + t).classList.toggle('active', t === name); $('tab-' + t).classList.toggle('active', t === name); $('tab-' + t).setAttribute('aria-selected', t === name ? 'true' : 'false');
+  });
+  try { sessionStorage.setItem('mfd_ct_tab', name); } catch (e) {}
+}
+function renderAll() {
+  var a = isAdmin();
+  [].slice.call(document.querySelectorAll('.admin-only')).forEach(function (el) { el.style.display = a ? '' : 'none'; });
+  $('adminnote').textContent = a ? 'You are signed in as an Admin, so you can add, edit and delete here.' : 'Only Admin accounts can add, edit or delete contacts and training links.';
+  renderContacts(); renderLinks();
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('[data-tab],[data-close],[data-edit-c],[data-del-c],[data-edit-l],[data-del-l],[data-gf],[data-gup],[data-gdown],[data-gdel]'); if (!t) { if (e.target.classList && e.target.classList.contains('ovl')) closeModal(e.target.id); return; }
+  if (t.dataset.tab) showTab(t.dataset.tab);
+  else if (t.dataset.close) closeModal(t.dataset.close);
+  else if (t.dataset.editC) openContact(t.dataset.editC);
+  else if (t.dataset.delC) deleteContact(t.dataset.delC);
+  else if (t.dataset.editL) openLink(t.dataset.editL);
+  else if (t.dataset.delL) deleteLink(t.dataset.delL);
+  else if (t.hasAttribute('data-gf')) { groupFilter = t.dataset.gf; renderLinks(); }
+  else if (t.dataset.gup) moveGroup(t.dataset.gup, -1);
+  else if (t.dataset.gdown) moveGroup(t.dataset.gdown, 1);
+  else if (t.dataset.gdel) removeGroup(t.dataset.gdel);
+});
+document.addEventListener('change', function (e) { if (e.target.dataset && e.target.dataset.gname) renameGroup(e.target.dataset.gname, e.target.value); });
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') { [].slice.call(document.querySelectorAll('.ovl.open')).forEach(function (o) { closeModal(o.id); }); }
+  if (e.key === 'Enter' && e.target.id === 'mg-new') { e.preventDefault(); addGroup(); }
+});
+$('c-search').addEventListener('input', renderContacts); $('c-kindf').addEventListener('change', renderContacts); $('c-catf').addEventListener('change', renderContacts);
+$('l-search').addEventListener('input', renderLinks); $('l-typef').addEventListener('change', renderLinks);
+$('c-add').addEventListener('click', function () { openContact(null); });
+$('c-save').addEventListener('click', saveContact);
+$('c-print').addEventListener('click', printContacts);
+$('l-add').addEventListener('click', function () { openLink(null); });
+$('l-save').addEventListener('click', saveLink);
+$('l-groups').addEventListener('click', function () { if (!needAdmin()) return; ensureGroups(); renderGroupMgr(); openModal('m-groups'); });
+$('mg-add').addEventListener('click', addGroup);
+['c-phone', 'c-phone2'].forEach(function (id) { $(id).addEventListener('blur', function () { this.value = fmtPhone(this.value); }); });
+$('l-url').addEventListener('input', function () { var u = safeUrl(this.value); if (u) $('l-type').value = isVideoUrl(u) ? 'Video' : $('l-type').value; });
+$('c-web').addEventListener('blur', function () { var u = safeUrl(this.value); if (u) this.value = hostOf(u) + (new URL(u).pathname.length > 1 ? new URL(u).pathname : ''); });
+
+var started = false;
+function start() {
+  if (started) { renderAll(); return; } started = true;
+  var qs = new URLSearchParams(location.search), tab = qs.get('tab'), q = qs.get('q');
+  if (!tab) { try { tab = sessionStorage.getItem('mfd_ct_tab'); } catch (e) {} }
+  if (q) { $(tab === 'training' ? 'l-search' : 'c-search').value = q; }
+  showTab(tab === 'training' ? 'training' : 'contacts'); renderAll();
+}
+window.addEventListener('mfd-auth-ready', start);
+if (window.MFD_AUTH) start();
+})();
+</script>
+<script src="mfd-sync.js"></script>
+<script src="mfdauth.js"></script>
+</body>
+</html>
