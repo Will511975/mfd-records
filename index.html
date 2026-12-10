@@ -442,12 +442,12 @@
 
   </div>
 
-  <section class="attn" id="attn" aria-label="Needs attention">
+  <section class="attn" id="attn" aria-label="Needs attention" style="display:none;">
     <div class="attn-head"><span class="attn-title">Needs attention</span><span class="attn-sum" id="attnSum"></span></div>
     <div id="attnBody"></div>
   </section>
 
-  <div class="backup-bar">
+  <div class="backup-bar" id="backupBar" style="display:none;">
     <div class="backup-bar-text">
       <div class="backup-title">Backup &amp; Restore</div>
       <div class="backup-sub" id="backupSub">Back up every module to .json files, or restore from a backup &mdash; Administrator only</div>
@@ -460,17 +460,10 @@
 <footer>Mantua Fire Department &nbsp;·&nbsp; MFD Records System</footer>
 
 <script>
-/* Backup & Restore now lives on its own page (MFD_Backup.html) and is Admin-only.
-   Anyone who isn't signed in as Admin sees the button greyed out and unclickable. */
+/* Needs attention and Backup & Restore are shown to Admins only; everyone else does not see them at all. */
 window.addEventListener('mfd-auth-ready', function(){
   const isAdmin = window.MFD_AUTH && window.MFD_AUTH.role === 'admin';
-  if(isAdmin) return;
-  const btn = document.getElementById('btnBackupRestore');
-  btn.classList.add('admin-locked');
-  btn.removeAttribute('href');
-  btn.setAttribute('aria-disabled', 'true');
-  btn.innerHTML = '&#128274; Admin only';
-  btn.addEventListener('click', e => e.preventDefault());
+  ['attn', 'backupBar'].forEach(function(id){ const el = document.getElementById(id); if(el) el.style.display = isAdmin ? '' : 'none'; });
 });
 </script>
 
@@ -729,6 +722,7 @@ window.addEventListener('mfd-auth-ready', function(){
   }
 
   function renderAttention(){
+    if(!(window.MFD_AUTH && window.MFD_AUTH.role === 'admin')) return;
     var list = computeAttention();
     var body = document.getElementById('attnBody'), sum = document.getElementById('attnSum');
     if(!list.length){ body.innerHTML = '<div class="attn-ok">&#10003; Nothing needs attention right now.</div>'; sum.textContent = ''; return; }
