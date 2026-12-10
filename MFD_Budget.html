@@ -803,6 +803,10 @@ table.pd-t td.pd-empty{text-align:center;color:#777;}
           <label class="label">Account #</label>
           <input type="text" class="input" id="vf-account" placeholder="Account number" />
         </div>
+        <div class="form-group span2">
+          <label class="label">Call them for&hellip; <span style="font-weight:400;color:var(--slate-400);">(shown on Contacts &amp; Training &rarr; Points of Contact)</span></label>
+          <input type="text" class="input" id="vf-callfor" placeholder="e.g. Fuel card problems, SCBA flow testing" />
+        </div>
         <div class="form-group">
           <label class="label">Contact Name</label>
           <input type="text" class="input" id="vf-contact" placeholder="Sales rep / contact" />
@@ -814,6 +818,10 @@ table.pd-t td.pd-empty{text-align:center;color:#777;}
         <div class="form-group span2">
           <label class="label">Email</label>
           <input type="email" class="input" id="vf-email" placeholder="vendor@example.com" />
+        </div>
+        <div class="form-group span2">
+          <label class="label">Best way to reach / hours</label>
+          <input type="text" class="input" id="vf-reach" placeholder="e.g. Call Mon-Fri 8-5, text after hours" />
         </div>
         <div class="form-group span2">
           <label class="label">Address</label>
@@ -1509,8 +1517,10 @@ function openVendorModal(id=null){
     document.getElementById('vf-email').value   = v.email||'';
     document.getElementById('vf-address').value = v.address||'';
     document.getElementById('vf-notes').value   = v.notes||'';
+    document.getElementById('vf-callfor').value = v.callFor||'';
+    document.getElementById('vf-reach').value   = v.reach||'';
   } else {
-    ['vf-name','vf-category','vf-account','vf-contact','vf-phone','vf-email','vf-address','vf-notes']
+    ['vf-name','vf-category','vf-account','vf-contact','vf-phone','vf-email','vf-address','vf-notes','vf-callfor','vf-reach']
       .forEach(id=>{ document.getElementById(id).value=''; });
   }
   document.getElementById('vendor-modal').classList.add('open');
@@ -1528,10 +1538,13 @@ function saveVendor(){
     email   : document.getElementById('vf-email').value.trim(),
     address : document.getElementById('vf-address').value.trim(),
     notes   : document.getElementById('vf-notes').value.trim(),
+    callFor : document.getElementById('vf-callfor').value.trim(),
+    reach   : document.getElementById('vf-reach').value.trim(),
   };
   if(editingVendorId){
     const idx = db.vendors.findIndex(v=>v.id===editingVendorId);
-    if(idx!==-1) db.vendors[idx]=obj;
+    // keep any extra fields saved from Contacts & Training (title, website, group, etc.)
+    if(idx!==-1) db.vendors[idx]=Object.assign({}, db.vendors[idx], obj);
     toast('Vendor updated','success');
   } else {
     db.vendors.push(obj);

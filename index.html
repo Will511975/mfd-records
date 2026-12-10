@@ -576,19 +576,19 @@ window.addEventListener('mfd-auth-ready', function(){
         var bdb = JSON.parse(localStorage.getItem(bkeys[bj]) || 'null');
         ((bdb && Array.isArray(bdb.vendors)) ? bdb.vendors : []).forEach(function(v){
           var k = norm(v && v.name).trim(); if(!k || haveP[k]) return; haveP[k] = 1;
-          pocs = pocs.concat([{ name:v.name, person:v.contact, category:'Budget vendor', phone:v.phone, email:v.email, notes:v.notes }]);
+          pocs = pocs.concat([{ name:v.name, person:v.contact, callFor:v.callFor, category:v.pocCategory || 'Budget vendor', phone:v.phone, email:v.email, notes:v.notes }]);
         });
       }
     }catch(e){}
     var pc = pocs.filter(function(c){
-      return c && matches([c.name, c.person, c.title, c.category, c.phone, c.phone2, String(c.phone||'').replace(/\D/g,''), String(c.phone2||'').replace(/\D/g,''), c.email, c.notes].join(' '), terms);
+      return c && matches([c.name, c.person, c.title, c.callFor, c.category, c.phone, c.phone2, String(c.phone||'').replace(/\D/g,''), String(c.phone2||'').replace(/\D/g,''), c.email, c.notes].join(' '), terms);
     });
     if(pc.length){
       any = true; html += '<div class="sr-group">Points of contact</div>';
       pc.slice(0, LIMIT).forEach(function(c){
         var tel = String(c.phone||'').replace(/[^\d+]/g,'');
         html += '<div class="sr-row"><a class="sr-main" href="MFD_ContactsTraining.html?tab=contacts&q='+encodeURIComponent(c.name||'')+'"><b>'+esc(c.name)+'</b><span>'
-          + esc([c.person, c.category].filter(Boolean).join(' · '))+'</span></a>'
+          + esc([c.callFor, c.person, c.category].filter(Boolean).join(' · '))+'</span></a>'
           + (tel ? '<a class="sr-tel" href="tel:'+esc(tel)+'">&#9742; '+esc(c.phone)+'</a>' : '') + '</div>';
       });
       if(pc.length > LIMIT) html += '<div class="sr-more">+ '+(pc.length-LIMIT)+' more &mdash; refine your search</div>';

@@ -56,10 +56,17 @@
   .badge.budget { background:rgba(148,163,184,.18); color:#e2e8f0; }
   .badge.agency { background:rgba(74,222,128,.13); color:#86efac; } .badge.video { background:rgba(220,38,38,.18); color:#fca5a5; } .badge.web { background:rgba(96,165,250,.15); color:#93c5fd; }
   .line { font-size:13px; display:flex; gap:8px; align-items:baseline; overflow-wrap:anywhere; }
-  .line .k { font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-500); font-weight:700; min-width:46px; }
+  .line .k { font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-500); font-weight:700; min-width:74px; flex:0 0 auto; }
   .line a { font-weight:600; text-decoration:none; } .line a:hover { text-decoration:underline; }
   .tel { font-weight:700; }
   .notes { font-size:12.5px; color:var(--ink-300); line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; border-top:1px solid rgba(255,255,255,.06); padding-top:6px; margin-top:2px; }
+  .callfor { background:rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.35); border-radius:8px; padding:8px 10px; font-size:13.5px; font-weight:600; color:#fde68a; line-height:1.4; overflow-wrap:anywhere; }
+  .callfor .cf-k { display:block; font-size:10px; letter-spacing:.07em; text-transform:uppercase; color:var(--gold); font-weight:800; margin-bottom:2px; }
+  .callfor.missing { background:transparent; border-style:dashed; border-color:var(--navy-700); color:var(--ink-500); font-weight:500; font-size:12px; }
+  .btnrow { display:flex; gap:6px; flex-wrap:wrap; margin:2px 0; }
+  .btn.big { font-size:13.5px; padding:10px 14px; text-decoration:none; }
+  .btn.call { background:#166534; border-color:#16a34a; color:#fff; } .btn.call:hover { background:#15803d; }
+  .btn.call2 small { font-weight:600; opacity:.75; margin-left:3px; }
   .acts { display:flex; gap:6px; margin-top:auto; padding-top:6px; }
   .chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
   .chip { font-size:12.5px; font-weight:700; padding:6px 13px; border-radius:16px; border:1px solid var(--navy-700); background:var(--navy-800); color:var(--ink-300); cursor:pointer; }
@@ -140,7 +147,7 @@
   <!-- ═════════ Points of Contact ═════════ -->
   <section class="panel active" id="panel-contacts" role="tabpanel" aria-labelledby="tab-contacts">
     <div class="bar">
-      <div class="grow"><input class="inp" id="c-search" type="search" placeholder="Search name, contact person, phone, email, notes&hellip;" aria-label="Search contacts"></div>
+      <div class="grow"><input class="inp" id="c-search" type="search" placeholder="Search: fuel, radio, name, phone&hellip;" aria-label="Search contacts"></div>
       <select class="sel" id="c-kindf" aria-label="Filter by type">
         <option value="">All types</option><option value="Vendor">Vendors / Companies</option><option value="Person">People</option><option value="Agency">Agencies / Government</option><option value="Other">Other</option>
       </select>
@@ -175,18 +182,22 @@
   <div class="modal">
     <div class="mh"><h2 id="mc-title">Add Contact</h2><button type="button" class="mx" data-close="m-contact" aria-label="Close">&times;</button></div>
     <div class="mb">
+      <div class="full hint" id="c-linknote" style="display:none;margin:0;color:#86efac;">Linked to the Budget Tracker. What you save here is saved to this vendor in the Budget Tracker. To rename it, use the Budget Tracker.</div>
       <div class="full"><label class="lab" for="c-name">Name (company, agency or person) *</label><input class="inp" id="c-name" maxlength="120" placeholder="e.g. Valley Radio, Box Elder Dispatch, Jane Smith"></div>
+      <div class="full"><label class="lab" for="c-callfor">Call them for&hellip;</label><input class="inp" id="c-callfor" maxlength="200" placeholder="e.g. Radio repairs and programming, fuel card problems, SCBA flow testing"><div class="hint">This is the first thing a new member sees. Say what this contact handles.</div></div>
       <div><label class="lab" for="c-kind">Type *</label>
         <select class="sel inp" id="c-kind"><option value="Vendor">Vendor / Company</option><option value="Person">Person</option><option value="Agency">Agency / Government</option><option value="Other">Other</option></select></div>
-      <div><label class="lab" for="c-cat">Category</label><input class="inp" id="c-cat" list="c-catlist" maxlength="60" placeholder="e.g. Vendors &amp; Suppliers"><datalist id="c-catlist"></datalist></div>
-      <div><label class="lab" for="c-person">Contact person</label><input class="inp" id="c-person" maxlength="100" placeholder="Who to ask for"></div>
+      <div><label class="lab" for="c-cat">Group (what it is for)</label><input class="inp" id="c-cat" list="c-catlist" maxlength="60" placeholder="e.g. Radios &amp; Communications"><datalist id="c-catlist"></datalist></div>
+      <div><label class="lab" for="c-person">Ask for (contact person)</label><input class="inp" id="c-person" maxlength="100" placeholder="Who to ask for"></div>
       <div><label class="lab" for="c-title2">Title / role</label><input class="inp" id="c-title2" maxlength="100" placeholder="e.g. Sales rep, Dispatcher"></div>
       <div><label class="lab" for="c-phone">Phone</label><input class="inp" id="c-phone" type="tel" maxlength="30" placeholder="(435) 555-0100"></div>
       <div><label class="lab" for="c-phone2">Other phone / after hours</label><input class="inp" id="c-phone2" type="tel" maxlength="30" placeholder="(435) 555-0101"></div>
       <div><label class="lab" for="c-email">Email</label><input class="inp" id="c-email" type="email" maxlength="120" placeholder="name@example.com" autocomplete="off"></div>
       <div><label class="lab" for="c-web">Website</label><input class="inp" id="c-web" maxlength="300" placeholder="example.com" autocomplete="off"></div>
+      <div class="full"><label class="lab" for="c-reach">Best way to reach / hours</label><input class="inp" id="c-reach" maxlength="200" placeholder="e.g. Call Mon-Fri 8-5, text after hours"></div>
+      <div class="full"><label class="lab" for="c-acct">Account / order info</label><input class="inp" id="c-acct" maxlength="300" placeholder="e.g. Acct 4471. Get a PO from the Treasurer before ordering"></div>
       <div class="full"><label class="lab" for="c-addr">Address</label><input class="inp" id="c-addr" maxlength="200" placeholder="Street, city"></div>
-      <div class="full"><label class="lab" for="c-notes">Notes</label><textarea class="ta" id="c-notes" maxlength="1500" placeholder="Account number, hours, what to call them for&hellip;"></textarea></div>
+      <div class="full"><label class="lab" for="c-notes">Notes</label><textarea class="ta" id="c-notes" maxlength="1500" placeholder="Anything else a new member should know&hellip;"></textarea></div>
     </div>
     <div class="mf"><button type="button" class="btn" data-close="m-contact">Cancel</button><button type="button" class="btn primary" id="c-save">Save Contact</button></div>
   </div>
@@ -233,7 +244,8 @@ var DEFAULT_GROUPS = [
   { id:'g_everyone', name:'Everyone' }, { id:'g_probationary', name:'Probationary' }, { id:'g_ff1', name:'Firefighter I' },
   { id:'g_ff2', name:'Firefighter II' }, { id:'g_ems', name:'EMS' }, { id:'g_wildland', name:'Wildland' }, { id:'g_officers', name:'Officers' }
 ];
-var DEFAULT_CATS = ['Fire & EMS', 'Dispatch & Mutual Aid', 'Town & County', 'Utilities', 'Medical', 'Vendors & Suppliers', 'Other'];
+var DEFAULT_CATS = ['Dispatch & Emergency', 'Fuel & Vehicles', 'Radios & Communications', 'EMS & Medical Supplies', 'Fire & Rescue Equipment', 'Training', 'Town & County', 'Utilities', 'Vendors & Suppliers', 'Other'];
+var DEFAULT_VCAT = 'Vendors & Suppliers';
 var KIND_LABEL = { Vendor:'Vendor / Company', Person:'Person', Agency:'Agency / Government', Other:'Other' };
 
 function $(id) { return document.getElementById(id); }
@@ -271,38 +283,39 @@ function telHref(v) { var d = String(v || '').replace(/[^\d+]/g, ''); return d ?
 function getGroups() { var g = loadArr(KEY_G).filter(function (x) { return x && x.id && x.name; }); return g.length ? g : DEFAULT_GROUPS.slice(); }
 function ensureGroups() { if (!loadArr(KEY_G).length) saveArr(KEY_G, DEFAULT_GROUPS); }
 function catOf(c) { return (c.category || '').trim() || 'Other'; }
-/* Vendors from the Budget Tracker are read live from every fiscal year's budget data, so old and new
-   vendors appear here automatically and stay current. They are managed in the Budget Tracker. */
+function budgetKeys() {
+  var out = [];
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i) || '', m = /^mfd_budget_(\d{4})$/.exec(k); if (m) out.push({ key: k, y: +m[1] }); } } catch (e) {}
+  return out.sort(function (a, b) { return b.y - a.y; });
+}
+function readDb(k) { try { var d = JSON.parse(localStorage.getItem(k) || 'null'); return d && typeof d === 'object' ? d : null; } catch (e) { return null; } }
+function hasInfo(c) { return !!(c.phone || c.phone2 || c.email || c.website || c.person || c.callFor); }
+var VFIELDS = ['person', 'title', 'phone', 'phone2', 'email', 'website', 'address', 'account', 'notes', 'callFor', 'reach', 'pocCategory'];
+/* Vendors from the Budget Tracker are read live from every fiscal year, so old and new vendors appear here
+   automatically. Editing one here (Admin) saves the details back into the Budget Tracker's vendor record. */
 function budgetVendors(manual) {
-  var years = [];
-  try { for (var i = 0; i < localStorage.length; i++) { var m = /^mfd_budget_(\d{4})$/.exec(localStorage.key(i) || ''); if (m) years.push(+m[1]); } } catch (e) {}
-  years.sort(function (a, b) { return b - a; });
   var taken = {}; manual.forEach(function (c) { taken[norm(c.name).trim()] = 1; });
-  var map = {}, order = [], spend = {};
-  function put(name, o) {
-    var k = norm(name).trim(); if (!k || taken[k]) return;
-    if (!map[k]) { map[k] = o; order.push(k); return; }
-    ['person', 'phone', 'email', 'address', 'account', 'notes', 'budgetCat'].forEach(function (f) { if (!map[k][f] && o[f]) map[k][f] = o[f]; });
-    if (map[k].fromExpenses && !o.fromExpenses) { o.fy = map[k].fy; map[k] = o; }
-  }
-  years.forEach(function (y) {
-    var db; try { db = JSON.parse(localStorage.getItem('mfd_budget_' + y) || 'null'); } catch (e) { db = null; }
-    if (!db || typeof db !== 'object') return;
+  var map = {}, order = [], uses = {};
+  budgetKeys().forEach(function (bk) {
+    var db = readDb(bk.key); if (!db) return;
     (Array.isArray(db.vendors) ? db.vendors : []).forEach(function (v) {
-      if (v && v.name) put(v.name, { id: 'b:' + norm(v.name).trim(), source: 'budget', name: String(v.name).trim(), kind: 'Vendor', category: 'Vendors & Suppliers',
-        budgetCat: v.category || '', account: v.account || '', person: v.contact || '', phone: v.phone || '', email: v.email || '', address: v.address || '', notes: v.notes || '', fy: y });
+      var k = v && v.name ? norm(v.name).trim() : ''; if (!k || taken[k]) return;
+      var o = { id: 'b:' + k, source: 'budget', name: String(v.name).trim(), kind: 'Vendor', budgetCat: v.category || '', fy: bk.y, person: v.contact || '', title: v.title || '', phone: v.phone || '', phone2: v.phone2 || '',
+        email: v.email || '', website: v.website || '', address: v.address || '', account: v.account || '', notes: v.notes || '', callFor: v.callFor || '', reach: v.reach || '', pocCategory: v.pocCategory || '' };
+      if (!map[k]) { map[k] = o; order.push(k); return; }
+      VFIELDS.concat(['budgetCat']).forEach(function (f) { if (!map[k][f] && o[f]) map[k][f] = o[f]; });
     });
   });
-  years.forEach(function (y) {
-    var db; try { db = JSON.parse(localStorage.getItem('mfd_budget_' + y) || 'null'); } catch (e) { db = null; }
+  budgetKeys().forEach(function (bk) {
+    var db = readDb(bk.key);
     (db && Array.isArray(db.expenses) ? db.expenses : []).forEach(function (e) {
       if (!e || !e.vendor || e.category === 'Grants') return;
       var k = norm(e.vendor).trim(); if (!k) return;
-      spend[k] = (spend[k] || 0) + 1;
-      put(e.vendor, { id: 'b:' + k, source: 'budget', fromExpenses: true, name: String(e.vendor).trim(), kind: 'Vendor', category: 'Vendors & Suppliers', budgetCat: e.category || '', fy: y });
+      uses[k] = (uses[k] || 0) + 1;
+      if (!map[k] && !taken[k]) { map[k] = { id: 'b:' + k, source: 'budget', fromExpenses: true, name: String(e.vendor).trim(), kind: 'Vendor', budgetCat: e.category || '', fy: bk.y }; order.push(k); }
     });
   });
-  return order.map(function (k) { map[k].uses = spend[k] || 0; return map[k]; });
+  return order.map(function (k) { var o = map[k]; o.uses = uses[k] || 0; o.category = (o.pocCategory || '').trim() || DEFAULT_VCAT; return o; });
 }
 function allContacts() {
   var manual = loadArr(KEY_C).filter(function (c) { return c && c.id; });
@@ -314,11 +327,30 @@ function allCats() {
   allContacts().forEach(function (c) { var k = catOf(c); if (!seen[k]) { seen[k] = 1; out.push(k); } });
   return out;
 }
+/* save a vendor's details into the Budget Tracker (all fiscal years that have it, or the current/newest one if it is new there) */
+function writeBudgetVendor(c, f) {
+  var key = norm(c.name).trim(), keys = budgetKeys(), touched = 0;
+  function apply(v) { v.contact = f.person; v.phone = f.phone; v.email = f.email; v.address = f.address; v.account = f.account; v.notes = f.notes;
+    v.title = f.title; v.phone2 = f.phone2; v.website = f.website; v.callFor = f.callFor; v.reach = f.reach; v.pocCategory = f.pocCategory; }
+  keys.forEach(function (bk) {
+    var db = readDb(bk.key); if (!db || !Array.isArray(db.vendors)) return; var hit = false;
+    db.vendors.forEach(function (v) { if (v && norm(v.name).trim() === key) { apply(v); hit = true; } });
+    if (hit) { touched++; saveObj(bk.key, db); }
+  });
+  if (touched) return true;
+  var d = new Date(), cur = d.getMonth() >= 6 ? d.getFullYear() : d.getFullYear() - 1;
+  var tgt = keys.filter(function (k) { return k.y === cur; })[0] || keys[0]; if (!tgt) return false;
+  var db2 = readDb(tgt.key) || { expenses: [], vendors: [], budgets: {}, fiscalYear: tgt.y };
+  if (!Array.isArray(db2.vendors)) db2.vendors = [];
+  var nv = { id: uid(''), name: c.name, category: '' }; apply(nv); db2.vendors.push(nv);
+  return saveObj(tgt.key, db2);
+}
+function saveObj(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { toast('Could not save. Your browser storage may be full.', true); return false; } }
 
 /* ═════════ Points of Contact ═════════ */
 function contactMatches(c, q) {
   if (!q) return true;
-  var hay = norm([c.name, c.person, c.title, c.category, c.phone, c.phone2, String(c.phone || '').replace(/\D/g, ''), String(c.phone2 || '').replace(/\D/g, ''), c.email, c.website, c.address, c.notes, KIND_LABEL[c.kind]].join(' '));
+  var hay = norm([c.name, c.person, c.title, c.callFor, c.reach, c.category, c.budgetCat, c.phone, c.phone2, String(c.phone || '').replace(/\D/g, ''), String(c.phone2 || '').replace(/\D/g, ''), c.email, c.website, c.address, c.account, c.notes, KIND_LABEL[c.kind]].join(' '));
   return norm(q).split(/\s+/).filter(Boolean).every(function (t) { return hay.indexOf(t) >= 0; });
 }
 function filteredContacts() {
@@ -329,28 +361,31 @@ function groupByCat(list) {
   var cats = allCats(), idx = {}; cats.forEach(function (c, i) { idx[c] = i; });
   var map = {}; list.forEach(function (c) { var k = catOf(c); (map[k] = map[k] || []).push(c); });
   return Object.keys(map).sort(function (a, b) { return (idx[a] == null ? 999 : idx[a]) - (idx[b] == null ? 999 : idx[b]) || a.localeCompare(b); })
-    .map(function (k) { return { cat: k, items: map[k].sort(function (a, b) { return norm(a.name).localeCompare(norm(b.name)); }) }; });
+    .map(function (k) { return { cat: k, items: map[k].sort(function (a, b) { return (hasInfo(b) - hasInfo(a)) || norm(a.name).localeCompare(norm(b.name)); }) }; });
 }
 function contactCard(c) {
-  var h = '<div class="card"><h3>' + esc(c.name) + '</h3><div><span class="badge ' + esc(norm(c.kind)) + '">' + esc(KIND_LABEL[c.kind] || 'Other') + '</span>' +
-    (c.source === 'budget' ? '<span class="badge budget">Budget Tracker</span>' : '') + '</div>';
-  if (c.person || c.title) h += '<div class="sub">' + esc([c.person, c.title].filter(Boolean).join(' · ')) + '</div>';
-  [['Phone', c.phone], ['Other', c.phone2]].forEach(function (p) {
-    if (p[1]) { var t = telHref(p[1]); h += '<div class="line"><span class="k">' + p[0] + '</span>' + (t ? '<a class="tel" href="' + esc(t) + '">&#9742; ' + esc(fmtPhone(p[1])) + '</a>' : esc(p[1])) + '</div>'; }
-  });
-  if (c.email) h += '<div class="line"><span class="k">Email</span><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></div>';
-  var w = safeUrl(c.website); if (w) h += '<div class="line"><span class="k">Web</span><a href="' + esc(w) + '" target="_blank" rel="noopener noreferrer">' + esc(hostOf(w)) + ' &#8599;</a></div>';
+  var isB = c.source === 'budget', info = hasInfo(c);
+  var h = '<div class="card poc"><h3>' + esc(c.name) + '</h3><div><span class="badge ' + esc(norm(c.kind)) + '">' + esc(KIND_LABEL[c.kind] || 'Other') + '</span>' + (isB ? '<span class="badge budget">Budget Tracker</span>' : '') + '</div>';
+  if (c.callFor) h += '<div class="callfor"><span class="cf-k">Call them for</span>' + esc(c.callFor) + '</div>';
+  else if (isAdmin()) h += '<div class="callfor missing">No &ldquo;call them for&rdquo; yet. Press Edit and add what this contact handles.</div>';
+  if (c.person || c.title) h += '<div class="sub"><b>Ask for:</b> ' + esc([c.person, c.title].filter(Boolean).join(', ')) + '</div>';
+  var btns = '', w = safeUrl(c.website);
+  if (telHref(c.phone)) btns += '<a class="btn big call" href="' + esc(telHref(c.phone)) + '">&#9742; Call ' + esc(fmtPhone(c.phone)) + '</a>';
+  if (telHref(c.phone2)) btns += '<a class="btn big call2" href="' + esc(telHref(c.phone2)) + '">&#9742; ' + esc(fmtPhone(c.phone2)) + ' <small>other</small></a>';
+  if (c.email) btns += '<a class="btn big" href="mailto:' + esc(c.email) + '">&#9993; Email</a>';
+  if (w) btns += '<a class="btn big" href="' + esc(w) + '" target="_blank" rel="noopener noreferrer">&#127760; Website &#8599;</a>';
+  if (btns) h += '<div class="btnrow">' + btns + '</div>';
+  if (c.email) h += '<div class="line"><span class="k">Email</span><span>' + esc(c.email) + '</span></div>';
+  if (c.reach) h += '<div class="line"><span class="k">Best way</span><span>' + esc(c.reach) + '</span></div>';
+  if (c.account) h += '<div class="line"><span class="k">Acct / order</span><span>' + esc(c.account) + '</span></div>';
   if (c.address) h += '<div class="line"><span class="k">Where</span><span>' + esc(c.address) + '</span></div>';
-  if (c.source === 'budget') {
-    if (c.account) h += '<div class="line"><span class="k">Acct</span><span>' + esc(c.account) + '</span></div>';
-    if (c.budgetCat) h += '<div class="line"><span class="k">Budget</span><span>' + esc(c.budgetCat) + '</span></div>';
-  }
+  if (isB && c.budgetCat) h += '<div class="line"><span class="k">Budget</span><span>' + esc(c.budgetCat) + '</span></div>';
   if (c.notes) h += '<div class="notes">' + esc(c.notes) + '</div>';
-  if (c.source === 'budget') {
-    h += (c.fromExpenses ? '<div class="notes">On ' + c.uses + ' expense' + (c.uses === 1 ? '' : 's') + ' in the Budget Tracker (FY ' + esc(c.fy) + '). No contact details saved yet.</div>' : '') +
-      '<div class="acts"><a class="btn sm" href="MFD_Budget.html" style="text-decoration:none;">' + (c.fromExpenses ? 'Add details in Budget' : 'Edit in Budget') + ' &#8599;</a></div>';
-  } else if (isAdmin()) h += '<div class="acts"><button type="button" class="btn sm" data-edit-c="' + esc(c.id) + '">Edit</button><button type="button" class="btn sm danger" data-del-c="' + esc(c.id) + '">Delete</button></div>';
-  return h + '</div>';
+  if (isB && !info) h += '<div class="notes">Seen on ' + c.uses + ' Budget expense' + (c.uses === 1 ? '' : 's') + ' (FY ' + esc(c.fy) + '). No contact details saved yet' + (isAdmin() ? '. Press Edit to add them.' : '; ask an Admin to add them.') + '</div>';
+  h += '<div class="acts">';
+  if (isAdmin()) h += '<button type="button" class="btn sm" data-edit-c="' + esc(c.id) + '">' + (isB && !info ? 'Add details' : 'Edit') + '</button>' + (isB ? '' : '<button type="button" class="btn sm danger" data-del-c="' + esc(c.id) + '">Delete</button>');
+  if (isB) h += '<a class="btn sm" href="MFD_Budget.html" style="text-decoration:none;">View in Budget &#8599;</a>';
+  return h + '</div></div>';
 }
 function renderContacts() {
   var all = allContacts();
@@ -361,7 +396,7 @@ function renderContacts() {
   var list = filteredContacts();
   $('c-count').textContent = all.length ? (list.length === all.length ? all.length + ' contact' + (all.length === 1 ? '' : 's') : list.length + ' of ' + all.length + ' contacts') : '';
   if (!all.length) {
-    $('c-list').innerHTML = '<div class="empty">No contacts yet.<br>' + (isAdmin() ? 'Press <b>+ Add Contact</b> to add the first agency or person. Vendors from the Budget Tracker appear here automatically.' : 'Vendors from the Budget Tracker appear here automatically; an Admin can add other points of contact.') + '</div>';
+    $('c-list').innerHTML = '<div class="empty">No contacts yet.<br>' + (isAdmin() ? 'Press <b>+ Add Contact</b> to add the first vendor, agency or person. Vendors from the Budget Tracker appear here automatically.' : 'Vendors from the Budget Tracker appear here automatically; an Admin can add other points of contact.') + '</div>';
     return;
   }
   if (!list.length) { $('c-list').innerHTML = '<div class="empty">No contacts match your search.</div>'; return; }
@@ -369,33 +404,41 @@ function renderContacts() {
     return '<div class="grp-h"><span>' + esc(g.cat) + '</span><span>' + g.items.length + '</span></div><div class="grid">' + g.items.map(contactCard).join('') + '</div>';
   }).join('');
 }
-var editingC = null;
+var editingC = null, editingCObj = null;
 function openContact(id) {
   if (!needAdmin()) return;
   editingC = id || null;
-  var c = id ? loadArr(KEY_C).filter(function (x) { return x.id === id; })[0] : null;
+  var c = id ? allContacts().filter(function (x) { return x.id === id; })[0] : null;
   if (id && !c) return;
-  $('mc-title').textContent = c ? 'Edit Contact' : 'Add Contact';
+  editingCObj = c; var isB = !!(c && c.source === 'budget');
+  $('mc-title').textContent = c ? (isB ? 'Edit Vendor (linked to Budget Tracker)' : 'Edit Contact') : 'Add Contact';
   $('c-catlist').innerHTML = allCats().map(function (x) { return '<option value="' + esc(x) + '">'; }).join('');
   $('c-name').value = c ? c.name || '' : ''; $('c-kind').value = c ? c.kind || 'Vendor' : 'Vendor';
-  $('c-cat').value = c ? (c.category || '') : ''; $('c-person').value = c ? c.person || '' : ''; $('c-title2').value = c ? c.title || '' : '';
+  $('c-name').disabled = isB; $('c-kind').disabled = isB; $('c-linknote').style.display = isB ? 'block' : 'none';
+  $('c-cat').value = c ? (isB ? (c.pocCategory || '') : (c.category || '')) : '';
+  $('c-callfor').value = c ? c.callFor || '' : ''; $('c-person').value = c ? c.person || '' : ''; $('c-title2').value = c ? c.title || '' : '';
   $('c-phone').value = c ? c.phone || '' : ''; $('c-phone2').value = c ? c.phone2 || '' : ''; $('c-email').value = c ? c.email || '' : '';
-  $('c-web').value = c ? c.website || '' : ''; $('c-addr').value = c ? c.address || '' : ''; $('c-notes').value = c ? c.notes || '' : '';
-  openModal('m-contact'); $('c-name').focus();
+  $('c-web').value = c ? c.website || '' : ''; $('c-reach').value = c ? c.reach || '' : ''; $('c-acct').value = c ? c.account || '' : '';
+  $('c-addr').value = c ? c.address || '' : ''; $('c-notes').value = c ? c.notes || '' : '';
+  openModal('m-contact'); (isB ? $('c-callfor') : $('c-name')).focus();
 }
 function saveContact() {
   if (!needAdmin()) return;
-  var name = $('c-name').value.trim(), phone = $('c-phone').value.trim(), phone2 = $('c-phone2').value.trim(), email = $('c-email').value.trim(), webRaw = $('c-web').value.trim();
+  var isB = !!(editingCObj && editingCObj.source === 'budget');
+  var name = isB ? editingCObj.name : $('c-name').value.trim(), phone = $('c-phone').value.trim(), phone2 = $('c-phone2').value.trim(), email = $('c-email').value.trim(), webRaw = $('c-web').value.trim();
   if (!name) { toast('Please enter a name.', true); $('c-name').focus(); return; }
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('That email address does not look right.', true); $('c-email').focus(); return; }
   var web = ''; if (webRaw) { web = safeUrl(webRaw); if (!web) { toast('That website address does not look right.', true); $('c-web').focus(); return; } }
-  if (!phone && !phone2 && !email && !web) { toast('Add at least a phone number, email or website.', true); $('c-phone').focus(); return; }
+  if (!isB && !phone && !phone2 && !email && !web) { toast('Add at least a phone number, email or website.', true); $('c-phone').focus(); return; }
+  var f = { person: $('c-person').value.trim(), title: $('c-title2').value.trim(), phone: fmtPhone(phone), phone2: fmtPhone(phone2), email: email, website: web, address: $('c-addr').value.trim(),
+    account: $('c-acct').value.trim(), notes: $('c-notes').value.trim(), callFor: $('c-callfor').value.trim(), reach: $('c-reach').value.trim(), pocCategory: $('c-cat').value.trim() };
+  if (isB) {
+    if (!writeBudgetVendor(editingCObj, f)) { toast('Could not save to the Budget Tracker.', true); return; }
+    closeModal('m-contact'); renderContacts(); toast('Vendor saved to the Budget Tracker.'); return;
+  }
   var now = new Date().toISOString(), list = loadArr(KEY_C), existing = editingC ? list.filter(function (x) { return x.id === editingC; })[0] : null;
-  var obj = {
-    id: existing ? existing.id : uid('c'), name: name, kind: $('c-kind').value, category: $('c-cat').value.trim(),
-    person: $('c-person').value.trim(), title: $('c-title2').value.trim(), phone: fmtPhone(phone), phone2: fmtPhone(phone2), email: email, website: web,
-    address: $('c-addr').value.trim(), notes: $('c-notes').value.trim(), createdAt: existing ? existing.createdAt : now, updatedAt: now
-  };
+  var obj = { id: existing ? existing.id : uid('c'), name: name, kind: $('c-kind').value, category: f.pocCategory, callFor: f.callFor, reach: f.reach, account: f.account,
+    person: f.person, title: f.title, phone: f.phone, phone2: f.phone2, email: f.email, website: f.website, address: f.address, notes: f.notes, createdAt: existing ? existing.createdAt : now, updatedAt: now };
   if (existing) list = list.map(function (x) { return x.id === existing.id ? obj : x; }); else list.push(obj);
   if (!saveArr(KEY_C, list)) return;
   closeModal('m-contact'); renderContacts(); toast(existing ? 'Contact updated.' : 'Contact added.');
@@ -413,13 +456,13 @@ function printContacts() {
   var list = filteredContacts();
   if (!list.length) { toast('Nothing to print.', true); return; }
   var today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-  var h = '<div class="pr-wrap"><div class="pr-hdr"><div class="o">Mantua Fire Department</div><div class="t">Points of Contact</div><div class="d">Printed ' + esc(today) + ' &middot; ' + list.length + ' contact' + (list.length === 1 ? '' : 's') + '</div></div>';
+  var h = '<div class="pr-wrap"><div class="pr-hdr"><div class="o">Mantua Fire Department</div><div class="t">Points of Contact: Who to Call</div><div class="d">Printed ' + esc(today) + ' &middot; ' + list.length + ' contact' + (list.length === 1 ? '' : 's') + '</div></div>';
   groupByCat(list).forEach(function (g) {
-    h += '<div class="pr-sec"><div class="pr-h">' + esc(g.cat) + '</div><table class="pr"><thead><tr><th style="width:27%">Name</th><th style="width:20%">Contact</th><th style="width:21%">Phone</th><th>Email / Website / Notes</th></tr></thead><tbody>';
+    h += '<div class="pr-sec"><div class="pr-h">' + esc(g.cat) + '</div><table class="pr"><thead><tr><th style="width:30%">Name / call them for</th><th style="width:16%">Ask for</th><th style="width:19%">Phone</th><th>Email, hours, notes</th></tr></thead><tbody>';
     g.items.forEach(function (c) {
       var w = safeUrl(c.website);
-      h += '<tr><td><b>' + esc(c.name) + '</b><br>' + esc(KIND_LABEL[c.kind] || '') + '</td><td>' + esc([c.person, c.title].filter(Boolean).join(', ')) + '</td><td>' + esc([c.phone, c.phone2 ? c.phone2 + ' (other)' : ''].filter(Boolean).join('\n')).replace(/\n/g, '<br>') + '</td><td>' +
-        esc([c.email, w ? hostOf(w) : '', c.address].filter(Boolean).join('  ·  ')) + (c.notes ? '<br><i>' + esc(c.notes) + '</i>' : '') + '</td></tr>';
+      h += '<tr><td><b>' + esc(c.name) + '</b>' + (c.callFor ? '<br>' + esc(c.callFor) : '') + '</td><td>' + esc([c.person, c.title].filter(Boolean).join(', ')) + '</td><td>' + esc([c.phone, c.phone2 ? c.phone2 + ' (other)' : ''].filter(Boolean).join('\n')).replace(/\n/g, '<br>') + '</td><td>' +
+        esc([c.email, w ? hostOf(w) : '', c.reach, c.address].filter(Boolean).join('  ·  ')) + (c.notes ? '<br><i>' + esc(c.notes) + '</i>' : '') + '</td></tr>';
     });
     h += '</tbody></table></div>';
   });
