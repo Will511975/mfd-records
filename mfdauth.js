@@ -317,7 +317,7 @@
     function gateMessage(title, text, withLogout) {
       gate.innerHTML = `
         <div class="mfd-gate-box">
-          <div class="mfd-gate-shield">🛡️</div>
+          <div class="mfd-gate-shield"><img src="mfd-logo-black.png" alt="Mantua Fire Rescue Station 110" style="width:110px;height:auto;"></div>
           <h2>${escH(title)}</h2>
           ${text ? '<p>' + escH(text) + '</p>' : ''}
           ${withLogout ? '<button type="button" id="mfdGateBack">Back to sign in</button>' : ''}
@@ -345,7 +345,7 @@
       let list = sameNameMembers(user); if (!list.length) list = getMembers();
       gate.innerHTML = `
         <div class="mfd-gate-box">
-          <div class="mfd-gate-shield">🛡️</div>
+          <div class="mfd-gate-shield"><img src="mfd-logo-black.png" alt="Mantua Fire Rescue Station 110" style="width:110px;height:auto;"></div>
           <h2>Which member are you?</h2>
           <p>This login is not linked to a roster member yet. Pick yourself once and it will be remembered.</p>
           <form id="mfdGateForm">
@@ -366,7 +366,7 @@
     function buildLoginUI(errText) {
       gate.innerHTML = `
         <div class="mfd-gate-box">
-          <div class="mfd-gate-shield">🛡️</div>
+          <div class="mfd-gate-shield"><img src="mfd-logo-black.png" alt="Mantua Fire Rescue Station 110" style="width:110px;height:auto;"></div>
           <h2>Sign In</h2>
           <p>Enter your last name and password to access the MFD records system.</p>
           <form id="mfdGateForm" autocomplete="on">
