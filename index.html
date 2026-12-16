@@ -654,10 +654,13 @@ window.addEventListener('mfd-auth-ready', function(){
         }
       });
       if(gaps.length) out.push({sev:'amber', n:gaps.length, html: row('amber', gaps.length, 'call number'+(gaps.length===1?'':'s')+' missing from the Time Cards (a call that was never entered?)', 'MFD_RosterTimecards.html?module=timecards&tab=timecards', 'Open Time Card', gaps)});
-      var noOne = [], seenNo = {};
+      var noOne = [], seenNo = {}, hasPeople = {};
+      var sigOf = function(t){ return [t.date, t.start, t.stop, t.type, t.notes || '', t.incidentId || ''].join('|'); };
+      tcAll.forEach(function(t){ if(Array.isArray(t.employeeIds) && t.employeeIds.length) hasPeople[sigOf(t)] = 1; });
       tcAll.forEach(function(tc){
         if((tc.type !== 'Callout' && tc.type !== 'Wild Land') || String(tc.date||'') < yFull) return;
         if(Array.isArray(tc.employeeIds) && tc.employeeIds.length) return;
+        if(hasPeople[sigOf(tc)]) return;   // an empty leftover of a call that does have people on it
         var key = tc.incidentId || ('d:' + tc.date + '|' + tc.start); if(seenNo[key]) return; seenNo[key] = 1;
         noOne.push({ href: tc.incidentId ? 'MFD_RosterTimecards.html?incident='+encodeURIComponent(tc.incidentId) : 'MFD_RosterTimecards.html?module=timecards&tab=search',
           h: esc(tc.incidentId || ((tc.type||'Call') + ' ' + fmtYMD(tc.date))) + ' <span>' + fmtYMD(tc.date) + (tc.incidentType ? ' &middot; ' + esc(tc.incidentType) : '') + ' &mdash; no members listed</span>' });

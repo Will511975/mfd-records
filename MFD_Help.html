@@ -305,6 +305,11 @@
     <section class="hs" id="updates" data-title="Update history">
       <h2>Update history</h2>
       <p>The newest changes are first. Entries up to early November are described from the record of which pages changed on each date, so the older ones are less detailed than the recent ones.</p>
+      <div class="hist-date">December 16, 2026<span>Time Card fix</span></div>
+      <ul>
+        <li><b>Fixed editing a time card entry that had no members.</b> Adding people to an entry that had nobody listed saved the people but left the empty original behind as a duplicate, so Needs attention kept reporting &ldquo;no members listed,&rdquo; and the empty entry could not be deleted. Editing and deleting now handle empty entries correctly. When an Admin opens the Time Card, any empty leftovers that already have a twin with people on it are cleaned up automatically, and Needs attention ignores them.</li>
+        <li><b>About incident numbers:</b> the same incident number on several records is normal. Each person on a call is stored as their own record, so a call with five members has five records with the same number. Only an empty record is a problem.</li>
+      </ul>
       <div class="hist-date">December 10, 2026<span>Hub layout</span></div>
       <ul>
         <li><b>Needs attention and Backup &amp; Restore are now shown to Admins only.</b> Other members no longer see them on the hub.</li>
