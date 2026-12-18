@@ -97,6 +97,17 @@
   .hint { font-size:11.5px; color:var(--ink-500); line-height:1.5; margin-top:4px; }
   .grow-row { display:flex; gap:6px; align-items:center; margin-bottom:8px; }
   .grow-row .inp { flex:1; }
+  /* training cards */
+  .kbooks { display:flex; gap:8px; flex-wrap:wrap; align-items:center; background:var(--navy-900); border:1px solid var(--navy-700); border-radius:11px; padding:10px 12px; margin-bottom:12px; font-size:12.5px; color:var(--ink-300); }
+  .kbooks b { color:var(--ink-100); margin-right:4px; }
+  .kcard { gap:7px; }
+  .kcard a.btn, .kbooks a.btn { text-decoration:none; display:inline-block; }
+  .knum { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .knum .n { font-size:12px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); }
+  .knum .m { font-size:12px; font-weight:700; color:var(--ink-500); margin-left:auto; white-space:nowrap; }
+  .badge.fire { background:rgba(220,38,38,.18); color:#fca5a5; } .badge.emt { background:rgba(96,165,250,.15); color:#93c5fd; } .badge.pump { background:rgba(245,158,11,.15); color:#fbbf24; }
+  .ksum { font-size:12.5px; color:var(--ink-300); line-height:1.45; }
+  .kmod { font-size:11.5px; color:var(--ink-500); font-weight:600; }
   #ct-toast { position:fixed; left:50%; bottom:84px; transform:translateX(-50%); background:#0f766e; color:#fff; font-size:13px; font-weight:700; padding:10px 18px; border-radius:9px; z-index:2000; display:none; box-shadow:0 8px 24px rgba(0,0,0,.4); }
   #ct-toast.err { background:#b91c1c; }
   #ct-print-root { display:none; }
@@ -131,7 +142,7 @@
     <div class="header-text-block">
       <div class="header-dept">Mantua Township</div>
       <div class="header-title">&#128199; Contacts &amp; Training</div>
-      <div class="header-subtitle">Points of Contact and Training Links</div>
+      <div class="header-subtitle">Points of Contact, Training Links and Training Cards</div>
     </div>
     <a href="index.html" class="header-back">&larr; Back to Hub</a>
   </div>
@@ -140,6 +151,7 @@
 <div class="tab-bar" role="tablist">
   <button type="button" class="tab active" id="tab-contacts" role="tab" aria-selected="true" data-tab="contacts">&#128222; Points of Contact</button>
   <button type="button" class="tab" id="tab-training" role="tab" aria-selected="false" data-tab="training">&#127891; Training Links</button>
+  <button type="button" class="tab" id="tab-cards" role="tab" aria-selected="false" data-tab="cards">&#128203; Training Cards</button>
 </div>
 
 <main>
@@ -171,6 +183,19 @@
     <div class="chips" id="l-chips" role="group" aria-label="Filter by group"></div>
     <div class="count" id="l-count"></div>
     <div id="l-list"></div>
+  </section>
+
+  <!-- ═════════ Training Cards ═════════ -->
+  <section class="panel" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards">
+    <div class="bar">
+      <div class="grow"><input class="inp" id="k-search" type="search" placeholder="Search drills: SCBA, hydrant, airway, ladder&hellip;" aria-label="Search training cards"></div>
+      <select class="sel" id="k-modf" aria-label="Filter by module"><option value="">All modules</option></select>
+      <select class="sel" id="k-minf" aria-label="Filter by length"><option value="">Any length</option><option value="45">45 min or less</option><option value="60">60 min or less</option><option value="61">Over 60 min</option></select>
+    </div>
+    <div class="chips" id="k-chips" role="group" aria-label="Filter by book"></div>
+    <div class="kbooks" id="k-books"></div>
+    <div class="count" id="k-count"></div>
+    <div id="k-list"></div>
   </section>
 
   <p class="adminnote" id="adminnote"></p>
@@ -235,6 +260,7 @@
 </div>
 <div id="ct-print-root"></div>
 
+<script src="training-cards/cards.js"></script>
 <script>
 (function () {
 'use strict';
@@ -602,12 +628,56 @@ function addGroup() {
   g.push({ id: uid('g'), name: n }); if (saveGroups(g)) { $('mg-new').value = ''; renderGroupMgr(); renderLinks(); }
 }
 
+/* ---- training cards (2-page PDFs in training-cards/) ---- */
+var bookFilter = '';
+function cardBooks() { return window.MFD_TRAINING_BOOKS || []; }
+function allCards() { return window.MFD_TRAINING_CARDS || []; }
+function bookOf(id) { var b = cardBooks().filter(function (x) { return x.id === id; })[0]; return b || { id: id, name: id, label: 'Card' }; }
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function renderCards() {
+  var cards = allCards(), books = cardBooks();
+  if (!cards.length) { $('k-list').innerHTML = '<div class="empty">The training cards could not be loaded.<br>Check that the <b>training-cards</b> folder was uploaded to the site.</div>'; $('k-count').textContent = ''; $('k-chips').innerHTML = ''; $('k-books').innerHTML = ''; return; }
+  $('k-chips').innerHTML = '<button type="button" class="chip' + (bookFilter ? '' : ' on') + '" data-kb="" aria-pressed="' + (bookFilter ? 'false' : 'true') + '">All books (' + cards.length + ')</button>' +
+    books.map(function (b) { var n = cards.filter(function (c) { return c.book === b.id; }).length, on = bookFilter === b.id;
+      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-kb="' + esc(b.id) + '" aria-pressed="' + on + '">' + esc(b.name) + ' (' + n + ')</button>'; }).join('');
+  $('k-books').innerHTML = '<b>Whole books:</b>' + books.filter(function (b) { return !bookFilter || b.id === bookFilter; }).map(function (b) {
+    return '<a class="btn sm" href="' + esc(b.file) + '" target="_blank" rel="noopener">&#128214; ' + esc(b.full) + '</a>'; }).join('') +
+    '<span class="hint" style="margin:0;">Print double-sided, flip on long edge.</span>';
+  var mSel = $('k-modf'), keep = mSel.value, mods = [];
+  cards.forEach(function (c) { if ((!bookFilter || c.book === bookFilter) && mods.indexOf(c.mod) < 0) mods.push(c.mod); });
+  mSel.innerHTML = '<option value="">All modules</option>' + mods.map(function (m) { return '<option value="' + esc(m) + '"' + (m === keep ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('');
+  if (mods.indexOf(keep) < 0) mSel.value = '';
+  var q = norm($('k-search').value), mf = mSel.value, minf = $('k-minf').value;
+  var list = cards.filter(function (c) {
+    if (bookFilter && c.book !== bookFilter) return false;
+    if (mf && c.mod !== mf) return false;
+    if (minf === '45' && !(c.min <= 45)) return false;
+    if (minf === '60' && !(c.min <= 60)) return false;
+    if (minf === '61' && !(c.min > 60)) return false;
+    if (q && norm(c.title + ' ' + c.mod + ' ' + c.sum + ' ' + bookOf(c.book).name + ' ' + bookOf(c.book).label + ' ' + c.num).indexOf(q) < 0) return false;
+    return true;
+  });
+  $('k-count').textContent = list.length + ' of ' + cards.length + ' cards. Each opens as 2 pages: the quick card (front) and the lesson plan (back).';
+  if (!list.length) { $('k-list').innerHTML = '<div class="empty">No cards match. Try a different word or clear the filters.</div>'; return; }
+  var h = '', lastKey = '';
+  list.forEach(function (c) {
+    var b = bookOf(c.book), key = c.book + '|' + c.mod;
+    if (key !== lastKey) { if (lastKey) h += '</div>'; h += '<div class="grp-h"><span>' + esc(b.name) + ' &middot; ' + esc(c.mod) + '</span></div><div class="grid">'; lastKey = key; }
+    h += '<div class="card kcard"><div class="knum"><span class="badge ' + esc(c.book) + '">' + esc(b.name) + '</span><span class="n">' + esc(b.label) + ' ' + pad2(c.num) + '</span>' +
+      (c.min ? '<span class="m">&#9201; ' + esc(String(c.min)) + ' min</span>' : '') + '</div>' +
+      '<h3>' + esc(c.title) + '</h3>' + (c.sum ? '<div class="ksum">' + esc(c.sum) + '</div>' : '') +
+      '<div class="acts"><a class="btn sm primary" href="' + esc(c.file) + '" target="_blank" rel="noopener" aria-label="Open and print ' + esc(b.label + ' ' + pad2(c.num) + ': ' + c.title) + '">&#128424; Open &amp; Print</a>' +
+      '<a class="btn sm" href="' + esc(c.file) + '" download aria-label="Download ' + esc(c.title) + '">Download</a></div></div>';
+  });
+  $('k-list').innerHTML = h + '</div>';
+}
+
 /* ---- modals / tabs / events ---- */
 var lastFocus = null;
 function openModal(id) { lastFocus = document.activeElement; $(id).classList.add('open'); }
 function closeModal(id) { $(id).classList.remove('open'); if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {} }
 function showTab(name) {
-  ['contacts', 'training'].forEach(function (t) {
+  ['contacts', 'training', 'cards'].forEach(function (t) {
     $('panel-' + t).classList.toggle('active', t === name); $('tab-' + t).classList.toggle('active', t === name); $('tab-' + t).setAttribute('aria-selected', t === name ? 'true' : 'false');
   });
   try { sessionStorage.setItem('mfd_ct_tab', name); } catch (e) {}
@@ -616,10 +686,10 @@ function renderAll() {
   var a = isAdmin();
   [].slice.call(document.querySelectorAll('.admin-only')).forEach(function (el) { el.style.display = a ? '' : 'none'; });
   $('adminnote').textContent = a ? 'You are signed in as an Admin, so you can add, edit and delete here.' : 'Only Admin accounts can add, edit or delete contacts and training links.';
-  renderContacts(); renderLinks();
+  renderContacts(); renderLinks(); renderCards();
 }
 document.addEventListener('click', function (e) {
-  var t = e.target.closest('[data-tab],[data-close],[data-edit-c],[data-del-c],[data-edit-l],[data-del-l],[data-gf],[data-gup],[data-gdown],[data-gdel]'); if (!t) { if (e.target.classList && e.target.classList.contains('ovl')) closeModal(e.target.id); return; }
+  var t = e.target.closest('[data-tab],[data-close],[data-edit-c],[data-del-c],[data-edit-l],[data-del-l],[data-gf],[data-kb],[data-gup],[data-gdown],[data-gdel]'); if (!t) { if (e.target.classList && e.target.classList.contains('ovl')) closeModal(e.target.id); return; }
   if (t.dataset.tab) showTab(t.dataset.tab);
   else if (t.dataset.close) closeModal(t.dataset.close);
   else if (t.dataset.editC) openContact(t.dataset.editC);
@@ -627,6 +697,7 @@ document.addEventListener('click', function (e) {
   else if (t.dataset.editL) openLink(t.dataset.editL);
   else if (t.dataset.delL) deleteLink(t.dataset.delL);
   else if (t.hasAttribute('data-gf')) { groupFilter = t.dataset.gf; renderLinks(); }
+  else if (t.hasAttribute('data-kb')) { bookFilter = t.dataset.kb; $('k-modf').value = ''; renderCards(); }
   else if (t.dataset.gup) moveGroup(t.dataset.gup, -1);
   else if (t.dataset.gdown) moveGroup(t.dataset.gdown, 1);
   else if (t.dataset.gdel) removeGroup(t.dataset.gdel);
@@ -637,6 +708,7 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'Enter' && e.target.id === 'mg-new') { e.preventDefault(); addGroup(); }
 });
 $('c-search').addEventListener('input', renderContacts); $('c-kindf').addEventListener('change', renderContacts); $('c-catf').addEventListener('change', renderContacts);
+$('k-search').addEventListener('input', renderCards); $('k-modf').addEventListener('change', renderCards); $('k-minf').addEventListener('change', renderCards);
 $('l-search').addEventListener('input', renderLinks); $('l-typef').addEventListener('change', renderLinks);
 $('c-add').addEventListener('click', function () { openContact(null); });
 $('c-save').addEventListener('click', saveContact);
@@ -654,8 +726,9 @@ function start() {
   if (started) { renderAll(); return; } started = true;
   var qs = new URLSearchParams(location.search), tab = qs.get('tab'), q = qs.get('q');
   if (!tab) { try { tab = sessionStorage.getItem('mfd_ct_tab'); } catch (e) {} }
-  if (q) { $(tab === 'training' ? 'l-search' : 'c-search').value = q; }
-  showTab(tab === 'training' ? 'training' : 'contacts'); renderAll();
+  if (tab !== 'training' && tab !== 'cards') tab = 'contacts';
+  if (q) { $(tab === 'training' ? 'l-search' : tab === 'cards' ? 'k-search' : 'c-search').value = q; }
+  showTab(tab); renderAll();
 }
 window.addEventListener('mfd-auth-ready', start);
 if (window.MFD_AUTH) start();
