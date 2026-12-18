@@ -285,7 +285,11 @@
       flushKey(key);
     }
 
+    // Guest accounts are view-only: nothing they do is ever sent to the shared database.
+    function isGuest() { return !!(FB.account && FB.account.role === 'guest'); }
+
     function flushKey(key) {
+      if (isGuest()) return Promise.resolve();
       if (flushing[key]) { again[key] = true; return flushing[key]; }
       var p = doFlush(key).catch(function (err) {
         console.error("MFD sync: could not save '" + key + "' yet — it will be retried.", err);
@@ -356,10 +360,12 @@
       var origRemoveItem = window.localStorage.removeItem.bind(window.localStorage);
 
       window.localStorage.setItem = function (key, value) {
+        if (isGuest() && !applyingRemote && shouldSync(key)) return; // view-only account: do not change shared data
         origSetItem(key, value);
         if (shouldSync(key)) pushToFirestore(key, value);
       };
       window.localStorage.removeItem = function (key) {
+        if (isGuest() && !applyingRemote && shouldSync(key)) return; // view-only account: do not change shared data
         origRemoveItem(key);
         if (shouldSync(key)) pushToFirestore(key, null);
       };
@@ -506,7 +512,7 @@
         return authMod.signOut(secAuth).catch(function () {});
       }).then(function () {
         return fsMod.setDoc(fsMod.doc(db, ACCOUNTS, uid), {
-          email: email, memberId: o.memberId || '', name: o.name || '', role: o.role === 'admin' ? 'admin' : 'personnel',
+          email: email, memberId: o.memberId || '', name: o.name || '', role: (o.role === 'admin' || o.role === 'guest') ? o.role : 'personnel',
           tempPassword: !!o.temp, createdAt: fsMod.serverTimestamp(), createdBy: auth.currentUser ? auth.currentUser.uid : ''
         });
       }).then(function () {
@@ -516,7 +522,7 @@
 
     FB.setAccountRole = function (uid, role) {
       try { requireAdmin(); } catch (e) { return Promise.reject(e); }
-      return fsMod.updateDoc(fsMod.doc(db, ACCOUNTS, uid), { role: role === 'admin' ? 'admin' : 'personnel' });
+      return fsMod.updateDoc(fsMod.doc(db, ACCOUNTS, uid), { role: (role === 'admin' || role === 'guest') ? role : 'personnel' });
     };
 
     // Admin: take a member's access away (their Firebase login can then no

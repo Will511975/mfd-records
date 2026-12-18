@@ -281,6 +281,22 @@
     <div id="loginResult" style="width:100%;display:none;"></div>
   </div>
 
+  <div class="backup-bar" style="border-left-color: #60a5fa; flex-wrap: wrap;" id="guestCard">
+    <div class="backup-bar-text">
+      <div class="backup-title">Guest Logins (view only)</div>
+      <div class="backup-sub">A Guest can sign in and look through the records but cannot add, change or delete anything. Guests are not added to the Roster, Rankings or pay. Sign in with the last word of the Guest name (for example <b>Guest</b>) and the password below.</div>
+    </div>
+    <div style="width:100%;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:6px;">
+      <label style="font-size:12px;color:#94a3b8;display:block;">Guest name<br><input id="guestName" value="Guest" maxlength="40" data-mfd-locked="skip" style="padding:9px 10px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f1f5f9;font-size:14px;width:200px;"></label>
+      <label style="font-size:12px;color:#94a3b8;display:block;">Password (6+ characters)<br><input id="guestPw" maxlength="40" data-mfd-locked="skip" autocomplete="off" style="padding:9px 10px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f1f5f9;font-size:14px;width:200px;font-family:monospace;"></label>
+      <button class="backup-btn" id="btnGuestPw" data-mfd-locked="skip" style="background:#334155;">New password</button>
+      <button class="backup-btn" id="btnGuestCreate" data-mfd-locked="skip">&#128065; Create Guest Login</button>
+    </div>
+    <div class="backup-status" id="guestStatus" style="width:100%;"></div>
+    <div id="guestResult" style="width:100%;display:none;"></div>
+    <div id="guestList" style="width:100%;"></div>
+  </div>
+
   <div class="restore-bar">
     <div class="restore-title">Restore From Backup</div>
     <div class="restore-sub">Drag one or more .json backup files here to load them back into this browser. The combined apparatus file, the combined Roster &amp; Time Card file and the Contacts &amp; Training file are matched by their contents; every other module is matched by filename &mdash; use files straight from Backup All or a module's own Export button. (Page files are not restored here &mdash; they are re-published through GitHub.)</div>
@@ -772,7 +788,7 @@ function handleRestoreFiles(fileList){
           continue;
         }
         const pw = genPw();
-        const r = await FB.createAccount({ memberId: m.id, name: m.name, lastName: lastOf(m.name), role: m.authRole === 'admin' ? 'admin' : 'personnel', password: pw, temp: true });
+        const r = await FB.createAccount({ memberId: m.id, name: m.name, lastName: lastOf(m.name), role: (m.authRole === 'admin' || m.authRole === 'guest') ? m.authRole : 'personnel', password: pw, temp: true });
         const all = getM(); const x = all.find(q => q.id === m.id);
         x.authUid = r.uid; x.authEmail = r.email; delete x.authPasswordHash; saveM(all);
         rows.push({ name: m.name, last: lastOf(m.name), pw });
@@ -799,6 +815,65 @@ function handleRestoreFiles(fileList){
     summary();
     $('btnMigrateLogins').addEventListener('click', migrate);
     $('btnStripOld').addEventListener('click', strip);
+  }
+  window.addEventListener('mfd-auth-ready', init);
+})();
+</script>
+
+<script>
+/* ---------- Guest logins (Admin only) ----------
+   View-only accounts that are not tied to a Roster member. The list of the ones
+   created here is kept so an Admin can remove them later. */
+(function(){
+  const KEY = 'mfd_guest_logins_v1';
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const lastOf = n => { const p = String(n||'').trim().split(/\s+/); return p[p.length-1] || ''; };
+  const getL = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch(e){ return []; } };
+  const saveL = l => localStorage.setItem(KEY, JSON.stringify(l));
+  function genPw(){ const chars = 'abcdefghjkmnpqrstuvwxyz23456789'; const b = new Uint8Array(8); crypto.getRandomValues(b); return Array.from(b, x => chars[x % chars.length]).join(''); }
+  function render(){
+    const l = getL();
+    $('guestList').innerHTML = l.length
+      ? '<div style="margin-top:10px;font-weight:700;color:#f1f5f9;font-size:13px;">Guest logins created here</div>' + l.map(g =>
+          '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(255,255,255,.07);font-size:13px;"><span style="flex:1;color:#cbd5e1;">' + esc(g.name) + ' &middot; sign in with <b>' + esc(g.last) + '</b></span>' +
+          '<button class="backup-btn" data-guest-remove="' + esc(g.uid) + '" data-mfd-locked="skip" style="background:#7f1d1d;padding:6px 12px;font-size:12px;">Remove</button></div>').join('')
+      : '<div style="margin-top:8px;font-size:12px;color:#94a3b8;">No Guest logins have been created here yet.</div>';
+  }
+  async function create(){
+    const FB = window.MFD_FB;
+    if (!FB || !FB.account || FB.account.role !== 'admin') { $('guestStatus').textContent = 'Sign in as an Admin first.'; return; }
+    const name = $('guestName').value.trim() || 'Guest', last = lastOf(name), pw = $('guestPw').value;
+    if (pw.length < 6) { $('guestStatus').textContent = 'The password needs at least 6 characters.'; return; }
+    if (!confirm('Create a view-only Guest login "' + name + '"?\n\nThey will sign in with the last name "' + last + '" and the password shown.')) return;
+    $('btnGuestCreate').disabled = true; $('guestStatus').textContent = 'Creating…';
+    try {
+      const r = await FB.createAccount({ memberId: '', name: name, lastName: last, role: 'guest', password: pw, temp: false });
+      const l = getL(); l.push({ uid: r.uid, email: r.email, name: name, last: last, createdAt: new Date().toISOString() }); saveL(l);
+      $('guestStatus').textContent = 'Guest login created.';
+      const box = $('guestResult'); box.style.display = '';
+      box.innerHTML = '<div style="margin:10px 0 4px;font-weight:700;color:#f1f5f9;">Give the Guest these two things (the password is shown only now):</div>' +
+        '<div style="font-size:14px;color:#cbd5e1;">Sign in with last name: <b>' + esc(last) + '</b> &nbsp;&middot;&nbsp; Password: <b style="font-family:monospace;font-size:16px;">' + esc(pw) + '</b></div>';
+      $('guestPw').value = genPw();
+      render();
+    } catch (e) {
+      $('guestStatus').textContent = 'Could not create it: ' + ((e && (e.code || e.message)) || 'error');
+    }
+    $('btnGuestCreate').disabled = false;
+  }
+  async function removeGuest(uid){
+    const FB = window.MFD_FB; const l = getL(); const g = l.find(x => x.uid === uid); if (!g) return;
+    if (!FB || !FB.account || FB.account.role !== 'admin') { $('guestStatus').textContent = 'Sign in as an Admin first.'; return; }
+    if (!confirm('Remove the Guest login "' + g.name + '"? They will no longer be able to sign in.')) return;
+    try { await FB.removeAccount(g.uid, g.email, g.last); saveL(l.filter(x => x.uid !== uid)); $('guestStatus').textContent = 'Guest login removed.'; render(); }
+    catch (e) { $('guestStatus').textContent = 'Could not remove it: ' + ((e && (e.code || e.message)) || 'error'); }
+  }
+  function init(){
+    if (!window.MFD_AUTH || window.MFD_AUTH.role !== 'admin') return;
+    $('guestPw').value = genPw(); render();
+    $('btnGuestPw').addEventListener('click', () => { $('guestPw').value = genPw(); });
+    $('btnGuestCreate').addEventListener('click', create);
+    $('guestList').addEventListener('click', e => { const b = e.target.closest('[data-guest-remove]'); if (b) removeGuest(b.dataset.guestRemove); });
   }
   window.addEventListener('mfd-auth-ready', init);
 })();

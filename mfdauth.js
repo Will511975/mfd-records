@@ -214,7 +214,7 @@
       gate.style.display = 'none';
       content.style.display = '';
       injectFloatingUI();
-      if (window.MFD_AUTH && window.MFD_AUTH.role === 'personnel') startPersonnelLock();
+      if (window.MFD_AUTH && (window.MFD_AUTH.role === 'personnel' || window.MFD_AUTH.role === 'guest')) startPersonnelLock();
       // Screen readers: give the page a main region and a level-1 heading if it has none
       try {
         if (!document.querySelector('main, [role="main"]')) {
@@ -238,13 +238,18 @@
     // weren't all audited control-by-control, some edit paths could slip through, and
     // occasionally a legitimate view/filter control could get disabled by mistake.
     const MFD_EDIT_VERBS = /(save|delete|remove|confirmdelete|executedelete|^edit|edit\()|import|restore|create|update|insert/i;
+    // Extra action words that Guests (view-only) may not use, on top of the edit verbs above.
+    const MFD_GUEST_VERBS = /^(?:\+|(?:add|new|log|edit|delete|remove|save|update|import|restore|submit|record|create|reset|approve|reject|reinspect|assign|mark|upload|rename|duplicate|move|reorder|restock|finish|complete|check\s?out|clear all|apply|start|begin|quick\s?(?:shift\s)?check|full inspection)\b)/i;
+    const MFD_GUEST_SAFE_HINT = /(^|[^a-z])(search|filter|sort|range|from|to|start|end)([^a-z]|$)/i;
     const MFD_SAFE_ID_HINT = /(search|filter|from|to|start|end|range|sort)/i;
 
     function applyGenericPersonnelLock() {
-      if (typeof window.isLeadership === 'function') return; // Roster.html handles itself
+      const guest = window.MFD_AUTH && window.MFD_AUTH.role === 'guest';
+      if (!guest && typeof window.isLeadership === 'function') return; // Roster.html handles itself
       document.querySelectorAll('button, input, select, textarea').forEach(function (el) {
         if (el.closest('#mfdAccountBar, #mfdReportsModal, #mfd-personnel-report-card')) return;
-        if (el.dataset.mfdLocked === 'skip' || el.closest('[data-mfd-locked="skip"]')) return;
+        // Guests are view-only everywhere, so the everyday-work areas that Personnel may use are locked too.
+        if (!guest && (el.dataset.mfdLocked === 'skip' || el.closest('[data-mfd-locked="skip"]'))) return;
 
         const tag = el.tagName.toLowerCase();
         if (tag === 'button') {
@@ -263,15 +268,19 @@
                                 /^(add|edit|delete|remove|save|update|import|restore)\b/i.test(verbHint);
           const looksSafe = /^(print|view|open|close|filter|show|toggle|export|download|back\s?up)\b/i.test(text) ||
                              /(print|filter|open|close|toggle|export|backup)/i.test(onclickAttr);
-          if (looksEditish && !looksSafe && !el.disabled) {
+          const plainText = text.replace(/^[^a-z+]+/i, ''); // ignore a leading icon or emoji
+          const guestEdit = guest && (MFD_GUEST_VERBS.test(plainText) || MFD_GUEST_VERBS.test(verbHint));
+          const safeText = /^(print|view|close|filter|show|toggle|export|download|back\s?up)\b/i.test(plainText);
+          if (((looksEditish && !looksSafe) || (guestEdit && !safeText)) && !el.disabled) {
             el.disabled = true;
             el.style.opacity = '0.4';
             el.style.cursor = 'not-allowed';
-            if (!/Admins only/.test(el.title||'')) el.title = (el.title ? el.title + ' — ' : '') + 'Admins only';
+            if (!/Admins only/.test(el.title||'')) el.title = (el.title ? el.title + ' — ' : '') + (guest ? 'View only' : 'Admins only');
           }
         } else {
           const hint = (el.id || '') + ' ' + (el.name || '') + ' ' + (el.getAttribute('placeholder') || '');
-          const isSafe = MFD_SAFE_ID_HINT.test(hint) || el.type === 'search';
+          // Guests get a stricter test (whole words only), so e.g. "vendor" is not mistaken for "end".
+          const isSafe = (guest ? MFD_GUEST_SAFE_HINT.test(hint) : MFD_SAFE_ID_HINT.test(hint)) || el.type === 'search';
           if (!isSafe && !el.disabled) {
             el.disabled = true;
             el.style.opacity = '0.5';
@@ -310,7 +319,7 @@
       let me = members.find(m => m.id && m.id === acc.memberId);
       if (!me) { const same = sameNameMembers(user); if (same.length === 1) me = same[0]; }
       const name = me ? me.name : (acc.name || 'Member');
-      window.MFD_AUTH = { memberId: me ? me.id : (acc.memberId || ''), name: name, lastName: lastNameOf(name), role: acc.role === 'admin' ? 'admin' : 'personnel', uid: acc.uid, tempPassword: !!acc.tempPassword };
+      window.MFD_AUTH = { memberId: me ? me.id : (acc.memberId || ''), name: name, lastName: lastNameOf(name), role: (acc.role === 'admin' || acc.role === 'guest') ? acc.role : 'personnel', uid: acc.uid, tempPassword: !!acc.tempPassword };
       return window.MFD_AUTH;
     }
 
@@ -434,8 +443,8 @@
       leftBar.className = 'mfd-floating-bar left';
       leftBar.id = 'mfdAccountBar';
       leftBar.innerHTML = `
-        <button class="mfd-pill-btn ${auth.role === 'admin' ? 'mfd-role-admin' : ''}" id="mfdWhoAmI" title="Signed in">
-          ${auth.role === 'admin' ? '⭐' : '👤'} ${escH(auth.name)} (${auth.role === 'admin' ? 'Admin' : 'Personnel'})
+        <button class="mfd-pill-btn ${auth.role === 'admin' ? 'mfd-role-admin' : ''}" id="mfdWhoAmI" title="${auth.role === 'guest' ? 'Signed in as a Guest: view only, nothing you change is saved' : 'Signed in'}">
+          ${auth.role === 'admin' ? '⭐' : (auth.role === 'guest' ? '👁' : '👤')} ${escH(auth.name)} (${auth.role === 'admin' ? 'Admin' : (auth.role === 'guest' ? 'Guest, view only' : 'Personnel')})
         </button>
         <button class="mfd-pill-btn" id="mfdChangePassBtn" title="Change Password" aria-label="Change Password">🔑<span class="mfd-lbl"> Change Password</span></button>
         <button class="mfd-pill-btn" id="mfdLogoutBtn" title="Log Out" aria-label="Log Out">🚪<span class="mfd-lbl"> Log Out</span></button>
@@ -446,6 +455,7 @@
       const rightBar = document.createElement('div');
       rightBar.className = 'mfd-floating-bar right';
       rightBar.innerHTML = `<button class="mfd-pill-btn" id="mfdReportsBtn" title="Reports" aria-label="Reports">📋<span class="mfd-lbl"> Reports</span></button>`;
+      if (auth.role === 'guest') rightBar.style.display = 'none'; // Guests cannot send reports
       document.body.appendChild(rightBar);
 
       const modal = document.createElement('div');

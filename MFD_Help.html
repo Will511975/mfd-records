@@ -107,7 +107,7 @@
       <p>Enter your <b>last name</b> and your <b>password</b>. Admins create each member's login from the Roster (open a member, then the Login Access section) and give you a temporary password. Sign in with it, then tap <b>Change Password</b> at the bottom of the screen and choose your own (at least 6 characters). If you can't sign in or you forgot your password, ask an Admin to give you a new temporary one. Your sign-in lasts until you close the browser tab or log out.</p>
       <h3>The bar at the bottom of every page</h3>
       <ul>
-        <li><b>Your name</b> shows who is signed in and whether the account is Admin or Personnel.</li>
+        <li><b>Your name</b> shows who is signed in and whether the account is Admin, Personnel or Guest (view only).</li>
         <li><b>&#128273; Change Password</b> lets you set your own password (at least 6 characters).</li>
         <li><b>&#128682; Log Out</b> signs you out. Always log out on a shared computer or station tablet.</li>
         <li><b>&#10067; Help</b> opens this guide.</li>
@@ -261,6 +261,7 @@
       <h2>Backup &amp; Restore <span class="tag admin">Admin</span></h2>
       <p>Open it from the Backup &amp; Restore button on the hub (Admins only).</p>
       <ul>
+        <li><b>Guest Logins</b> creates a view-only login that is not tied to the Roster. Type a name (the sign-in last name is its last word, for example <b>Guest</b>), choose or generate a password, and press Create Guest Login. The password is shown only once, so write it down or pass it on right away. Guest logins you created are listed there with a Remove button.</li>
         <li><b>Backup All (.json)</b> downloads a file for every module that has saved data. Do this regularly and keep the files somewhere safe.</li>
         <li><b>Download Pages (.html)</b> downloads a copy of the program files themselves. This is the software, not your data.</li>
         <li><b>Restore From Backup</b>: drag one or more .json backup files onto the box (or click to choose them) and they are loaded back in. Restoring replaces the current data for those modules.</li>
@@ -284,6 +285,8 @@
           <tr><td>Backup &amp; Restore</td><td>&mdash;</td><td>Everything</td></tr>
         </tbody>
       </table>
+      <h3>Guest accounts (view only)</h3>
+      <p>A <b>Guest</b> can sign in and look through the records, search, filter and print, but cannot add, change or delete anything. Every add, save, edit and delete button is turned off for a Guest, and anything a Guest tries to change is not saved. Guests also do not see Needs attention, Rankings or Backup &amp; Restore, and they cannot send Reports. A Guest is not on the Roster, so they never appear in Rankings, call credit or pay. Admins create and remove Guest logins on the <b>Backup &amp; Restore</b> page (Guest Logins card), or can give a Roster member the <b>Guest</b> role in their Login Access.</p>
     </section>
 
     <section class="hs" id="faq" data-title="Troubleshooting">
@@ -305,6 +308,10 @@
     <section class="hs" id="updates" data-title="Update history">
       <h2>Update history</h2>
       <p>The newest changes are first. Entries up to early November are described from the record of which pages changed on each date, so the older ones are less detailed than the recent ones.</p>
+      <div class="hist-date">December 18, 2026<span>Guest accounts</span></div>
+      <ul>
+        <li><b>New Guest role (view only).</b> A Guest can look through the records, search, filter and print, but cannot add, change or delete anything. Create one on <b>Backup &amp; Restore &rarr; Guest Logins</b> (not added to the Roster), or choose <b>Guest</b> in a Roster member's Login Access.</li>
+      </ul>
       <div class="hist-date">December 16, 2026<span>Time Card fix</span></div>
       <ul>
         <li><b>Fixed editing a time card entry that had no members.</b> Adding people to an entry that had nobody listed saved the people but left the empty original behind as a duplicate, so Needs attention kept reporting &ldquo;no members listed,&rdquo; and the empty entry could not be deleted. Editing and deleting now handle empty entries correctly. When an Admin opens the Time Card, any empty leftovers that already have a twin with people on it are cleaned up automatically, and Needs attention ignores them.</li>
