@@ -237,6 +237,16 @@ select.input option{background:var(--navy-800);}
    inherited visibility:hidden onto native form controls (buttons, selects),
    which would otherwise leave stray buttons visible on the printed page. */
 #print-report{display:none;}
+@media(max-width:1000px){
+  .insp-table th:nth-child(5),.insp-table td:nth-child(5),
+  .insp-table th:nth-child(7),.insp-table td:nth-child(7){display:none;}
+}
+@media(max-width:640px){
+  .insp-table th:nth-child(2),.insp-table td:nth-child(2),
+  .insp-table th:nth-child(4),.insp-table td:nth-child(4),
+  .insp-table th:nth-child(8),.insp-table td:nth-child(8){display:none;}
+  .insp-table th,.insp-table td{padding-left:8px;padding-right:8px;}
+}
 @media(max-width:640px){#maxocc-hint,#occload-hint{margin-top:4px !important;}}
 @media print{
   /* Orientation is set per print job (report vs. certificate) via a small
@@ -463,7 +473,7 @@ table.pd-t td.pd-empty{text-align:center;color:#777;}
         </div>
         <button class="btn btn-primary btn-sm" onclick="openInspectionModal()">➕ Log Inspection</button>
       </div>
-      <table>
+      <table class="insp-table">
         <thead>
           <tr>
             <th onclick="sortInsp('date')">Date ⇅</th>

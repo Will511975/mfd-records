@@ -459,6 +459,16 @@
   .missing-group:hover{border-color:var(--gold-500);}
 
   /* Phones: let the header wrap so the truck buttons and links are not squeezed off the right edge */
+  .compt-quick{display:none;}
+  @media (max-width:700px){
+    .compt-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+    .compt-quick .cq-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:48px;padding:8px 10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;font:inherit;text-align:left;cursor:pointer;}
+    .compt-quick .cq-btn.active{border-color:#ef4444;background:rgba(239,68,68,.12);}
+    .compt-quick .cq-btn.has-missing{border-color:#f59e0b;}
+    .compt-quick .cq-name{font-size:13px;font-weight:700;line-height:1.25;}
+    .compt-quick .cq-sub{font-size:11.5px;color:#94a3b8;}
+    .status-btn{min-height:40px;min-width:56px;}
+  }
   @media (max-width:640px){
     .header-inner{flex-wrap:wrap;padding:12px 14px;gap:10px;}
     .header-text-block{flex:1 1 calc(100% - 56px);min-width:0;}
@@ -718,6 +728,7 @@
   <div class="diagram-pane">
     <div class="diagram-caption">Top-down view · click a compartment to open its checklist</div>
     <svg id="rigSvg" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="compt-quick" id="comptQuick" aria-label="Compartments"></div>
   </div>
 
   <div class="panel" id="panel">
@@ -1577,6 +1588,22 @@ function renderSvg(){
   });
 
   svg.innerHTML = parts.join('');
+  // Phone-size compartment buttons (the diagram labels are too small to tap on a phone)
+  const quick = document.getElementById('comptQuick');
+  if(quick){
+    quick.innerHTML = data.compartments.map(comp=>{
+      const st = compStatus(comp);
+      return `<button type="button" class="cq-btn${activeId===comp.id?' active':''}${st.hasMissing?' has-missing':''}" data-cq="${escapeHtml(String(comp.id))}">`+
+        `<span class="cq-name">${escapeHtml(comp.label)}</span><span class="cq-sub">${st.total-st.missing}/${st.total} items</span></button>`;
+    }).join('');
+    quick.querySelectorAll('.cq-btn').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        selectCompartment(b.getAttribute('data-cq'));
+        const pn = document.getElementById('panel');
+        if(pn && pn.scrollIntoView) pn.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  }
   svg.querySelectorAll('.compt-marker').forEach(el=>{
     const id = el.getAttribute('data-id');
     el.addEventListener('click', ()=>{

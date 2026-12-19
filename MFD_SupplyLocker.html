@@ -30,6 +30,7 @@
 
   .tab-bar{display:flex;gap:4px;padding:0 24px;background:var(--navy-900);border-bottom:1px solid var(--navy-700);}
   .tab-btn{background:none;border:none;border-bottom:3px solid transparent;color:var(--ink-500);font-size:13px;font-weight:700;padding:12px 16px;cursor:pointer;}
+  @media (max-width:420px){ .tab-bar{padding:0 6px;gap:0;} .tab-btn{padding:10px 8px;font-size:12.5px;flex:1 1 0;min-width:0;} }
   .tab-btn.active{color:var(--ink-100);border-bottom-color:var(--red-600);}
 
   .stat-strip{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 24px 0;}
