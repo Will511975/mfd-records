@@ -642,7 +642,8 @@ function renderCards() {
     books.map(function (b) { var n = cards.filter(function (c) { return c.book === b.id; }).length, on = bookFilter === b.id;
       return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-kb="' + esc(b.id) + '" aria-pressed="' + on + '">' + esc(b.name) + ' (' + n + ')</button>'; }).join('');
   $('k-books').innerHTML = '<b>Whole books:</b>' + books.filter(function (b) { return !bookFilter || b.id === bookFilter; }).map(function (b) {
-    return '<a class="btn sm" href="' + esc(b.file) + '" target="_blank" rel="noopener">&#128214; ' + esc(b.full) + '</a>'; }).join('') +
+    return [{ full: b.full, file: b.file }].concat(b.more || []).map(function (x) {
+      return '<a class="btn sm" href="' + esc(x.file) + '" target="_blank" rel="noopener">&#128214; ' + esc(x.full) + '</a>'; }).join(''); }).join('') +
     '<span class="hint" style="margin:0;">Print double-sided, flip on long edge.</span>';
   var mSel = $('k-modf'), keep = mSel.value, mods = [];
   cards.forEach(function (c) { if ((!bookFilter || c.book === bookFilter) && mods.indexOf(c.mod) < 0) mods.push(c.mod); });
@@ -655,7 +656,7 @@ function renderCards() {
     if (minf === '45' && !(c.min <= 45)) return false;
     if (minf === '60' && !(c.min <= 60)) return false;
     if (minf === '61' && !(c.min > 60)) return false;
-    if (q && norm(c.title + ' ' + c.mod + ' ' + c.sum + ' ' + bookOf(c.book).name + ' ' + bookOf(c.book).label + ' ' + c.num).indexOf(q) < 0) return false;
+    if (q && norm(c.title + ' ' + c.mod + ' ' + c.sum + ' ' + bookOf(c.book).name + ' ' + (c.label || bookOf(c.book).label) + ' ' + c.num).indexOf(q) < 0) return false;
     return true;
   });
   $('k-count').textContent = list.length + ' of ' + cards.length + ' cards. Each opens as 2 pages: the quick card (front) and the lesson plan (back).';
@@ -664,10 +665,11 @@ function renderCards() {
   list.forEach(function (c) {
     var b = bookOf(c.book), key = c.book + '|' + c.mod;
     if (key !== lastKey) { if (lastKey) h += '</div>'; h += '<div class="grp-h"><span>' + esc(b.name) + ' &middot; ' + esc(c.mod) + '</span></div><div class="grid">'; lastKey = key; }
-    h += '<div class="card kcard"><div class="knum"><span class="badge ' + esc(c.book) + '">' + esc(b.name) + '</span><span class="n">' + esc(b.label) + ' ' + pad2(c.num) + '</span>' +
+    var cl = c.label || (b.label + ' ' + pad2(c.num));
+    h += '<div class="card kcard"><div class="knum"><span class="badge ' + esc(c.book) + '">' + esc(b.name) + '</span><span class="n">' + esc(cl) + '</span>' +
       (c.min ? '<span class="m">&#9201; ' + esc(String(c.min)) + ' min</span>' : '') + '</div>' +
       '<h3>' + esc(c.title) + '</h3>' + (c.sum ? '<div class="ksum">' + esc(c.sum) + '</div>' : '') +
-      '<div class="acts"><a class="btn sm primary" href="' + esc(c.file) + '" target="_blank" rel="noopener" aria-label="Open and print ' + esc(b.label + ' ' + pad2(c.num) + ': ' + c.title) + '">&#128424; Open &amp; Print</a>' +
+      '<div class="acts"><a class="btn sm primary" href="' + esc(c.file) + '" target="_blank" rel="noopener" aria-label="Open and print ' + esc(cl + ': ' + c.title) + '">&#128424; Open &amp; Print</a>' +
       '<a class="btn sm" href="' + esc(c.file) + '" download aria-label="Download ' + esc(c.title) + '">Download</a></div></div>';
   });
   $('k-list').innerHTML = h + '</div>';
