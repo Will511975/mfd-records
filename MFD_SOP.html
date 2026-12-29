@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="mfd-icon.png">
+<link rel="apple-touch-icon" href="mfd-icon.png">
+  <title>MFD Standard Operating Procedures</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy-950:#080e1e; --navy-900:#0f172a; --navy-800:#1e293b; --navy-700:#334155; --navy-600:#475569;
+      --red:#dc2626; --gold:#f59e0b; --ok:#22c55e;
+      --ink-100:#f1f5f9; --ink-300:#cbd5e1; --ink-500:#94a3b8;
+    }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--navy-950); color:var(--ink-100); min-height:100vh; line-height:1.5; }
+    header { background:linear-gradient(180deg,var(--navy-900),var(--navy-950)); border-bottom:3px solid var(--red); }
+    .header-inner { padding:14px 24px; display:flex; align-items:center; gap:14px; }
+    .header-text-block { flex:1; }
+    .header-dept { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-500); }
+    .header-title { font-size:17px; font-weight:900; line-height:1.2; }
+    .header-subtitle { font-size:11px; color:var(--red); font-weight:600; margin-top:2px; }
+    .header-back { padding:6px 14px; border-radius:7px; background:rgba(255,255,255,.05); border:1px solid var(--navy-700); color:var(--ink-500); font-size:12px; font-weight:600; text-decoration:none; white-space:nowrap; }
+    .header-back:hover { color:var(--ink-100); }
+
+    .wrap { max-width:1400px; margin:0 auto; padding:20px 20px 110px; display:grid; grid-template-columns:minmax(340px,440px) 1fr; gap:22px; align-items:start; }
+    .panel { background:var(--navy-900); border:1px solid var(--navy-700); border-radius:12px; padding:16px 18px; }
+    .doc-head { border-left:5px solid var(--red); margin-bottom:14px; }
+    .doc-kicker { font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--red); }
+    .doc-title { font-size:22px; font-weight:900; margin:2px 0 2px; }
+    .doc-meta { font-size:13px; color:var(--ink-500); }
+    .acts { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:8px; font:700 13px 'Inter',sans-serif; text-decoration:none; color:var(--ink-100); background:var(--navy-800); border:1px solid var(--navy-600); cursor:pointer; min-height:38px; }
+    .btn:hover { border-color:var(--ink-500); }
+    .btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+    .btn.primary:hover { background:#ef4444; }
+    .btn.sm { padding:6px 10px; font-size:12px; min-height:32px; }
+    .note { font-size:13px; color:var(--ink-300); margin-top:12px; }
+    .note b { color:#fff; }
+    .admin-only { display:none; margin-top:12px; background:rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.35); border-radius:9px; padding:9px 12px; font-size:13px; color:#fde68a; }
+    .admin-only code { background:rgba(0,0,0,.3); padding:0 4px; border-radius:4px; font-size:12px; }
+
+    .search { margin:16px 0 8px; }
+    .search input { width:100%; background:var(--navy-800); border:1px solid var(--navy-600); border-radius:10px; color:var(--ink-100); font:500 15px 'Inter',sans-serif; padding:10px 12px; }
+    .search input:focus { outline:2px solid var(--red); outline-offset:1px; }
+    .count { font-size:12px; color:var(--ink-500); margin-bottom:8px; min-height:16px; }
+    .chap { display:flex; gap:12px; align-items:flex-start; width:100%; text-align:left; background:var(--navy-800); border:1px solid var(--navy-700); border-radius:10px; padding:10px 12px; margin-bottom:8px; color:inherit; font:inherit; cursor:pointer; text-decoration:none; }
+    .chap:hover, .chap:focus-visible { border-color:var(--red); outline:none; }
+    .chap.on { border-color:var(--red); background:rgba(220,38,38,.12); }
+    .chap .num { flex-shrink:0; width:32px; height:32px; border-radius:50%; background:var(--red); color:#fff; font-weight:900; font-size:14px; display:flex; align-items:center; justify-content:center; }
+    .chap .t { font-size:14px; font-weight:800; color:#fff; }
+    .chap .s { font-size:12.5px; color:var(--ink-300); margin-top:2px; }
+    .chap .pg { font-size:11px; color:var(--ink-500); font-weight:700; margin-left:6px; white-space:nowrap; }
+    .empty { font-size:13px; color:var(--ink-500); padding:12px 4px; }
+
+    .viewer { position:sticky; top:14px; height:calc(100vh - 28px); min-height:520px; display:flex; flex-direction:column; padding:10px; }
+    .viewer-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:2px 4px 10px; font-size:13px; color:var(--ink-300); }
+    .viewer-bar b { color:#fff; }
+    .viewer iframe { flex:1; width:100%; border:0; border-radius:8px; background:#fff; }
+    .mobile-tip { display:none; }
+
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns:1fr; padding:14px 14px 110px; }
+      .viewer { display:none; }
+      .mobile-tip { display:block; }
+      .header-inner { padding:12px 14px; }
+    }
+    @media print { header, .search, .viewer { display:none !important; } body { background:#fff; color:#000; } .panel { background:#fff; border:1px solid #999; } .panel *, .chap .t, .chap .s { color:#000 !important; } .chap { background:#fff; } }
+  </style>
+</head>
+<body>
+<div id="mfdAuthGate"></div>
+<div id="mfdAppContent" style="display:none;">
+<header>
+  <div class="header-inner">
+    <img class="header-shield" src="mfd-logo.png" alt="Mantua Fire Rescue Station 110 logo" style="width:56px;height:auto;flex-shrink:0;">
+    <div class="header-text-block">
+      <div class="header-dept">Mantua Township</div>
+      <div class="header-title">&#128203; Standard Operating Procedures</div>
+      <div class="header-subtitle" id="hdrSub">SOP Manual</div>
+    </div>
+    <a href="index.html" class="header-back">&larr; Back to Hub</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="main">
+    <section class="panel doc-head" aria-label="SOP manual">
+      <div class="doc-kicker">Mantua Volunteer Fire/Rescue Department</div>
+      <div class="doc-title" id="docTitle">SOP Manual</div>
+      <div class="doc-meta" id="docMeta"></div>
+      <div class="acts">
+        <a class="btn primary" id="aOpen" href="#" target="_blank" rel="noopener">&#128424; Open &amp; Print PDF</a>
+        <a class="btn" id="aPdf" href="#" download>Download PDF</a>
+        <a class="btn" id="aSlides" href="#" download>Download Highlights Slides</a>
+      </div>
+      <p class="note">Every member reads the manual, <b>initials every page</b>, and signs the <b>Member Acknowledgment</b> (Chapter 23) when joining and after each amendment. The Code of Ethics is a separate form, signed again every spring.</p>
+      <p class="note mobile-tip">Tap a chapter to open the manual at that page.</p>
+      <div class="admin-only" id="adminNote">
+        <b>Admin:</b> to publish a new revision, upload the new PDF and slides to the <code>sop</code> folder on GitHub, then change the file names, edition and page numbers in <code>sop/sop.js</code>. This page cannot change the files itself.
+      </div>
+    </section>
+
+    <div class="search">
+      <input id="sopSearch" type="search" placeholder="Search chapters (for example: POV, Mayday, pay, ELITE)" autocomplete="off" aria-label="Search chapters" />
+    </div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div id="chapList"></div>
+  </div>
+
+  <section class="panel viewer" aria-label="Manual viewer">
+    <div class="viewer-bar"><span id="viewerLabel"><b>Full manual</b></span><a class="btn sm" id="aOpen2" href="#" target="_blank" rel="noopener">Open in new tab</a></div>
+    <iframe id="pdfFrame" title="SOP manual PDF" src="about:blank"></iframe>
+  </section>
+</div>
+
+<footer style="text-align:center;font-size:12px;color:var(--ink-500);padding:0 0 30px;">Mantua Fire Department &nbsp;&middot;&nbsp; MFD Records System</footer>
+
+<script src="sop/sop.js"></script>
+<script>
+(function(){
+  var S = window.MFD_SOP;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  if (!S) {
+    $('chapList').innerHTML = '<div class="empty">The SOP manual could not be loaded.<br>Check that the <b>sop</b> folder was uploaded to the site.</div>';
+    return;
+  }
+  var mobile = window.matchMedia('(max-width: 900px)');
+  function pageUrl(p){ return S.pdf + (p ? '#page=' + p : ''); }
+
+  $('docTitle').textContent = S.title + ' \u2014 ' + S.edition;
+  $('hdrSub').textContent = S.title + ' \u00b7 ' + S.edition + ' (' + S.status + ')';
+  $('docMeta').textContent = S.status + ' \u00b7 ' + S.pages + ' pages \u00b7 ' + S.chapters.length + ' chapters';
+  $('aOpen').href = S.pdf; $('aOpen2').href = S.pdf; $('aPdf').href = S.pdf;
+  if (S.slides) { $('aSlides').href = S.slides; $('aSlides').innerHTML = 'Download Highlights Slides (' + (S.slidesCount || '') + ' slides)'; }
+  else $('aSlides').style.display = 'none';
+
+  var current = 0;
+  function show(n){
+    var c = S.chapters.filter(function(x){ return x.n === n; })[0];
+    current = n;
+    if (mobile.matches) { window.open(pageUrl(c ? c.page : 0), '_blank', 'noopener'); return; }
+    // reload the frame so the viewer jumps to the page
+    $('pdfFrame').src = 'about:blank';
+    setTimeout(function(){ $('pdfFrame').src = pageUrl(c ? c.page : 1); }, 30);
+    $('viewerLabel').innerHTML = c ? '<b>' + c.n + '. ' + esc(c.title) + '</b> &middot; page ' + c.page + ' of ' + S.pages : '<b>Full manual</b>';
+    $('aOpen2').href = pageUrl(c ? c.page : 0);
+    [].slice.call(document.querySelectorAll('.chap')).forEach(function(el){ el.classList.toggle('on', Number(el.dataset.n) === n); });
+  }
+
+  function render(){
+    var q = $('sopSearch').value.trim().toLowerCase();
+    var terms = q ? q.split(/\s+/) : [];
+    var list = S.chapters.filter(function(c){
+      var hay = (c.n + ' ' + c.title + ' ' + c.sum).toLowerCase();
+      return terms.every(function(t){ return hay.indexOf(t) >= 0; });
+    });
+    $('count').textContent = q ? (list.length + ' of ' + S.chapters.length + ' chapters match') : (S.chapters.length + ' chapters \u00b7 select one to view it');
+    if (!list.length) { $('chapList').innerHTML = '<div class="empty">No chapters match. Try another word, or open the full manual and use Find (Ctrl+F).</div>'; return; }
+    $('chapList').innerHTML = list.map(function(c){
+      return '<button type="button" class="chap' + (c.n === current ? ' on' : '') + '" data-n="' + c.n + '" aria-label="View chapter ' + c.n + ': ' + esc(c.title) + ', page ' + c.page + '">' +
+        '<span class="num">' + c.n + '</span><span><span class="t">' + esc(c.title) + '</span><span class="pg">p. ' + c.page + '</span>' +
+        '<div class="s">' + esc(c.sum) + '</div></span></button>';
+    }).join('');
+  }
+
+  $('chapList').addEventListener('click', function(e){
+    var b = e.target.closest('.chap'); if (b) show(Number(b.dataset.n));
+  });
+  $('sopSearch').addEventListener('input', render);
+  render();
+  if (!mobile.matches) $('pdfFrame').src = pageUrl(1);
+  mobile.addEventListener && mobile.addEventListener('change', function(){ if (!mobile.matches && $('pdfFrame').src === 'about:blank') $('pdfFrame').src = pageUrl(1); });
+
+  window.addEventListener('mfd-auth-ready', function(){
+    var isAdmin = window.MFD_AUTH && window.MFD_AUTH.role === 'admin';
+    $('adminNote').style.display = isAdmin ? 'block' : 'none';
+  });
+})();
+</script>
+</div>
+<script src="mfd-sync.js"></script>
+<script src="mfdauth.js"></script>
+</body>
+</html>
