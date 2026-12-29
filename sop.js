@@ -9,6 +9,14 @@ window.MFD_SOP = {
   pdf: "MFD-SOP-07-Revised-2027.pdf",
   slides: "MFD-SOP-07-Highlights-2027.pptx",
   slidesCount: 24,
+  forms: [
+    { title: "Volunteer Application (2026)", file: "MFD-Volunteer-Application-2026.pdf", pages: 5,
+      sum: "Box Elder County volunteer packet: Volunteer Action Form, application, Volunteer Service Agreement, acknowledgment, and the Sheriff's Right of Access waiver for the Utah criminal history check.",
+      when: "New members, when joining (see Chapter 4 and 4.1 Background Checks)." },
+    { title: "Annual Ethical Behavior Pledge (2027)", file: "MFD-Annual-Ethical-Pledge-2027.pdf", pages: 5,
+      sum: "Town of Mantua Employee Code of Ethics (prohibited conduct, gifts, conflicts of interest, political activity) and the Annual Ethical Pledge for volunteer firefighters.",
+      when: "Every member, every year (see Chapter 5, Code of Ethics)." }
+  ],
   chapters: [
     { n: 1,  page: 1,  title: "Purpose and Scope", sum: "Who the SOPs apply to, what they are based on, and that they replace Ordinance 2020-03-05 once adopted." },
     { n: 2,  page: 1,  title: "Authority and Amendments", sum: "Officers propose changes, Town Council approves. Temporary directives expire in 90 days. Yearly review." },
