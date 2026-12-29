@@ -129,7 +129,7 @@
 
 <footer style="text-align:center;font-size:12px;color:var(--ink-500);padding:0 0 30px;">Mantua Fire Department &nbsp;&middot;&nbsp; MFD Records System</footer>
 
-<script src="sop.js"></script>
+<script>/* always load the current SOP list (it changes whenever a new revision or form is posted) */ document.write('<script src="sop.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (function(){
   var S = window.MFD_SOP;
