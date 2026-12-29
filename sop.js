@@ -1,13 +1,13 @@
 /* Mantua FD Standard Operating Procedures. Shown on MFD_SOP.html.
-   To publish a new revision: upload the new PDF (and slides) into this sop/ folder,
+   To publish a new revision: upload the new PDF (and slides) to the main folder of the site,
    then change the file names, edition text and page numbers below. Updated Dec 2026. */
 window.MFD_SOP = {
   title: "SOP Manual 07",
   edition: "Revised 2027",
   status: "Final Draft",
   pages: 18,
-  pdf: "sop/MFD-SOP-07-Revised-2027.pdf",
-  slides: "sop/MFD-SOP-07-Highlights-2027.pptx",
+  pdf: "MFD-SOP-07-Revised-2027.pdf",
+  slides: "MFD-SOP-07-Highlights-2027.pptx",
   slidesCount: 24,
   chapters: [
     { n: 1,  page: 1,  title: "Purpose and Scope", sum: "Who the SOPs apply to, what they are based on, and that they replace Ordinance 2020-03-05 once adopted." },

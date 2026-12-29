@@ -99,7 +99,7 @@
       <p class="note">Every member reads the manual, <b>initials every page</b>, and signs the <b>Member Acknowledgment</b> (Chapter 23) when joining and after each amendment. The Code of Ethics is a separate form, signed again every spring.</p>
       <p class="note mobile-tip">Tap a chapter to open the manual at that page.</p>
       <div class="admin-only" id="adminNote">
-        <b>Admin:</b> to publish a new revision, upload the new PDF and slides to the <code>sop</code> folder on GitHub, then change the file names, edition and page numbers in <code>sop/sop.js</code>. This page cannot change the files itself.
+        <b>Admin:</b> to publish a new revision, upload the new PDF and slides to the main folder on GitHub, then change the file names, edition and page numbers in <code>sop.js</code>. This page cannot change the files itself.
       </div>
     </section>
 
@@ -118,14 +118,14 @@
 
 <footer style="text-align:center;font-size:12px;color:var(--ink-500);padding:0 0 30px;">Mantua Fire Department &nbsp;&middot;&nbsp; MFD Records System</footer>
 
-<script src="sop/sop.js"></script>
+<script src="sop.js"></script>
 <script>
 (function(){
   var S = window.MFD_SOP;
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   if (!S) {
-    $('chapList').innerHTML = '<div class="empty">The SOP manual could not be loaded.<br>Check that the <b>sop</b> folder was uploaded to the site.</div>';
+    $('chapList').innerHTML = '<div class="empty">The SOP manual could not be loaded.<br>Check that <b>sop.js</b> and the manual PDF were uploaded to the site.</div>';
     return;
   }
   var mobile = window.matchMedia('(max-width: 900px)');
