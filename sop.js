@@ -10,6 +10,9 @@ window.MFD_SOP = {
   slides: "MFD-SOP-07-Highlights-2027.pptx",
   slidesCount: 24,
   forms: [
+    { title: "Mantua Fire Department Incident Report (blank)", file: "MFD-Incident-Report-Blank.pdf", pages: 2,
+      sum: "Blank paper incident report to print and fill out by hand. Page 1 is the incident report (times, units, type of call, what happened, members and officer in charge). Page 2 is the medical patient report.",
+      when: "Every call: fill out the front. Medical call? Also fill out the back." },
     { title: "Box Elder County Volunteer Action Forms", file: "MFD-Volunteer-Application-2026.pdf", pages: 5,
       sum: "Box Elder County volunteer packet: Volunteer Action Form, application, Volunteer Service Agreement, acknowledgment, and the Sheriff's Right of Access waiver for the Utah criminal history check.",
       when: "New members, when joining (see Chapter 4 and 4.1 Background Checks)." },

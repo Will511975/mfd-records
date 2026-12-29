@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="mfd-icon.png">
+<link rel="apple-touch-icon" href="mfd-icon.png">
+  <title>MFD Records System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy-950:  #080e1e;
+      --navy-900:  #0f172a;
+      --navy-800:  #1e293b;
+      --navy-700:  #334155;
+      --navy-600:  #475569;
+      --red:       #dc2626;
+      --red-dark:  #b91c1c;
+      --red-light: rgba(220,38,38,0.12);
+      --gold:      #f59e0b;
+      --ink-100:   #f1f5f9;
+      --ink-300:   #cbd5e1;
+      --ink-500:   #94a3b8;
+      --border:    var(--navy-700);
+      --radius:    10px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--navy-950);
+      color: var(--ink-100);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-950) 100%);
+      color: var(--ink-100);
+      padding: 0;
+      border-bottom: 3px solid var(--red);
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 32px 22px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .shield {
+      flex-shrink: 0;
+      width: 64px;
+      height: 74px;
+    }
+
+    .header-text h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .header-text p {
+      font-size: 12px;
+      color: var(--ink-500);
+      margin-top: 4px;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* ── Main ── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 32px 60px;
+      width: 100%;
+      flex: 1;
+    }
+
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-500);
+      margin-bottom: 18px;
+    }
+
+    /* ── Cards ── */
+    .card-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--navy-800);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      border-left: 5px solid var(--red);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 24px;
+      transition: box-shadow 0.18s, border-left-color 0.18s, transform 0.12s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+      border-left-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .card:active {
+      transform: translateY(0);
+    }
+
+    .card-icon {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      background: var(--red-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--red);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .card-body {
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-100);
+      line-height: 1.2;
+    }
+
+    .card-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: var(--ink-500);
+      margin-top: 3px;
+    }
+
+    .card-arrow {
+      flex-shrink: 0;
+      color: var(--navy-700);
+      font-size: 22px;
+      transition: color 0.18s, transform 0.18s;
+    }
+
+    .card:hover .card-arrow {
+      color: var(--gold);
+      transform: translateX(3px);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--navy-950);
+      color: var(--ink-500);
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      padding: 16px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Backup & Restore (admin-only link) ── */
+    .backup-bar {
+      background: var(--navy-800);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      border-left: 5px solid var(--gold);
+      padding: 18px 24px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .backup-bar-text .backup-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-100);
+    }
+    .backup-bar-text .backup-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: var(--ink-500);
+      margin-top: 3px;
+    }
+    .backup-btn {
+      flex-shrink: 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.18s;
+    }
+    .backup-btn:hover { background: #ef4444; }
+    .backup-btn.admin-locked {
+      background: var(--navy-700);
+      color: var(--ink-500);
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* ── Hub search + Needs attention ── */
+    .hub-search { position: relative; margin: 0 0 18px; }
+    .hub-search input {
+      width: 100%; padding: 13px 16px 13px 42px; border-radius: var(--radius);
+      background: var(--navy-800); border: 1px solid var(--border); color: var(--ink-100);
+      font-size: 15px; font-family: inherit; outline: none;
+    }
+    .hub-search input:focus { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-light); }
+    .hub-search .mag { position: absolute; left: 14px; top: 13px; width: 18px; height: 18px; stroke: var(--ink-500); fill: none; stroke-width: 2; pointer-events: none; }
+    .sr-panel {
+      display: none; position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 50;
+      background: var(--navy-900); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: 0 16px 40px rgba(0,0,0,.55); max-height: 70vh; overflow-y: auto;
+    }
+    .sr-panel.open { display: block; }
+    .sr-group { padding: 8px 14px 2px; font-size:11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-500); }
+    .sr-row { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-top: 1px solid rgba(255,255,255,.05); }
+    .sr-row:hover { background: var(--navy-800); }
+    .sr-main { flex: 1; min-width: 0; color: var(--ink-100); text-decoration: none; }
+    .sr-main b { display: block; font-size: 14px; font-weight: 700; }
+    .sr-main span { display: block; font-size: 12px; color: var(--ink-500); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sr-tel { flex-shrink: 0; padding: 6px 10px; border-radius: 7px; background: var(--red-light); border: 1px solid rgba(220,38,38,.4); color: #fca5a5; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .sr-more, .sr-none { padding: 9px 14px; font-size: 12px; color: var(--ink-500); border-top: 1px solid rgba(255,255,255,.05); }
+
+    .attn { background: var(--navy-900); border: 1px solid var(--border); border-radius: var(--radius); margin: 32px 0 22px; overflow: hidden; }
+    .attn-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .attn-title { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-300); }
+    .attn-sum { font-size: 12px; color: var(--ink-500); }
+    .attn-ok { padding: 14px 16px; font-size: 14px; color: #86efac; }
+    .attn-row { position: relative; border-top: 1px solid rgba(255,255,255,.05); }
+    .attn-row:first-of-type { border-top: 0; }
+    .attn-row summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 11px 16px; font-size: 14px; color: var(--ink-100); }
+    .attn-row summary::-webkit-details-marker { display: none; }
+    .attn-row summary:hover { background: var(--navy-800); }
+    .attn-row summary { padding-right: 190px; }
+    .attn-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .sev-red .attn-dot { background: #ef4444; }
+    .sev-amber .attn-dot { background: #f59e0b; }
+    .attn-count { font-weight: 800; min-width: 22px; }
+    .attn-text { flex: 1; min-width: 0; }
+    .attn-go { position: absolute; right: 10px; top: 7px; font-size: 12px; font-weight: 700; color: #fca5a5; text-decoration: none; white-space: nowrap; padding: 6px 8px; border-radius: 6px; }
+    .attn-go:hover { background: var(--red-light); }
+    .attn-list { list-style: none; padding: 0 16px 12px 52px; font-size: 13px; color: var(--ink-300); }
+    .attn-list li { padding: 3px 0; }
+    .attn-list li span { color: var(--ink-500); }
+    .attn-list a.attn-item { display: block; color: inherit; text-decoration: none; padding: 4px 8px; margin: 0 -8px; border-radius: 6px; }
+    .attn-list a.attn-item:hover, .attn-list a.attn-item:focus-visible { background: var(--navy-800); color: var(--ink-100); outline: none; }
+    .attn-list a.attn-item em { font-style: normal; color: #fca5a5; font-weight: 700; margin-left: 6px; }
+    @media (max-width: 560px) {
+      .attn-row summary { flex-wrap: wrap; row-gap: 2px; padding-right: 16px; }
+      .attn-text { flex: 1 1 calc(100% - 60px); }
+      .attn-go { position: static; display: block; margin: -4px 0 8px 42px; padding: 6px 0; }
+      .attn-list { padding-left: 38px; }
+    }
+  </style>
+</head>
+<body>
+<div id="mfdAuthGate"></div>
+<div id="mfdAppContent" style="display:none;">
+
+<header>
+  <div class="header-inner">
+    <!-- Fire shield SVG -->
+    <img class="shield" src="mfd-logo.png" alt="Mantua Fire Rescue Station 110 logo" style="width:84px;height:auto;flex-shrink:0;">
+
+    <div class="header-text">
+      <h1>Mantua Fire Department</h1>
+      <p>MFD Records System</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hub-search" id="hubSearch">
+    <svg class="mag" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    <input id="hubSearchInput" type="search" placeholder="Search members, incidents, addresses…" autocomplete="off" aria-label="Search members, incident numbers and addresses">
+    <div class="sr-panel" id="srPanel" role="listbox"></div>
+  </div>
+
+  <p class="section-label">Select a module to open</p>
+
+  <div class="card-grid">
+
+    <!-- Dashboard (Call Outs, Roster, Budget & Inspections dashboards) -->
+    <a class="card" href="MFD_Dashboard.html">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="9" rx="1"/>
+          <rect x="14" y="3" width="7" height="5" rx="1"/>
+          <rect x="14" y="12" width="7" height="9" rx="1"/>
+          <rect x="3" y="16" width="7" height="5" rx="1"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Dashboard</div>
+        <div class="card-subtitle">MFD_Dashboard.html &mdash; Call Outs, Roster, Budget &amp; Inspections dashboards</div>
+      </div>
+      <span class="card-arrow">&rsaquo;</span>
+    </a>
+
+    <!-- Roster & Time Card (combined) -->
+    <a class="card" href="MFD_RosterTimecards.html">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Roster &amp; Time Card</div>
+        <div class="card-subtitle">MFD_RosterTimecards.html — Member Directory, Certifications &amp; Payroll</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </a>
+
+    <!-- Budget -->
+    <a class="card" href="MFD_Budget.html">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+          <line x1="12" y1="17" x2="12" y2="21"/>
+          <polyline points="7 10 10 13 13 9 17 12"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Budget Tracker</div>
+        <div class="card-subtitle">MFD_Budget.html</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </a>
+
+    <!-- Apparatus Inventory (all vehicles, one file) -->
+    <a class="card" href="MFD_AllApparatus.html">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="1" y="3" width="15" height="13"/>
+          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+          <circle cx="5.5" cy="18.5" r="2.5"/>
+          <circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Apparatus Inventory</div>
+        <div class="card-subtitle">MFD_AllApparatus.html — Engine 110, Rescue 110, Ambulance 115, Brush 113 &amp; 114 &middot; Compartment Inventory, Vehicle Inspection &amp; Resupply (stocked from the Supply Locker)</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </a>
+
+    <!-- Supply Locker -->
+    <a class="card" href="MFD_SupplyLocker.html">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="2" width="18" height="20" rx="2"/>
+          <line x1="12" y1="2" x2="12" y2="22"/>
+          <line x1="3" y1="9" x2="12" y2="9"/>
+          <line x1="3" y1="15" x2="12" y2="15"/>
+          <line x1="12" y1="9" x2="21" y2="9"/>
+          <line x1="12" y1="15" x2="21" y2="15"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Supply Locker</div>
+        <div class="card-subtitle">MFD_SupplyLocker.html &mdash; Station Supply Lockers, Item Database, QR Scanning &amp; Restock List (feeds Truck Resupply)</div>
+      </div>
+      <span class="card-arrow">&rsaquo;</span>
+    </a>
+
+    <!-- Inspections -->
+    <a class="card" href="MFD_RentalInspections.html">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Inspections</div>
+        <div class="card-subtitle">MFD_RentalInspections.html — Rental, Business &amp; Day Care Fire &amp; Safety Inspections</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </a>
+
+    <!-- Contacts & Training -->
+    <a class="card" href="MFD_ContactsTraining.html">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Contacts &amp; Training</div>
+        <div class="card-subtitle">MFD_ContactsTraining.html &mdash; Points of Contact (vendors &amp; agencies), Training Links (websites &amp; videos by group) and Training Cards (Fire, EMT &amp; Pump Ops drill plans)</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </a>
+
+    <!-- Standard Operating Procedures -->
+    <a class="card" href="MFD_SOP.html">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="8" y1="13" x2="16" y2="13"/>
+          <line x1="8" y1="17" x2="16" y2="17"/>
+          <line x1="8" y1="9" x2="10" y2="9"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Standard Operating Procedures</div>
+        <div class="card-subtitle">MFD_SOP.html &mdash; SOP Manual 07 (Revised 2027): read by chapter, print or download the manual, highlights slides and Blank Forms (Incident Report, Box Elder County Volunteer Action Forms, Annual Ethical Pledge)</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </a>
+
+  </div>
+
+  <section class="attn" id="attn" aria-label="Needs attention" style="display:none;">
+    <div class="attn-head"><span class="attn-title">Needs attention</span><span class="attn-sum" id="attnSum"></span></div>
+    <div id="attnBody"></div>
+  </section>
+
+  <div class="backup-bar" id="backupBar" style="display:none;">
+    <div class="backup-bar-text">
+      <div class="backup-title">Backup &amp; Restore</div>
+      <div class="backup-sub" id="backupSub">Back up every module to .json files, or restore from a backup &mdash; Administrator only</div>
+    </div>
+    <a class="backup-btn" id="btnBackupRestore" href="MFD_Backup.html" data-mfd-locked="skip">&#128190; Backup &amp; Restore</a>
+  </div>
+
+</main>
+
+<footer>Mantua Fire Department &nbsp;·&nbsp; MFD Records System</footer>
+
+<script>
+/* Needs attention and Backup & Restore are shown to Admins only; everyone else does not see them at all. */
+window.addEventListener('mfd-auth-ready', function(){
+  const isAdmin = window.MFD_AUTH && window.MFD_AUTH.role === 'admin';
+  ['attn', 'backupBar'].forEach(function(id){ const el = document.getElementById(id); if(el) el.style.display = isAdmin ? '' : 'none'; });
+});
+</script>
+
+<script>
+/* ───────── Hub search + Needs attention (read-only; uses the synced local data) ───────── */
+(function(){
+  function ls(k, d){ try{ var r = localStorage.getItem(k); return r ? JSON.parse(r) : d; }catch(e){ return d; } }
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function fmt(d){ if(!d) return '—'; var x = new Date(d); if(isNaN(x)) return String(d); return String(x.getMonth()+1).padStart(2,'0')+'/'+String(x.getDate()).padStart(2,'0')+'/'+x.getFullYear(); }
+  function fmtYMD(s){ if(!s) return '—'; var p = String(s).split('-'); return p.length===3 ? p[1]+'/'+p[2]+'/'+p[0] : s; }
+  function daysFromToday(d){ var t = new Date(); t.setHours(0,0,0,0); var x = new Date(d); x.setHours(0,0,0,0); return Math.round((x - t)/86400000); }
+  function plural(n, w){ return n + ' ' + w + (n === 1 ? '' : 's'); }
+  var VEHICLES = [['engine110','Engine 110'],['rescue110','Rescue 110'],['ambulance115','Ambulance 115'],['brush113','Brush 113'],['brush114','Brush 114']];
+  var VEH_STALE_DAYS = 30;          // flag a vehicle with no inspection in this many days
+  var CERT_SOON_DAYS = 60;          // same window the Roster uses for "expiring soon"
+  var REINSPECT_DAYS = 365, REINSPECT_SOON = 30;   // same policy as Rental Inspections
+  // years each certification stays valid (matches the Roster's certification list)
+  var CERT_YEARS = { 'NREMT':2, 'CPR':2, 'RC':1, 'FF1':3, 'FF2':3, 'HazMat':3, 'Code of Ethics':1 };
+
+  /* ===== Search ===== */
+  var input = document.getElementById('hubSearchInput');
+  var panel = document.getElementById('srPanel');
+  var LIMIT = 5;
+
+  function norm(s){ return String(s == null ? '' : s).toLowerCase(); }
+  function matches(hay, terms){ hay = norm(hay); for(var i=0;i<terms.length;i++){ if(hay.indexOf(terms[i]) < 0) return false; } return true; }
+
+  function runSearch(){
+    var q = input.value.trim();
+    if(q.length < 2){ panel.classList.remove('open'); panel.innerHTML = ''; return; }
+    var terms = norm(q).split(/\s+/).filter(Boolean);
+    var html = '', any = false;
+
+    // Members (name, call sign, rank, phone digits)
+    var members = ls('mfd_members_v5', []);
+    if(!Array.isArray(members)) members = [];
+    var mm = members.filter(function(m){
+      return matches([m.name, m.callSign, m.rank, m.status, m.phone, String(m.phone||'').replace(/\D/g,'')].join(' '), terms);
+    });
+    if(mm.length){
+      any = true; html += '<div class="sr-group">Members</div>';
+      mm.slice(0, LIMIT).forEach(function(m){
+        var tel = String(m.phone||'').replace(/[^\d+]/g,'');
+        html += '<div class="sr-row"><a class="sr-main" href="MFD_RosterTimecards.html?member='+encodeURIComponent(m.id)+'"><b>'+esc(m.name)+'</b><span>'
+          + esc([m.rank, m.callSign ? 'Call sign '+m.callSign : '', m.status].filter(Boolean).join(' · '))+'</span></a>'
+          + (tel ? '<a class="sr-tel" href="tel:'+esc(tel)+'">&#9742; '+esc(m.phone)+'</a>' : '') + '</div>';
+      });
+      if(mm.length > LIMIT) html += '<div class="sr-more">+ '+(mm.length-LIMIT)+' more members &mdash; refine your search</div>';
+    }
+
+    // Incidents / time cards (incident number, location, type, date)
+    var tcs = (ls('mantua_fd_timecards_v1', {}) || {}).timecards || [];
+    var seen = {}, inc = [];
+    tcs.forEach(function(tc){
+      var key = tc.incidentId ? 'i:'+tc.incidentId : 'd:'+tc.date+'|'+tc.start+'|'+tc.type;
+      if(seen[key]) return;
+      if(matches([tc.incidentId, tc.location, tc.incidentType, tc.type, tc.date, tc.responseArea].join(' '), terms)){ seen[key] = 1; inc.push(tc); }
+    });
+    inc.sort(function(a,b){ return String(b.date||'').localeCompare(String(a.date||'')); });
+    if(inc.length){
+      any = true; html += '<div class="sr-group">Incidents &amp; time cards</div>';
+      inc.slice(0, LIMIT).forEach(function(tc){
+        var href = tc.incidentId ? 'MFD_RosterTimecards.html?incident='+encodeURIComponent(tc.incidentId) : 'MFD_RosterTimecards.html?module=timecards&tab=search';
+        html += '<div class="sr-row"><a class="sr-main" href="'+href+'"><b>'+esc(tc.incidentId || (tc.type||'Event')+' '+fmtYMD(tc.date))+'</b><span>'
+          + esc([fmtYMD(tc.date), tc.type, tc.incidentType, tc.location].filter(function(x){ return x && x !== '—'; }).join(' · '))+'</span></a></div>';
+      });
+      if(inc.length > LIMIT) html += '<div class="sr-more">+ '+(inc.length-LIMIT)+' more &mdash; refine your search</div>';
+    }
+
+    // Addresses (rental / business / day care inspections)
+    var rentals = ls('mfd_rental_inspections_v1', []);
+    if(!Array.isArray(rentals)) rentals = [];
+    var seenA = {}, ad = [];
+    rentals.forEach(function(r){
+      if(matches([r.address, r.businessName, r.owner].join(' '), terms)){
+        var k = norm(r.address); if(seenA[k]) return; seenA[k] = 1; ad.push(r);
+      }
+    });
+    if(ad.length){
+      any = true; html += '<div class="sr-group">Addresses (inspections)</div>';
+      ad.slice(0, LIMIT).forEach(function(r){
+        html += '<div class="sr-row"><a class="sr-main" href="MFD_RentalInspections.html?q='+encodeURIComponent(r.address||'')+'"><b>'+esc(r.businessName || r.address)+'</b><span>'
+          + esc([r.businessName ? r.address : '', r.owner ? 'Owner: '+r.owner : ''].filter(Boolean).join(' · '))+'</span></a></div>';
+      });
+      if(ad.length > LIMIT) html += '<div class="sr-more">+ '+(ad.length-LIMIT)+' more &mdash; refine your search</div>';
+    }
+
+    // Points of contact (vendors, agencies, people)
+    var pocs = ls('mfd_contacts_v1', []);
+    if(!Array.isArray(pocs)) pocs = [];
+    // Vendors saved in the Budget Tracker (every fiscal year) are included too
+    var haveP = {}; pocs.forEach(function(c){ if(c && c.name) haveP[norm(c.name).trim()] = 1; });
+    try{
+      var bkeys = [];
+      for(var bi=0; bi<localStorage.length; bi++){ if(/^mfd_budget_\d{4}$/.test(localStorage.key(bi) || '')) bkeys.push(localStorage.key(bi)); }
+      bkeys.sort().reverse();   // newest fiscal year first
+      for(var bj=0; bj<bkeys.length; bj++){
+        var bdb = JSON.parse(localStorage.getItem(bkeys[bj]) || 'null');
+        ((bdb && Array.isArray(bdb.vendors)) ? bdb.vendors : []).forEach(function(v){
+          var k = norm(v && v.name).trim(); if(!k || haveP[k]) return; haveP[k] = 1;
+          pocs = pocs.concat([{ name:v.name, person:v.contact, callFor:v.callFor, category:v.pocCategory || 'Budget vendor', phone:v.phone, email:v.email, notes:v.notes }]);
+        });
+      }
+    }catch(e){}
+    var pc = pocs.filter(function(c){
+      return c && matches([c.name, c.person, c.title, c.callFor, c.category, c.phone, c.phone2, String(c.phone||'').replace(/\D/g,''), String(c.phone2||'').replace(/\D/g,''), c.email, c.notes].join(' '), terms);
+    });
+    if(pc.length){
+      any = true; html += '<div class="sr-group">Points of contact</div>';
+      pc.slice(0, LIMIT).forEach(function(c){
+        var tel = String(c.phone||'').replace(/[^\d+]/g,'');
+        html += '<div class="sr-row"><a class="sr-main" href="MFD_ContactsTraining.html?tab=contacts&q='+encodeURIComponent(c.name||'')+'"><b>'+esc(c.name)+'</b><span>'
+          + esc([c.callFor, c.person, c.category].filter(Boolean).join(' · '))+'</span></a>'
+          + (tel ? '<a class="sr-tel" href="tel:'+esc(tel)+'">&#9742; '+esc(c.phone)+'</a>' : '') + '</div>';
+      });
+      if(pc.length > LIMIT) html += '<div class="sr-more">+ '+(pc.length-LIMIT)+' more &mdash; refine your search</div>';
+    }
+
+    if(!any) html = '<div class="sr-none">No matches for &ldquo;'+esc(q)+'&rdquo;.</div>';
+    panel.innerHTML = html; panel.classList.add('open');
+  }
+  var t = null;
+  input.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(runSearch, 120); });
+  input.addEventListener('focus', function(){ if(input.value.trim().length >= 2) runSearch(); });
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ panel.classList.remove('open'); input.blur(); }
+    if(e.key === 'Enter'){ var a = panel.querySelector('.sr-main'); if(a) location.href = a.getAttribute('href'); }
+  });
+  document.addEventListener('click', function(e){ if(!document.getElementById('hubSearch').contains(e.target)) panel.classList.remove('open'); });
+
+  /* ===== Needs attention ===== */
+  function row(sev, n, text, href, goLabel, items){
+    var li = items.slice(0, 8).map(function(x){ return (typeof x === 'string') ? '<li>'+x+'</li>' : '<li><a class="attn-item" href="'+x.href+'" title="Open this record">'+x.h+'<em>&rsaquo;</em></a></li>'; }).join('');
+    if(items.length > 8) li += '<li><span>+ '+(items.length-8)+' more &mdash; open the page to see all</span></li>';
+    return '<div class="attn-row sev-'+sev+'"><details><summary><span class="attn-dot"></span><span class="attn-count">'+n+'</span><span class="attn-text">'+text+'</span></summary>'
+      + '<ul class="attn-list">'+li+'</ul></details><a class="attn-go" href="'+href+'">'+goLabel+' &rsaquo;</a></div>';
+  }
+
+  function computeAttention(){
+    var out = []; // {sev, html}
+    // --- Certifications ---
+    try{
+      var members = ls('mfd_members_v5', []); if(!Array.isArray(members)) members = [];
+      var expired = [], soon = [];
+      members.forEach(function(m){
+        if(m.status !== 'Active' && m.status !== 'Probationary') return;
+        var c = m.certifications; if(!c || typeof c !== 'object') return;
+        [].concat(c.fireEms || [], c.mfdPapers || []).forEach(function(cert){
+          if(!cert || !cert.completedDate) return;
+          var yrs = cert.dueYears || CERT_YEARS[cert.name]; if(!yrs) return;
+          var due = /^\d{4}-\d{2}-\d{2}$/.test(String(cert.completedDate)) ? new Date(cert.completedDate+'T00:00:00') : new Date(cert.completedDate); if(isNaN(due)) return;
+          due.setFullYear(due.getFullYear() + yrs);
+          var left = daysFromToday(due);
+          var label = esc(m.name)+' &mdash; '+esc(cert.name)+(cert.level ? ' ('+esc(cert.level)+')' : '');
+          var href = 'MFD_RosterTimecards.html?member='+encodeURIComponent(m.id);
+          if(left < 0) expired.push({left:left, href:href, h: label+' <span>expired '+fmt(due)+'</span>'});
+          else if(left <= CERT_SOON_DAYS) soon.push({left:left, href:href, h: label+' <span>due '+fmt(due)+' (in '+plural(left,'day')+')</span>'});
+        });
+      });
+      expired.sort(function(a,b){ return a.left - b.left; }); soon.sort(function(a,b){ return a.left - b.left; });
+      if(expired.length) out.push({sev:'red', n:expired.length, html: row('red', expired.length, 'certification'+(expired.length===1?'':'s')+' expired', 'MFD_RosterTimecards.html?module=roster', 'Open Roster', expired.map(function(x){ return {h:x.h, href:x.href}; }))});
+      if(soon.length) out.push({sev:'amber', n:soon.length, html: row('amber', soon.length, 'certification'+(soon.length===1?'':'s')+' expiring within '+CERT_SOON_DAYS+' days', 'MFD_RosterTimecards.html?module=roster', 'Open Roster', soon.map(function(x){ return {h:x.h, href:x.href}; }))});
+    }catch(e){}
+
+    // --- Time cards: missing call numbers and calls with no members listed (this year only) ---
+    try{
+      var tcAll = (ls('mantua_fd_timecards_v1', {}) || {}).timecards; if(!Array.isArray(tcAll)) tcAll = [];
+      var yy = String(new Date().getFullYear()).slice(-2), yFull = new Date().getFullYear() + '-01-01';
+      var series = {};
+      tcAll.forEach(function(tc){
+        var m = /^(\d{2})-([A-Za-z]+)(\d+)$/.exec(String(tc.incidentId || '').trim());
+        if(!m || m[1] !== yy) return;
+        var k = m[1] + '-' + m[2].toUpperCase(), n = parseInt(m[3], 10);
+        var s = series[k] = series[k] || { nums: {}, max: 0 };
+        s.nums[n] = tc.date || s.nums[n] || ''; if(n > s.max) s.max = n;
+      });
+      var gaps = [];
+      Object.keys(series).forEach(function(k){
+        var s = series[k];
+        if(Object.keys(s.nums).length < 5) return;           // too few numbers to call a gap
+        for(var i = 1; i < s.max; i++){
+          if(s.nums[i] !== undefined) continue;
+          var a = i - 1; while(a > 0 && s.nums[a] === undefined) a--;
+          var b = i + 1; while(b < s.max && s.nums[b] === undefined) b++;
+          var id = k + String(i).padStart(3, '0');
+          gaps.push({ href: 'MFD_RosterTimecards.html?module=timecards&tab=timecards',
+            h: esc(id) + ' <span>no time card &mdash; numbered between calls on ' + fmtYMD(s.nums[a]) + ' and ' + fmtYMD(s.nums[b]) + '</span>' });
+        }
+      });
+      if(gaps.length) out.push({sev:'amber', n:gaps.length, html: row('amber', gaps.length, 'call number'+(gaps.length===1?'':'s')+' missing from the Time Cards (a call that was never entered?)', 'MFD_RosterTimecards.html?module=timecards&tab=timecards', 'Open Time Card', gaps)});
+      var noOne = [], seenNo = {}, hasPeople = {};
+      var sigOf = function(t){ return [t.date, t.start, t.stop, t.type, t.notes || '', t.incidentId || ''].join('|'); };
+      tcAll.forEach(function(t){ if(Array.isArray(t.employeeIds) && t.employeeIds.length) hasPeople[sigOf(t)] = 1; });
+      tcAll.forEach(function(tc){
+        if((tc.type !== 'Callout' && tc.type !== 'Wild Land') || String(tc.date||'') < yFull) return;
+        if(Array.isArray(tc.employeeIds) && tc.employeeIds.length) return;
+        if(hasPeople[sigOf(tc)]) return;   // an empty leftover of a call that does have people on it
+        var key = tc.incidentId || ('d:' + tc.date + '|' + tc.start); if(seenNo[key]) return; seenNo[key] = 1;
+        noOne.push({ href: tc.incidentId ? 'MFD_RosterTimecards.html?incident='+encodeURIComponent(tc.incidentId) : 'MFD_RosterTimecards.html?module=timecards&tab=search',
+          h: esc(tc.incidentId || ((tc.type||'Call') + ' ' + fmtYMD(tc.date))) + ' <span>' + fmtYMD(tc.date) + (tc.incidentType ? ' &middot; ' + esc(tc.incidentType) : '') + ' &mdash; no members listed</span>' });
+      });
+      if(noOne.length) out.push({sev:'red', n:noOne.length, html: row('red', noOne.length, 'call'+(noOne.length===1?'':'s')+' with no members listed (no one gets credit or pay)', 'MFD_RosterTimecards.html?module=timecards&tab=search', 'Open Time Card', noOne)});
+    }catch(e){}
+
+    // --- Rental / business reinspections (most recent inspection at each address) ---
+    try{
+      var rentals = ls('mfd_rental_inspections_v1', []); if(!Array.isArray(rentals)) rentals = [];
+      var latest = {};
+      rentals.forEach(function(r){ var k = norm(r.address).trim().replace(/\s+/g,' '); if(!latest[k] || String(r.inspectionDate||'') > String(latest[k].inspectionDate||'')) latest[k] = r; });
+      var over = [], soonR = [];
+      Object.keys(latest).forEach(function(k){
+        var r = latest[k]; if(!r.inspectionDate) return;
+        var due = new Date(r.inspectionDate+'T00:00:00'); due.setDate(due.getDate() + REINSPECT_DAYS);
+        var left = daysFromToday(due);
+        var label = esc(r.businessName || r.address);
+        var rhref = 'MFD_RentalInspections.html?q='+encodeURIComponent(r.address || r.businessName || '');
+        if(left < 0) over.push({left:left, href:rhref, h: label+' <span>reinspection was due '+fmt(due)+' ('+plural(-left,'day')+' overdue)</span>'});
+        else if(left <= REINSPECT_SOON) soonR.push({left:left, href:rhref, h: label+' <span>due '+fmt(due)+' (in '+plural(left,'day')+')</span>'});
+      });
+      over.sort(function(a,b){ return a.left - b.left; }); soonR.sort(function(a,b){ return a.left - b.left; });
+      if(over.length) out.push({sev:'red', n:over.length, html: row('red', over.length, 'reinspection'+(over.length===1?'':'s')+' overdue', 'MFD_RentalInspections.html', 'Open Inspections', over.map(function(x){ return {h:x.h, href:x.href}; }))});
+      if(soonR.length) out.push({sev:'amber', n:soonR.length, html: row('amber', soonR.length, 'reinspection'+(soonR.length===1?'':'s')+' due within '+REINSPECT_SOON+' days', 'MFD_RentalInspections.html', 'Open Inspections', soonR.map(function(x){ return {h:x.h, href:x.href}; }))});
+    }catch(e){}
+
+    // --- Vehicles: failed items, stale inspections, items missing from trucks ---
+    try{
+      var failed = [], stale = [], missing = [];
+      VEHICLES.forEach(function(v){
+        var vi = ls('mantuaFD_'+v[0]+'_vehicleInspection', null);
+        var hist = vi && Array.isArray(vi.history) ? vi.history.slice() : [];
+        hist.sort(function(a,b){ return String(a.completedAt||'').localeCompare(String(b.completedAt||'')); });
+        var last = hist[hist.length-1];
+        var vhref = 'MFD_AllApparatus.html?vehicle='+v[0]+'&tab=vehicle';
+        if(last && last.counts && last.counts.fail > 0) failed.push({href:vhref, h:esc(v[1])+' &mdash; '+plural(last.counts.fail,'item')+' failed <span>on the '+fmt(last.completedAt)+' inspection</span>'});
+        if(!last) stale.push({href:vhref, h:esc(v[1])+' <span>no vehicle inspection on record</span>'});
+        else { var age = -daysFromToday(last.completedAt); if(age > VEH_STALE_DAYS) stale.push({href:vhref, h:esc(v[1])+' <span>last inspected '+fmt(last.completedAt)+' ('+plural(age,'day')+' ago)</span>'}); }
+        var inv = ls('mantuaFD_'+v[0]+'_inventory', null), miss = 0;
+        if(inv && Array.isArray(inv.compartments)) inv.compartments.forEach(function(c){
+          (c.items||[]).forEach(function(it){ if(it && !it.present) miss++; });
+          (c.containers||[]).forEach(function(ct){ (ct.items||[]).forEach(function(it){ if(it && !it.present) miss++; }); });
+        });
+        if(miss) missing.push({href:'MFD_AllApparatus.html?vehicle='+v[0]+'&tab=inventory', h:esc(v[1])+' &mdash; '+plural(miss,'item')+' missing'});
+      });
+      if(failed.length) out.push({sev:'red', n:failed.length, html: row('red', failed.length, 'vehicle'+(failed.length===1?'':'s')+' with failed items on the last inspection', 'MFD_AllApparatus.html', 'Open Apparatus', failed)});
+      if(missing.length) out.push({sev:'amber', n:missing.length, html: row('amber', missing.length, 'vehicle'+(missing.length===1?'':'s')+' missing equipment (needs resupply)', 'MFD_AllApparatus.html?tab=resupply', 'Open Resupply', missing)});
+      if(stale.length) out.push({sev:'amber', n:stale.length, html: row('amber', stale.length, 'vehicle'+(stale.length===1?'':'s')+' not inspected in '+VEH_STALE_DAYS+'+ days', 'MFD_AllApparatus.html', 'Open Apparatus', stale)});
+    }catch(e){}
+
+    // --- Supply Locker: at or below the reorder point ---
+    try{
+      var sl = ls('mfd_supplylocker_v1', null), low = [];
+      if(sl && Array.isArray(sl.items)) sl.items.forEach(function(it){
+        var reorder = parseInt(it.reorder)||0, qty = parseInt(it.qty)||0;
+        if(reorder > 0 && qty <= reorder) low.push({href: it.code ? 'MFD_SupplyLocker.html?item='+encodeURIComponent(it.code) : 'MFD_SupplyLocker.html', h:esc(it.name)+' <span>'+qty+' on hand, reorder at '+reorder+((parseInt(it.onOrder)||0) > 0 ? ' &mdash; '+it.onOrder+' already on order' : '')+'</span>'});
+      });
+      if(low.length) out.push({sev:'amber', n:low.length, html: row('amber', low.length, 'supply item'+(low.length===1?'':'s')+' at or below the reorder point', 'MFD_SupplyLocker.html', 'Open Supply Locker', low)});
+    }catch(e){}
+    return out;
+  }
+
+  function renderAttention(){
+    if(!(window.MFD_AUTH && window.MFD_AUTH.role === 'admin')) return;
+    var list = computeAttention();
+    var body = document.getElementById('attnBody'), sum = document.getElementById('attnSum');
+    if(!list.length){ body.innerHTML = '<div class="attn-ok">&#10003; Nothing needs attention right now.</div>'; sum.textContent = ''; return; }
+    var red = list.filter(function(x){ return x.sev === 'red'; }).length;
+    list.sort(function(a,b){ return (a.sev === b.sev) ? 0 : (a.sev === 'red' ? -1 : 1); });
+    body.innerHTML = list.map(function(x){ return x.html; }).join('');
+    sum.textContent = plural(list.length, 'item') + (red ? ' · ' + red + ' urgent' : '');
+  }
+  window.addEventListener('mfd-auth-ready', renderAttention);
+  // if the data was already there when the page loaded, show it right away too
+  if(window.MFD_AUTH) renderAttention();
+})();
+</script>
+
+</div>
+<script src="mfd-sync.js"></script>
+<script src="mfdauth.js"></script>
+</body>
+</html>

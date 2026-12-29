@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="mfd-icon.png">
+<link rel="apple-touch-icon" href="mfd-icon.png">
+  <title>MFD Help &amp; User Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy-950:#080e1e; --navy-900:#0f172a; --navy-800:#1e293b; --navy-700:#334155; --navy-600:#475569;
+      --red:#dc2626; --gold:#f59e0b; --ok:#22c55e;
+      --ink-100:#f1f5f9; --ink-300:#cbd5e1; --ink-500:#94a3b8;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--navy-950); color:var(--ink-100); min-height:100vh; line-height:1.55; }
+    header { background:linear-gradient(180deg,var(--navy-900),var(--navy-950)); border-bottom:3px solid var(--red); }
+    .header-inner { padding:14px 24px; display:flex; align-items:center; gap:14px; }
+    .header-shield { flex-shrink:0; width:38px; height:44px; }
+    .header-text-block { flex:1; }
+    .header-dept { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-500); }
+    .header-title { font-size:17px; font-weight:900; line-height:1.2; }
+    .header-subtitle { font-size:11px; color:var(--red); font-weight:600; margin-top:2px; }
+    .header-back { padding:6px 14px; border-radius:7px; background:rgba(255,255,255,.05); border:1px solid var(--navy-700); color:var(--ink-500); font-size:12px; font-weight:600; text-decoration:none; white-space:nowrap; }
+    .header-back:hover { color:var(--ink-100); }
+
+    .wrap { max-width:1100px; margin:0 auto; padding:22px 20px 110px; display:grid; grid-template-columns:230px 1fr; gap:28px; align-items:start; }
+    .toc { position:sticky; top:14px; background:var(--navy-900); border:1px solid var(--navy-700); border-radius:12px; padding:12px; max-height:calc(100vh - 28px); overflow-y:auto; }
+    .toc h4 { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-500); margin:2px 8px 8px; }
+    .toc a { display:block; padding:6px 8px; border-radius:7px; font-size:13px; font-weight:600; color:var(--ink-300); text-decoration:none; }
+    .toc a:hover { background:rgba(255,255,255,.06); color:#fff; }
+    .main { min-width:0; }
+    .searchbox { position:sticky; top:0; z-index:5; background:var(--navy-950); padding:2px 0 12px; }
+    .searchbox input { width:100%; background:var(--navy-800); border:1px solid var(--navy-600); border-radius:10px; color:var(--ink-100); font:500 16px 'Inter',sans-serif; padding:12px 14px; }
+    .searchbox input:focus { outline:2px solid var(--red); outline-offset:1px; }
+    .searchnote { font-size:12px; color:var(--ink-500); margin-top:6px; min-height:16px; }
+    .intro { background:var(--navy-900); border:1px solid var(--navy-700); border-left:5px solid var(--red); border-radius:10px; padding:14px 16px; font-size:14px; color:var(--ink-300); margin-bottom:18px; }
+    section.hs { background:var(--navy-900); border:1px solid var(--navy-700); border-radius:12px; padding:18px 20px; margin-bottom:16px; scroll-margin-top:70px; }
+    section.hs h2 { font-size:19px; font-weight:900; margin-bottom:10px; }
+    section.hs h3 { font-size:14px; font-weight:800; color:#fff; margin:16px 0 4px; }
+    section.hs p, section.hs li { font-size:14px; color:var(--ink-300); }
+    section.hs p { margin:6px 0; }
+    section.hs ul, section.hs ol { margin:6px 0 6px 22px; }
+    section.hs li { margin:3px 0; }
+    b, strong { color:#fff; }
+    .tag { display:inline-block; font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; border-radius:999px; padding:1px 8px; vertical-align:1px; margin-left:4px; }
+    .tag.admin { background:rgba(220,38,38,.2); color:#fca5a5; border:1px solid rgba(220,38,38,.5); }
+    .tag.all { background:rgba(34,197,94,.15); color:#86efac; border:1px solid rgba(34,197,94,.4); }
+    .tip { background:rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.35); border-radius:9px; padding:9px 12px; margin:10px 0; font-size:13px; color:#fde68a; }
+    table.who { width:100%; border-collapse:collapse; margin:8px 0; font-size:13px; }
+    table.who th, table.who td { border:1px solid var(--navy-700); padding:7px 9px; text-align:left; vertical-align:top; color:var(--ink-300); }
+    table.who th { background:var(--navy-800); color:#fff; font-size:12px; }
+    .hist-date { font-size:14px; font-weight:800; color:#fff; margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--navy-700); }
+    .hist-date:first-of-type { border-top:0; padding-top:0; margin-top:8px; }
+    .hist-date span { font-weight:600; font-size:12px; color:var(--ink-500); margin-left:6px; }
+    .hs.hidden, .toc a.hidden { display:none; }
+    mark { background:#fde047; color:#000; border-radius:3px; padding:0 2px; }
+    @media (max-width: 860px) {
+      .wrap { grid-template-columns:1fr; padding:14px 14px 110px; }
+      .toc { position:static; max-height:none; }
+      .toc .links { display:flex; flex-wrap:wrap; gap:4px; }
+      .toc a { background:var(--navy-800); }
+      .header-inner { padding:12px 14px; }
+      section.hs { padding:14px; }
+      table.who { font-size:12px; }
+    }
+    @media print { header, .toc, .searchbox { display:none !important; } body { background:#fff; color:#000; } section.hs { background:#fff; border:1px solid #999; } section.hs *, .intro { color:#000 !important; } }
+  </style>
+</head>
+<body>
+<div id="mfdAuthGate"></div>
+<div id="mfdAppContent" style="display:none;">
+<header>
+  <div class="header-inner">
+    <img class="header-shield" src="mfd-logo.png" alt="Mantua Fire Rescue Station 110 logo" style="width:56px;height:auto;flex-shrink:0;">
+    <div class="header-text-block">
+      <div class="header-dept">Mantua Township</div>
+      <div class="header-title">&#10067; Help &amp; User Guide</div>
+      <div class="header-subtitle">How to use the MFD Records System</div>
+    </div>
+    <a href="index.html" class="header-back">&larr; Back to Hub</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Help topics">
+    <h4 role="heading" aria-level="2">Topics</h4>
+    <div class="links" id="tocLinks"></div>
+  </nav>
+
+  <div class="main">
+    <div class="searchbox">
+      <input id="helpSearch" type="search" placeholder="Search this guide" autocomplete="off" />
+      <div class="searchnote" id="searchNote"></div>
+    </div>
+
+    <div class="intro">
+      This guide covers everything in the MFD Records System. A <span class="tag all">Everyone</span> tag means any signed-in member can do it. An <span class="tag admin">Admin</span> tag means it needs an Admin account. You can also print this page from your browser's print menu.
+    </div>
+
+    <section class="hs" id="start" data-title="Getting started">
+      <h2>Getting started</h2>
+      <h3>Signing in</h3>
+      <p>Enter your <b>last name</b> and your <b>password</b>. Admins create each member's login from the Roster (open a member, then the Login Access section) and give you a temporary password. Sign in with it, then tap <b>Change Password</b> at the bottom of the screen and choose your own (at least 6 characters). If you can't sign in or you forgot your password, ask an Admin to give you a new temporary one. Your sign-in lasts until you close the browser tab or log out.</p>
+      <h3>The bar at the bottom of every page</h3>
+      <ul>
+        <li><b>Your name</b> shows who is signed in and whether the account is Admin, Personnel or Guest (view only).</li>
+        <li><b>&#128273; Change Password</b> lets you set your own password (at least 6 characters).</li>
+        <li><b>&#128682; Log Out</b> signs you out. Always log out on a shared computer or station tablet.</li>
+        <li><b>&#10067; Help</b> opens this guide.</li>
+        <li><b>&#128203; Reports</b> opens the list of reports members have submitted (reports are submitted from the Time Card page).</li>
+      </ul>
+      <h3>Phones, tablets and computers</h3>
+      <p>Every page works on a computer, laptop, tablet or phone. On smaller screens some pages show less at once so nothing runs off the side:</p>
+      <ul>
+        <li><b>Roster</b> on a phone is a simple read-only directory with tap-to-call numbers.</li>
+        <li><b>Budget</b> expenses and <b>Inspections</b> show fewer columns on a phone or tablet (the amount and the result always show). Tap a row to see everything.</li>
+        <li><b>Apparatus</b> on a phone lists the compartments as large buttons under the truck diagram, because the diagram labels are too small to tap.</li>
+        <li><b>Time Card</b> on a phone puts each time label above its boxes.</li>
+        <li>Wide tables such as Pay Roll scroll sideways inside their own box. Swipe the table left to see the rest of the columns.</li>
+      </ul>
+      <p>For long editing jobs a computer or tablet is still easiest.</p>
+      <h3>Where your data is kept</h3>
+      <p>Whatever you enter is saved on the device you are using and also synced to the department's online database, so other devices see it after they refresh the page.</p>
+    </section>
+
+    <section class="hs" id="hub" data-title="The hub: search and Needs attention">
+      <h2>The hub: search and Needs attention</h2>
+      <h3>Search box <span class="tag all">Everyone</span></h3>
+      <p>Type in the search box at the top of the hub to find:</p>
+      <ul>
+        <li><b>Members</b> by name, call sign, rank or phone number. Phone numbers are tap-to-call on a phone.</li>
+        <li><b>Incidents</b> by incident number, location or type. Choosing one opens the Time Card search with that incident.</li>
+        <li><b>Addresses</b> for rental and business inspections, or owner names. Choosing one opens Inspections filtered to that address.</li>
+      </ul>
+      <h3>Needs attention <span class="tag admin">Admin</span></h3>
+      <p>This strip on the hub, below the module cards, is shown to Admins only. It lists things that are due or overdue, so nothing slips. It covers:</p>
+      <ul>
+        <li>Certifications that have expired or expire within 60 days.</li>
+        <li>Rental or business reinspections that are overdue (365 days after the last inspection) or due within 30 days.</li>
+        <li>Vehicle inspections with failed items, and vehicles not inspected in 30 or more days.</li>
+        <li>Truck equipment marked missing.</li>
+        <li>Supply Locker items at or below their reorder level.</li>
+      </ul>
+      <p>Tap a row to jump straight to the place where it can be fixed.</p>
+    </section>
+
+    <section class="hs" id="dashboard" data-title="Dashboard">
+      <h2>Dashboard <span class="tag all">Everyone</span></h2>
+      <p>The Dashboard has four tabs: <b>Call Outs</b>, <b>Roster</b>, <b>Budget &amp; Finance</b> and <b>Inspections</b>. Each gives an at-a-glance summary of that area. Admins also see a fifth tab, <b>Rankings</b> (below).</p>
+      <h3>Choosing a period</h3>
+      <p>On Call Outs, use the shortcut buttons (This Month, Last Month, Last 3 Months, Last 12 Months, Year to Date, Last Year, This Fiscal Year, Last Fiscal Year, All Time) or set your own From and To months. The fiscal year runs <b>July 1 to June 30</b>.</p>
+      <h3>Rankings tab <span class="tag admin">Admin</span></h3>
+      <p>The <b>Rankings</b> tab ranks everyone on the roster from 1st place down for the last 12 months (this month included). It only appears for Admin accounts. The minimums are <b>2 calls a month (24 a year)</b> and <b>12 trainings a year</b>. A <b>call</b> is a Callout or Wild Land time card (mutual aid calls included) and a <b>training</b> is a Drill, each counted once per member. Admin time is not counted.</p>
+      <p>Members are put in order, with no ties, by: (1) how many minimums they meet (both first, then one of the two, then neither); (2) their <b>score</b>, which is calls &divide; 24 plus trainings &divide; 12, averaged, so 100% means exactly the minimums and doing more scores higher; (3) months with 2 or more calls; (4) total calls; (5) total trainings; (6) the earlier join date; (7) name. Each row shows calls and trainings against the minimums, what a member still needs, and a column for each month with calls (a red month is under 2; the current month is not finished, so it is not counted as missed). Everyone on the roster is listed, including Inactive and Leave of Absence members. Use the drop-down to show only Active and Probationary members, only those below the minimum, or only those who meet it, and press <b>Print</b> for a one-page copy.</p>
+      <h3>Print Summary</h3>
+      <p>Each tab has a <b>&#128424; Print Summary</b> button. A small window lets you tick the sections to include, then your browser's print window opens. Your choices are remembered for next time.</p>
+    </section>
+
+    <section class="hs" id="timecard" data-title="Time Card">
+      <h2>Time Card (Roster &amp; Time Card, Time Card tab)</h2>
+      <h3>Logging a call <span class="tag all">Everyone</span></h3>
+      <p>Open <b>Timecards</b> and fill in the entry form: incident number (format YY-MFD### or YY-MFR###), date, type, response area, nature of call, dispatch and back-in-service times, location, apparatus, transports, the members who responded and the officer in charge. Fields marked with * are required. Press <b>Add Timecard Entry</b>. One entry creates a time record for each member listed.</p>
+      <h3>Editing or deleting an entry <span class="tag admin">Admin</span></h3>
+      <p>Opening a saved entry to change or remove it needs an Admin account, because entries touch payroll. Everyone can still view all entries. Deleting asks you to confirm, then shows an <b>Undo</b> button for a few seconds (see "Deleting and Undo").</p>
+      <h3>Special events <span class="tag admin">Admin</span></h3>
+      <p>Add events that pay a different hourly rate (for example a standby). Retire an event you no longer use instead of deleting it. Delete is only for an event added by mistake.</p>
+      <h3>Pay Roll tab</h3>
+      <p>Choose a date range with the quick buttons (for example Last Month, Last Quarter, This Fiscal Year, Last Fiscal Year) or enter a Start and End date, then press <b>Run Payroll Report</b>. You can filter by position, jump to a person, set a minimum total, or show only people with hours logged. On a phone the report table is wider than the screen; swipe it left to see the hours and pay columns.</p>
+      <h3>Search tab <span class="tag all">Everyone</span></h3>
+      <p>Search every entry by keyword, incident number, person, entry type, incident type, flags (transported, canceled, missing data), and more. Click a row to open it.</p>
+    </section>
+
+    <section class="hs" id="roster" data-title="Roster">
+      <h2>Roster (Roster &amp; Time Card, Roster tab)</h2>
+      <h3>The member list</h3>
+      <p>Search and filter members by rank and status (Active, Inactive, Probationary, Leave of Absence). Click a member to open their detail panel with Overview, Certifications, Gear, Contact and Payroll sections.</p>
+      <h3>Adding and editing members <span class="tag admin">Admin</span></h3>
+      <p>Use <b>Add Member</b> to create a member. Admins also manage each member's login access (their sign-in and role) and pay rate in the member's edit form. Editing and deleting members is hidden from Personnel accounts.</p>
+      <h3>Certifications</h3>
+      <p>Each certification has a completed date and a renewal period (for example CPR and NREMT every 2 years, Fire Fighter 1 and 2 every 3 years). The Roster flags anything expired or coming due in 60 days or less, and the hub's Needs attention strip repeats it.</p>
+      <h3>Reports and printing</h3>
+      <p>Use <b>Due / Overdue</b>, <b>NREMT Roster</b>, <b>Gear Size Report</b> and <b>Fire Fighter Certs</b> for ready-made lists, and <b>Print Roster</b>, <b>Print All Profiles</b> or a single member's <b>Print Profile</b> for paper copies.</p>
+      <h3>On a phone <span class="tag all">Everyone</span></h3>
+      <p>Under 900 pixels wide, the Roster becomes a read-only directory showing name, rank, call sign, status and phone number. Tap a number to call. Search by name, call sign, rank or part of a number, and tick <b>Show inactive</b> to include inactive members.</p>
+    </section>
+
+    <section class="hs" id="budget" data-title="Budget Tracker">
+      <h2>Budget Tracker</h2>
+      <p>Tabs: <b>Expenses</b>, <b>Budget Lines</b>, <b>Vendors</b> and <b>Reports</b>. Pick the fiscal year at the top (July to June).</p>
+      <h3>Logging an expense <span class="tag all">Everyone</span></h3>
+      <p>Press <b>Log Expense</b>. Fill in the date, category, description, vendor and amount (required), plus payment method, status, PO or invoice number, who requested it and notes. Press <b>Save Expense</b>. Click any expense to see its details.</p>
+      <h3>Budget lines, grants, editing and deleting <span class="tag admin">Admin</span></h3>
+      <p>Setting budget allocations, adding or changing Grants entries, editing expenses, and deleting expenses or vendors need an Admin account.</p>
+      <h3>Vendors</h3>
+      <p>Keep a vendor list (name, category, account number, contact, phone, email, address) so expenses can be picked from a list.</p>
+      <h3>On a phone or tablet <span class="tag all">Everyone</span></h3>
+      <p>The expense list shows fewer columns so the <b>Amount</b> always fits. A phone shows the date, item, amount and edit button. A tablet also shows the category, vendor and status. Tap an expense to see every detail, including PO / ref number, payment method and who requested it.</p>
+    </section>
+
+    <section class="hs" id="apparatus" data-title="Apparatus Inventory">
+      <h2>Apparatus Inventory</h2>
+      <p>Pick a vehicle at the top: Engine 110, Rescue 110, Ambulance 115, Brush Truck 113 or Brush Truck 114. Three tabs:</p>
+      <ul>
+        <li><b>Compartment Inventory</b> shows a diagram of the truck. Click a compartment to see its items, mark what is present, and change quantities. On a phone, use the large compartment buttons under the diagram instead (each shows how many items are present); tapping one opens its checklist below. A button with an orange edge has missing items. <span class="tag all">Everyone</span></li>
+        <li><b>Vehicle Inspection</b> is the checklist. Mark each item Pass, Fail or N/A and submit. The date of the last inspection is kept, and failed items appear on the hub's Needs attention strip. <span class="tag all">Everyone</span></li>
+        <li><b>Resupply</b> lists what the truck is short on and ties into the Supply Locker, so stock can be pulled from there. <span class="tag all">Everyone</span></li>
+      </ul>
+      <h3>Changing the layout <span class="tag admin">Admin</span></h3>
+      <p>Adding, renaming, repositioning or deleting compartments, bags and kits, editing the inspection checklist, and resetting a vehicle to its defaults all need an Admin account. Removing an item asks you to confirm and then offers Undo.</p>
+    </section>
+
+    <section class="hs" id="supply" data-title="Supply Locker">
+      <h2>Supply Locker</h2>
+      <p>Tabs: <b>Lockers</b>, <b>Inventory</b>, <b>Item Database</b> and <b>QR Codes</b>.</p>
+      <ul>
+        <li><b>Lockers</b> shows each station locker, its doors and shelves, and what is on each shelf.</li>
+        <li><b>Inventory</b> is for counting stock, including scanning a QR code with the phone's camera. Items at or below their reorder level feed the restock list that appears in Apparatus Resupply. <span class="tag all">Everyone</span></li>
+        <li><b>Item Database</b> is the master list of items: name, on hand, reorder level and on order. Adding, editing, deleting and importing from a CSV file are <span class="tag admin">Admin</span> actions.</li>
+        <li><b>QR Codes</b> builds printable labels. Tick what you want (locker, door, shelf, item, or a vehicle inspection label and its compartments and bags) and print. Truck items do not get labels; each vehicle gets one inspection label.</li>
+      </ul>
+      <p>Structural changes (shelves, bags, kits, sets, renaming, reset) need an Admin account. Deletes ask for confirmation and then offer Undo.</p>
+    </section>
+
+    <section class="hs" id="rental" data-title="Inspections">
+      <h2>Inspections</h2>
+      <p>Records the Town rental, business and preschool / day care fire and safety inspections (this page used to be called Rental Inspections). Tabs: <b>Dashboard</b> and <b>Inspections</b>.</p>
+      <h3>Logging an inspection <span class="tag all">Everyone</span></h3>
+      <p>Press <b>Log Inspection</b>. Choose the type (rental, business or preschool / day care), enter the owner (or director / manager), the business or facility name (for rentals, a management company if there is one), the address, phone number, email and date, tick <b>Parking spots needed</b> if the property needs parking (then enter the <b>number of parking spots</b> and the <b>parking location</b>), work through the checklist (Pass, Not Passed or N/A), add notes and who inspected, choose the result, and press <b>Save Inspection</b>.</p>
+      <h3>Home business with no customers</h3>
+      <p>On a <b>Business</b> inspection, press <b>No customers visit this location</b> if the business is run from a home and the public does not come to it. The items that only apply to space open to the public are hidden: exit doors unlocked during business hours, panic hardware, occupancy load posted, the fire alarm and sprinkler section, the commercial kitchen section and the Class K extinguisher. The Occupancy Type and Occupant Load boxes are hidden too. Exit signs and clear aisles stay on the list, and two items for the home are added: working smoke alarms and working carbon monoxide alarms. The remaining items are renumbered 1, 2, 3 with no gaps.</p>
+      <p>The hidden items are saved as N/A. The saved record and the printed report leave them out and show one line saying how many items do not apply because no customers visit. Press the button again to bring everything back (your earlier answers return). The printed blank field form lists every item and has a Yes / No box for this.</p>
+      <h3>Reinspections</h3>
+      <p>A property is due for reinspection 365 days after its latest inspection. Open an inspection and press <b>Reinspect</b> to start a new one for the same address. The detail view also lists other inspections at the same address. Overdue and soon-due reinspections show on the hub.</p>
+      <h3>Printing</h3>
+      <p>Use <b>Print</b> in an inspection's detail view for the paper form and results. The printed report and the blank field form both include the parking line (needed, number of spots and location).</p>
+      <h3>On a phone or tablet</h3>
+      <p>The list shows fewer columns so it fits the screen. A phone shows the date, address and result. A tablet also shows the type, owner and reinspection date. Tap an inspection to see everything.</p>
+      <h3>Editing and deleting <span class="tag admin">Admin</span></h3>
+      <p>Editing or deleting a saved inspection needs an Admin account. Deleting offers Undo.</p>
+    </section>
+
+    <section class="hs" id="contacts" data-title="Contacts &amp; Training">
+      <h2>Contacts &amp; Training</h2>
+      <p>One page with three tabs: <b>Points of Contact</b>, <b>Training Links</b> and <b>Training Cards</b>. Everyone signed in can view and use all three. Only Admins can add, edit or delete contacts and links.</p>
+      <h3>Points of Contact: who to call <span class="tag all">Everyone</span></h3>
+      <p>Built for a new member who needs to reach a vendor or person. Each card starts with a highlighted <b>Call them for</b> line saying what that contact handles, then big <b>Call</b>, <b>Email</b> and <b>Website</b> buttons (tap Call on a phone to dial). Below that you will see who to ask for, the <b>best way or hours</b> to reach them, and any <b>account / order info</b> such as an account number or how to place an order. Contacts are grouped by what they are for (Dispatch &amp; Emergency, Fuel &amp; Vehicles, Radios &amp; Communications, EMS &amp; Medical Supplies and so on). The search box matches those words, so typing &ldquo;fuel&rdquo; or &ldquo;radio&rdquo; finds the right contact. <b>Print</b> prints the list that is showing. Contacts also show up in the hub search box.</p>
+      <h3>Adding and changing contacts <span class="tag admin">Admin</span></h3>
+      <p>Press <b>+ Add Contact</b>. A name is required, plus at least a phone number, email or website. Fill in <b>Call them for</b> so new members know why to call. Type is Vendor / Company, Person, Agency / Government or Other. The group is free text; pick one from the list or type a new one. Use <b>Edit</b> or <b>Delete</b> on a card to change it. Deleting asks for confirmation and then offers Undo.</p>
+      <h3>Vendors from the Budget Tracker <span class="tag all">Everyone</span></h3>
+      <p>Every vendor in the Budget Tracker, from every fiscal year, is listed here automatically with a <b>Budget Tracker</b> label, and vendor names that only appear on expenses are listed too (grants are left out). The two are linked: Admins press <b>Edit</b> (or <b>Add details</b> for a name with no details yet) on the card, fill in the details here, and they are saved to that vendor in the Budget Tracker. The vendor name itself can only be changed in the Budget Tracker. The Budget Tracker's vendor form has the same <b>Call them for</b> and <b>Best way to reach / hours</b> boxes. If you add a contact here with the same name as a Budget vendor, your contact is the one shown.</p>
+      <h3>Training Links <span class="tag all">Everyone</span></h3>
+      <p>Websites and videos for training, shown under the groups they are meant for (for example Probationary, Firefighter I, EMS or Wildland). Use the group buttons across the top to see one group, or search by title or description. A link can be in more than one group. <b>Open</b> or <b>Watch</b> opens the site or video in a new tab, so your records stay open here.</p>
+      <h3>Adding links and managing groups <span class="tag admin">Admin</span></h3>
+      <p>Press <b>+ Add Link</b>, enter a title and the web address, tick the groups it is for, and add an optional description. Links from YouTube and Vimeo are marked as videos automatically. <b>Manage Groups</b> lets you rename groups, change their order, add new ones or remove ones you do not use. Removing a group only removes that tag from its links; the links stay. Groups are for organizing links only, so this page does not track who has watched what.</p>
+      <h3>Training Cards <span class="tag all">Everyone</span></h3>
+      <p>The department's printable drill plans, one card per drill or topic, in three groups (119 cards):</p>
+      <ul>
+        <li><b>Fire</b>: 76 cards. 53 firefighter drills (PPE and SCBA, hose and water supply, fire attack, ladders and search, pump operations, survival and rehab, wildland, rescue and hazmat, command and driving, helicopter and LZ), 10 <b>Hand Tools</b> cards (forcible entry, pulling and overhaul, water and utilities, wildland and rescue tools) and 13 <b>Equipment</b> cards (power saws and fans, hose and ladders, SCBA, radios, PPE, extrication, rope, water and ice, hazmat, scene safety and EMS equipment). Use the module list to show just the Hand Tools or Equipment cards.</li>
+        <li><b>EMT</b>: 35 EMT skills.</li>
+        <li><b>Pump Ops</b>: 8 Engine 110 pump operation cards.</li>
+      </ul>
+      <p>Each card shows its number, how long the class takes, and a one-line summary. Press <b>Open &amp; Print</b> to open the card's two pages: the quick card (front) and the lesson plan (back). Print double-sided and flip on the long edge so both land on one sheet. <b>Download</b> saves the card instead. Use the <b>Fire</b>, <b>EMT</b> and <b>Pump Ops</b> buttons to show one book, the module list to narrow it further, the length list (45 min or less, 60 min or less, over 60 min) to fit a training night, or search for a word such as &ldquo;hydrant&rdquo; or &ldquo;airway&rdquo;. The <b>Whole books</b> buttons at the top download a complete book.</p>
+      <p>Radio examples on the cards use the department's call signs (Engine 110, Brush 113, Brush 114, Ambulance 115, Rescue 110) and call the dispatch center &ldquo;Dispatch&rdquo;. Cards are updated by replacing the files on the website, so they cannot be added or changed from this page. Ask an Admin if a card needs a change.</p>
+    </section>
+
+    <section class="hs" id="sop" data-title="Standard Operating Procedures">
+      <h2>Standard Operating Procedures</h2>
+      <p>The <b>Standard Operating Procedures</b> card on the hub opens the department's SOP Manual 07 (Revised 2027).</p>
+      <h3>Reading the manual <span class="tag all">Everyone</span></h3>
+      <p>The left side lists all 23 chapters with a one-line summary and the page each starts on. Type in the search box to find a chapter (for example <b>POV</b>, <b>Mayday</b> or <b>pay</b>). On a computer, pick a chapter and the manual on the right jumps to that page. On a phone or tablet, tapping a chapter opens the manual at that page in a new tab.</p>
+      <p><b>Open &amp; Print PDF</b> opens the whole manual to read or print. <b>Download PDF</b> saves it, and <b>Download Highlights Slides</b> saves the 24-slide PowerPoint summary (one slide per chapter).</p>
+      <p>Every member initials each page and signs the Member Acknowledgment (Chapter 23) when joining and after each amendment.</p>
+      <h3>Blank Forms <span class="tag all">Everyone</span></h3>
+      <p>Under the manual is the <b>Blank Forms</b> list, each with <b>Open &amp; Print</b> and <b>Download</b>: the <b>Mantua Fire Department Incident Report</b> (2 pages: the front is the incident report, filled out on every call, and the back is the medical patient report), the <b>Box Elder County Volunteer Action Forms</b> (the county volunteer packet, with the Right of Access waiver for the background check, filled out when joining) and the <b>Annual Ethical Behavior Pledge (2027)</b> (the Town of Mantua code of ethics and pledge, signed every year).</p>
+      <h3>Publishing a new revision <span class="tag admin">Admin</span></h3>
+      <p>The manual is a file on the website, so it cannot be changed from this page. Upload the new PDF to the main folder on GitHub, then change the file names, edition and page numbers (or the forms list) in <b>sop.js</b>.</p>
+    </section>
+
+    <section class="hs" id="undo" data-title="Deleting and Undo">
+      <h2>Deleting and Undo</h2>
+      <p>Anything that deletes data first asks you to confirm. After you confirm, a bar appears near the bottom of the screen with an <b>Undo</b> button for about 12 seconds. Press it and the item comes back exactly as it was. Press &#10005; to dismiss the bar.</p>
+      <div class="tip">Undo only lasts a few seconds. If you miss it, an Admin can restore from a backup (see Backup &amp; Restore).</div>
+    </section>
+
+    <section class="hs" id="print" data-title="Printing">
+      <h2>Printing</h2>
+      <p>Printing opens your browser's normal print window, so you can print to paper or save as a PDF. Dashboards, the Roster, the Time Card, Budget and Inspections all have a <b>Print</b> or <b>Print Summary</b> button. Use <b>Portrait</b> for summaries; the Roster list prints best in <b>Landscape</b>.</p>
+    </section>
+
+    <section class="hs" id="backup" data-title="Backup &amp; Restore">
+      <h2>Backup &amp; Restore <span class="tag admin">Admin</span></h2>
+      <p>Open it from the Backup &amp; Restore button on the hub (Admins only).</p>
+      <ul>
+        <li><b>Guest Logins</b> creates a view-only login that is not tied to the Roster. Type a name (the sign-in last name is its last word, for example <b>Guest</b>), choose or generate a password, and press Create Guest Login. The password is shown only once, so write it down or pass it on right away. Guest logins you created are listed there with a Remove button.</li>
+        <li><b>Backup All (.json)</b> downloads a file for every module that has saved data. Do this regularly and keep the files somewhere safe.</li>
+        <li><b>Download Pages (.html)</b> downloads a copy of the program files themselves. This is the software, not your data.</li>
+        <li><b>Restore From Backup</b>: drag one or more .json backup files onto the box (or click to choose them) and they are loaded back in. Restoring replaces the current data for those modules.</li>
+      </ul>
+    </section>
+
+    <section class="hs" id="who" data-title="Who can do what">
+      <h2>Who can do what</h2>
+      <table class="who">
+        <thead><tr><th>Area</th><th>Everyone signed in</th><th>Admin only</th></tr></thead>
+        <tbody>
+          <tr><td>Hub</td><td>Search</td><td>Needs attention, Backup &amp; Restore</td></tr>
+          <tr><td>Dashboard</td><td>Call Outs, Roster, Budget &amp; Finance and Inspections tabs</td><td>Rankings tab</td></tr>
+          <tr><td>Time Card</td><td>Add entries, view and search all entries</td><td>Edit or delete entries, special events</td></tr>
+          <tr><td>Roster</td><td>View the member list and member details, phone directory on phones</td><td>Add, edit or delete members, logins and pay rates</td></tr>
+          <tr><td>Budget</td><td>Log expenses</td><td>Allocations, grants, edit or delete expenses and vendors</td></tr>
+          <tr><td>Apparatus</td><td>Inventory counts, vehicle inspections, resupply</td><td>Layout, compartments, checklist, reset</td></tr>
+          <tr><td>Supply Locker</td><td>Inventory counting and scanning</td><td>Item Database changes, shelves, bags and kits, CSV import</td></tr>
+          <tr><td>Inspections</td><td>Log inspections</td><td>Edit or delete inspections</td></tr>
+          <tr><td>Contacts &amp; Training</td><td>View and search contacts, open training links, open, print and download training cards, print contacts</td><td>Add, edit or delete contacts and links, manage groups</td></tr>
+          <tr><td>Backup &amp; Restore</td><td>&mdash;</td><td>Everything</td></tr>
+        </tbody>
+      </table>
+      <h3>Guest accounts (view only)</h3>
+      <p>A <b>Guest</b> can sign in and look through the records, search, filter and print, but cannot add, change or delete anything. Every add, save, edit and delete button is turned off for a Guest, and anything a Guest tries to change is not saved. Guests also do not see Needs attention, Rankings or Backup &amp; Restore, and they cannot send Reports. A Guest is not on the Roster, so they never appear in Rankings, call credit or pay. Admins create and remove Guest logins on the <b>Backup &amp; Restore</b> page (Guest Logins card), or can give a Roster member the <b>Guest</b> role in their Login Access.</p>
+    </section>
+
+    <section class="hs" id="faq" data-title="Troubleshooting">
+      <h2>Troubleshooting</h2>
+      <h3>"Only Admin accounts can make this change."</h3>
+      <p>That action is limited to Admins. Ask an Admin to do it for you.</p>
+      <h3>I can't sign in.</h3>
+      <p>Check that you are using your last name and the right password (capital letters count in the password). If two members share your last name, the right password is what tells you apart. If it still fails, ask an Admin to set a new temporary password for you from the Roster. If it says your account has not been approved, an Admin has not set up your login yet.</p>
+      <h3>I added a time card but can't find it.</h3>
+      <p>Check the date range and filters on the Time Card or Search tab first. Saves now wait and retry if your signal is poor, so open the page again once you have a connection and give it a minute, then search again. If it is still missing, tell an Admin the date and the people on it.</p>
+      <h3>I don't see someone's change on my screen.</h3>
+      <p>Refresh the page. Changes sync through the online database and appear after a refresh.</p>
+      <h3>The Roster on my phone shows only a list.</h3>
+      <p>That is intended. The phone view is read-only so numbers are quick to find and call. Use a computer or tablet for full details.</p>
+      <h3>I deleted something by mistake.</h3>
+      <p>Press Undo right away if the bar is still showing. Otherwise ask an Admin to restore from a backup.</p>
+    </section>
+
+    <section class="hs" id="updates" data-title="Update history">
+      <h2>Update history</h2>
+      <p>The newest changes are first. Entries up to early November are described from the record of which pages changed on each date, so the older ones are less detailed than the recent ones.</p>
+      <div class="hist-date">December 29, 2026<span>Blank Forms</span></div>
+      <ul>
+        <li><b>Yearly Forms is now called Blank Forms</b> on the Standard Operating Procedures page, and the blank <b>Mantua Fire Department Incident Report</b> (front: incident report, back: medical patient report) was added to it with Open &amp; Print and Download.</li>
+      </ul>
+      <div class="hist-date">December 28, 2026<span>Standard Operating Procedures</span></div>
+      <ul>
+        <li><b>New Standard Operating Procedures page.</b> SOP Manual 07 (Revised 2027) by chapter, with search, a built-in viewer on computers, and buttons to open, print or download the manual and the highlights slides. Yearly Forms: the Box Elder County Volunteer Action Forms and the Annual Ethical Behavior Pledge.</li>
+      </ul>
+      <div class="hist-date">December 28, 2026<span>Hand Tools and Equipment cards</span></div>
+      <ul>
+        <li><b>23 new cards in the Fire group on the Training Cards tab.</b> 10 <b>Hand Tools</b> cards (prying, striking, cutting, through-the-lock, pulling, overhaul and salvage, hose and water, utility shutoffs, wildland, and search and rescue tools) and 13 <b>Equipment</b> cards (power saws, ventilation fans, hose and appliances, ground ladders, SCBA and PASS, radios / thermal camera / RIT pack, PPE, extrication, rope rescue, water and ice rescue, hazmat and air monitoring, scene safety and extinguishers, and EMS equipment). Pick them from the module list; the Hand Tools and Equipment books can be downloaded whole from the Fire group. There are now 119 cards.</li>
+      </ul>
+      <div class="hist-date">December 18, 2026<span>Training Cards, phones and tablets</span></div>
+      <ul>
+        <li><b>New Training Cards tab on Contacts &amp; Training.</b> All 96 drill cards (53 Fire, 35 EMT, 8 Engine 110 Pump Ops) can be opened, printed or downloaded one at a time, filtered by book, module and length, or searched. The three whole books can be downloaded too.</li>
+        <li><b>Radio examples on every card</b> now use the department's call signs (Engine 110, Brush 113, Brush 114, Ambulance 115, Rescue 110) and call the dispatch center &ldquo;Dispatch&rdquo;.</li>
+        <li><b>Better on phones and tablets.</b> Budget expenses always show the amount; Inspections shows date, address and result; Apparatus has large compartment buttons under the truck diagram; the Time Card times no longer run off the screen; the Contacts &amp; Training tabs wrap so all three show; the Supply Locker tabs fit small phones; and the Pass / Fail / N/A and filter buttons are easier to tap.</li>
+      </ul>
+      <div class="hist-date">December 18, 2026<span>Guest accounts</span></div>
+      <ul>
+        <li><b>New Guest role (view only).</b> A Guest can look through the records, search, filter and print, but cannot add, change or delete anything. Create one on <b>Backup &amp; Restore &rarr; Guest Logins</b> (not added to the Roster), or choose <b>Guest</b> in a Roster member's Login Access.</li>
+      </ul>
+      <div class="hist-date">December 16, 2026<span>Time Card fix</span></div>
+      <ul>
+        <li><b>Fixed editing a time card entry that had no members.</b> Adding people to an entry that had nobody listed saved the people but left the empty original behind as a duplicate, so Needs attention kept reporting &ldquo;no members listed,&rdquo; and the empty entry could not be deleted. Editing and deleting now handle empty entries correctly. When an Admin opens the Time Card, any empty leftovers that already have a twin with people on it are cleaned up automatically, and Needs attention ignores them.</li>
+        <li><b>About incident numbers:</b> the same incident number on several records is normal. Each person on a call is stored as their own record, so a call with five members has five records with the same number. Only an empty record is a problem.</li>
+      </ul>
+      <div class="hist-date">December 10, 2026<span>Hub layout</span></div>
+      <ul>
+        <li><b>Needs attention and Backup &amp; Restore are now shown to Admins only.</b> Other members no longer see them on the hub.</li>
+        <li><b>Needs attention and Backup &amp; Restore moved to the bottom of the hub</b>, so the search box and module cards come first.</li>
+      </ul>
+      <div class="hist-date">December 10, 2026<span>Department logo</span></div>
+      <ul>
+        <li><b>The Mantua Fire &amp; Rescue Station 110 logo is now used throughout.</b> It replaces the old shield in the header of every page, on the sign-in box, and as the browser tab icon. It is also on the printed inspection reports and certificates, the Budget and Inspections printouts, the Rankings print and the Contacts print. Three new image files (mfd-logo.png, mfd-logo-black.png and mfd-icon.png) go with this update.</li>
+      </ul>
+      <div class="hist-date">December 10, 2026<span>Contacts &amp; Training: Budget vendors</span></div>
+      <ul>
+        <li><b>Points of Contact reworked as &ldquo;who to call.&rdquo;</b> Every contact now leads with <b>Call them for</b>, with big Call, Email and Website buttons, best way / hours and account / order info, grouped by what it is for.</li>
+        <li><b>Budget Tracker vendors are linked.</b> All vendors from every fiscal year, old and new, appear automatically, and Admins can fill in their details on Contacts &amp; Training and have them saved to the Budget Tracker. The Budget vendor form gained <b>Call them for</b> and <b>Best way to reach / hours</b>.</li>
+      </ul>
+      <div class="hist-date">December 10, 2026<span>Contacts &amp; Training</span></div>
+      <ul>
+        <li><b>New Contacts &amp; Training page.</b> <b>Points of Contact</b> lists vendors, companies, agencies and people to call, with tap-to-call, email and website links, search, filters and a Print button. <b>Training Links</b> lists websites and videos for training, organized by group, opening in a new tab. Everyone signed in can view; only Admins can add, edit or delete or manage the groups. It has a new card on the hub, contacts show in the hub search, and Backup All and Restore include it.</li>
+      </ul>
+      <div class="hist-date">December 7, 2026<span>Dashboard</span></div>
+      <ul>
+        <li><b>New Rankings tab (Admin only).</b> Ranks everyone on the roster for the last 12 months against the minimums of 2 calls a month (24 a year) and 12 trainings a year, with a month-by-month calls grid, who is below minimum, a filter and a Print button.</li>
+      </ul>
+      <div class="hist-date">December 1, 2026<span>Inspections: parking checks</span></div>
+      <ul>
+        <li><b>Parking checks on the inspection checklists</b> (from the Town of Mantua code). Rental inspections now check that there is at least one parking space for every four licensed occupants, that each space is at least 8&frac12; ft by 20 ft and open and usable, that all vehicles (including trailers, RVs and boats) are parked on the property and not on a neighbor's property or the street, and that the notice by the front door shows the vehicle limit and the parking and snow-removal rules. Business and preschool / day care inspections have a <b>Parking</b> section with the matching count, size and on-property checks (mark N/A if the property has no parking).</li>
+        <li><b>Required spaces worked out for you (rentals).</b> When you enter Max Occupancy and Parking spots, the form shows how many spaces the code requires and warns if you entered fewer. The detail view and the printed report show the requirement next to the spots recorded.</li>
+      </ul>
+      <div class="hist-date">November 25, 2026<span>Inspections</span></div>
+      <ul>
+        <li><b>Email and company on every inspection form.</b> Rental, business and preschool / day care inspections now all have an <b>Email</b> box beside the phone number. Rentals also have an optional <b>Management Company</b> box (business and day care forms already had a business or facility name). Name, owner, address, phone and email show in the inspection details, on the printed report and on the blank field forms, and the inspections search also finds company, phone and email.</li>
+        <li><b>Printing fixed on Inspections.</b> Print Report, Print Certificate, the blank field forms and the print-all options were coming out blank. They print normally again.</li>
+        <li><b>Signature on passed inspections.</b> When an inspection result is <b>Pass</b>, the printed certificate and the printed report now show William Hodgins' signature, with the name &ldquo;William Hodgins, Fire Chief&rdquo; beneath it. On the report it appears in the Inspection Result box and again above the inspector signature line. The signature lines for inspector, owner and date also line up now. Inspections that are not passed still print the blank signature line.</li>
+      </ul>
+      <div class="hist-date">November 23, 2026<span>Login security, accessibility and clean-up</span></div>
+      <ul>
+        <li><b>"Rental Inspections" is now just "Inspections"</b> on the hub, the Dashboard tab and this guide (the page address stays the same).</li>
+        <li><b>Inspections, Business:</b> new <b>No customers visit this location</b> button for home businesses. It hides the public-use checklist items (saved as N/A, shown as one line on the record and printout) and the occupancy boxes, keeps exit signs and clear aisles, adds smoke and carbon monoxide alarm items for the home, and numbers the remaining items with no gaps.</li>
+        <li><b>Time card date:</b> a new time card now starts with today's date in your local time (in the evening it used to show tomorrow). The Incident Date has a new pop-up calendar: tap a day and it is chosen right away, with no OK or Save step. It also has <b>Today</b> and <b>Yesterday</b> buttons.</li>
+        <li><b>Time cards (and all other lists) no longer lose entries.</b> When two people saved at about the same moment, the later save could wipe out the earlier one, and a save made with a weak signal or a closed browser could be lost. Saves are now merged with other people's changes, and a save that could not be sent right away is kept and sent as soon as the connection is back.</li>
+        <li><b>Editing time cards:</b> the "Incident # is already used" pop-up no longer gets in the way. Several people on one call can share an Incident #. A short note appears after saving only if the number is on a different date or someone chosen is already on it. Time card numbers are also now unique on every device.</li>
+        <li><b>Date fix:</b> a new inspection or a new expense now starts with today's date in your local time (in the evening it used to show tomorrow).</li>
+        <li><b>Parking on all inspection forms.</b> Every inspection type (rental, business, preschool / day care) now has a <b>Parking spots needed</b> checkbox. When ticked, you enter the <b>number of parking spots</b> and the <b>parking location</b>. It shows in the inspection details, the printed report and the blank field form. Older rental records that had a parking number show as needing parking.</li>
+        <li><b>Real sign-in security.</b> Sign-in now uses your last name and a personal password checked by the online service, not a password stored in the pages. Your session ends when you close the browser.</li>
+        <li><b>Only approved members can open the data.</b> The shared database is now locked so that only members an Admin has approved can read or change records. Anyone else is refused.</li>
+        <li><b>Roster &rarr; Login Access.</b> Admins can give a member a password, make a temporary password, change a member's access level, or remove their login. Removing or deleting a member also removes their login.</li>
+        <li><b>Backup &rarr; Member Logins.</b> A new card created a login with a temporary password for each member who needed one, with a Print/Copy list. Members change the temporary password after they first sign in (a reminder banner shows until they do).</li>
+        <li><b>Change Password and "I can't sign in"</b> help text updated to match the new sign-in.</li>
+        <li><b>Accessibility and clean-up pass on every page:</b> page landmarks and headings for screen readers, larger tap targets on phones, safer handling of special characters in names and notes, consistent date handling, and pages marked so search engines do not list them.</li>
+        <li>A stray test file (<b>business_restaurant_comparison.html</b>) was removed from the site.</li>
+        <li><b>This Update history list was added to the Help page.</b></li>
+      </ul>
+      <div class="hist-date">November 21, 2026<span>Hub</span></div>
+      <ul>
+        <li><b>Needs attention</b> items on the hub are now links. A certification item opens that member in the Roster.</li>
+        <li><b>New checks:</b> Needs attention now also flags time cards with a missing call number or a call with no members listed (this year only).</li>
+      </ul>
+      <div class="hist-date">November 9, 2026<span>Usability batch (all-day set of updates)</span></div>
+      <ul>
+        <li><b>Dashboard page added</b> with a choice of period and a Print Summary.</li>
+        <li><b>This Help &amp; User Guide was added</b>, with a topic list and a search box.</li>
+        <li><b>Hub search box and Needs attention panel</b> (expired and expiring certifications, and more).</li>
+        <li>Easier date entry and an <b>Undo bar</b> after deleting in the Roster, Time Card, Budget, Rental Inspections and other pages.</li>
+        <li>Refinements to the Roster &amp; Time Card, Budget Tracker, Rental Inspections, Apparatus Inventory and Supply Locker pages, plus changes to the shared sign-in file.</li>
+        <li>Several Roster &amp; Time Card updates through the afternoon (nine updates in all that day).</li>
+      </ul>
+      <div class="hist-date">October 22&ndash;23, 2026<span>Roster and cross-page updates</span></div>
+      <ul>
+        <li>Updates to the Roster &amp; Time Card page (six uploads over the two days) and to Apparatus Inventory, Budget Tracker and Rental Inspections, with changes to the shared sign-in file (Oct 22).</li>
+      </ul>
+      <div class="hist-date">October 17, 2026<span></span></div>
+      <ul>
+        <li>Apparatus Inventory update.</li>
+      </ul>
+      <div class="hist-date">October 12, 2026<span></span></div>
+      <ul>
+        <li>Supply Locker update.</li>
+      </ul>
+      <div class="hist-date">October 7&ndash;8, 2026<span>Backup and Supply Locker</span></div>
+      <ul>
+        <li><b>Backup &amp; Restore page added</b> (Oct 7), with several follow-up fixes the same afternoon.</li>
+        <li><b>Supply Locker page added</b> (Oct 7) and linked from the hub, with about a dozen refinements over Oct 7&ndash;8. Apparatus Inventory was updated alongside it.</li>
+        <li>Roster &amp; Time Card updates (Oct 7 and 8), and a shared sign-in file change (Oct 8).</li>
+      </ul>
+      <div class="hist-date">October 4, 2026<span>Budget Tracker</span></div>
+      <ul>
+        <li>Three Budget Tracker updates, plus a hub (index) update.</li>
+      </ul>
+      <div class="hist-date">October 1&ndash;2, 2026<span>Roster</span></div>
+      <ul>
+        <li>Five Roster &amp; Time Card updates.</li>
+      </ul>
+      <div class="hist-date">September 16, 2026<span></span></div>
+      <ul>
+        <li>Rental Inspections update.</li>
+      </ul>
+      <div class="hist-date">September 8, 2026<span></span></div>
+      <ul>
+        <li>Three Rental Inspections updates.</li>
+      </ul>
+      <div class="hist-date">September 3, 2026<span>Rental Inspections added</span></div>
+      <ul>
+        <li><b>Rental Inspections page added</b> and linked from the hub; refined several times that evening.</li>
+        <li>Fixed the print menu closing itself when opened.</li>
+        <li>Phone numbers are now shown the same way in Rental Inspections, Budget Tracker and the Roster.</li>
+        <li>Fixed: starting a New Vehicle Inspection no longer requires the Admin unlock.</li>
+      </ul>
+      <div class="hist-date">August 29, 2026<span>First version</span></div>
+      <ul>
+        <li><b>MFD Records System first put online:</b> the hub, Roster &amp; Time Card, Budget Tracker, Apparatus Inventory and the sign-in page.</li>
+        <li>Same evening: shared online storage added (so records sync between devices), and several Apparatus, Budget and Roster updates.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section.hs'));
+  var toc = document.getElementById('tocLinks');
+  secs.forEach(function(s){
+    var a = document.createElement('a'); a.href = '#' + s.id; a.textContent = s.getAttribute('data-title'); a.setAttribute('data-for', s.id); toc.appendChild(a);
+  });
+  var orig = secs.map(function(s){ return s.innerHTML; });
+  var input = document.getElementById('helpSearch'), note = document.getElementById('searchNote');
+  function esc(x){ return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+  function run(){
+    var q = input.value.trim().toLowerCase(), shown = 0;
+    secs.forEach(function(s, i){
+      s.innerHTML = orig[i];
+      var hit = !q || s.textContent.toLowerCase().indexOf(q) >= 0;
+      s.classList.toggle('hidden', !hit);
+      var link = toc.querySelector('a[data-for="'+s.id+'"]'); if (link) link.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+      if (q && hit && q.length >= 2) {
+        var rx = new RegExp('(' + esc(q) + ')', 'gi'), w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+        while ((n = w.nextNode())) nodes.push(n);
+        nodes.forEach(function(t){
+          if (!rx.test(t.nodeValue)) return; rx.lastIndex = 0;
+          var span = document.createElement('span'); span.innerHTML = t.nodeValue.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(rx, '<mark>$1</mark>');
+          t.parentNode.replaceChild(span, t);
+        });
+      }
+    });
+    note.textContent = q ? (shown ? shown + ' topic' + (shown === 1 ? '' : 's') + ' match' + (shown === 1 ? 'es' : '') + ' "' + input.value.trim() + '"' : 'No topics match "' + input.value.trim() + '". Try a different word.') : '';
+  }
+  input.addEventListener('input', run);
+})();
+</script>
+</div>
+<script src="mfd-sync.js"></script>
+<script src="mfdauth.js"></script>
+</body>
+</html>
